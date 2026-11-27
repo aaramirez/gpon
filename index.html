@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="index">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+
+<header class="hero">
+  <span class="eyebrow">Curso visual e interactivo · Telco</span>
+  <h1>Una fibra, sesenta y cuatro casas y ni un enchufe en la calle</h1>
+  <p class="lede">Entre la central del operador y la casa del cliente hay kilómetros de fibra, cajas en los postes y unos divisores de vidrio que reparten la luz sin electricidad. De que esa luz llegue con fuerza suficiente, y de que sesenta y cuatro casas se turnen sin pisarse para hablar por la misma fibra, depende todo el servicio. Este curso explica la red óptica pasiva de punta a punta: el estándar, la planta, el cálculo de la luz y cómo se encuentra una falla.</p>
+</header>
+
+<section>
+  <h2>Cómo usar este curso</h2>
+  <div class="prose">
+    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 13 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Para quién es.</b> Cualquier persona de un operador de telecomunicaciones: ventas, finanzas, atención, planificación, campo, NOC o sistemas. No hace falta formación técnica: cada idea entra por una analogía y la sigla llega después. Conviene haber leído los capítulos «La fibra y la red de distribución óptica» y «La PON por dentro» de «Cómo funciona un telco», que dan el mapa; aquí se recorre a fondo.</p>
+    <p><b>Cómo está hecho.</b> Un operador FTTH ficticio de la región diseña, construye y mantiene la red de un barrio nuevo de 512 casas: elige el estándar, reparte los splitters, calcula si la luz llega a la casa más lejana, enciende el servicio y, meses después, busca un corte con un OTDR. Los laboratorios corren en la página: sumas pérdidas y ves si la señal alcanza, mueves una ONT más lejos y ves cómo la OLT corrige su turno, o lees una traza y ubicas la falla. Los equipos de medición y las herramientas de planta del mercado aparecen solo como ejemplos públicos.</p>
+  </div>
+</section>
+
+<details class="stage" id="temario" open><summary><h2><span class="pn">Empieza aquí</span> Tabla de contenido</h2></summary>
+  <div class="mods">
+    <a class="mod" href="temario.html"><span class="n">≡</span><b>Tabla de contenido</b><p>Cada capítulo con sus secciones y sus laboratorios.</p></a>
+  </div>
+</details>
+
+<details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> Compartir una fibra</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="una-fibra-para-muchas-casas"><span class="n">01</span><b>Una fibra para muchas casas: la idea de la red óptica pasiva</b><p>Por qué el operador no tiende una fibra por cliente, qué significa que la red sea pasiva y qué parte de la PON es de este curso.</p></div>
+    <div class="mod soon" data-id="los-estandares"><span class="n">02</span><b>GPON, XGS-PON y la familia PON: quién escribe las reglas</b><p>G.984, G.9807 y sus parientes: velocidades, colores de luz, división máxima y por qué una ONT de una variante no sirve en otra.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> La planta: la red de distribución óptica</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="la-luz-en-la-fibra"><span class="n">03</span><b>La luz en la fibra: longitudes de onda, atenuación y curvas</b><p>Qué le pasa a la luz por cada kilómetro, por cada curva y por cada color, y por qué se usan unos colores y no otros.</p></div>
+    <div class="mod soon" data-id="splitters"><span class="n">04</span><b>Splitters: repartir la luz sin electricidad</b><p>Cómo un pedazo de vidrio divide la luz en 2, 8 o 64 partes, cuánto cuesta cada división y cómo se ordenan en la calle.</p></div>
+    <div class="mod soon" data-id="de-la-central-a-la-casa"><span class="n">05</span><b>De la central a la casa: ODF, troncal, distribución y acometida</b><p>El recorrido físico de la fibra, tramo por tramo, con los nombres que usan los técnicos y las cajas que se ven en la calle.</p></div>
+    <div class="mod soon" data-id="presupuesto-optico"><span class="n">06</span><b>El presupuesto óptico: ¿llega la luz a la casa más lejana?</b><p>La cuenta que todo diseño tiene que pasar: la potencia que sale, las pérdidas del camino y el margen que queda.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> El protocolo: cómo se turnan las casas</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="la-bajada"><span class="n">07</span><b>La bajada: todos reciben, cada uno lee lo suyo</b><p>La OLT envía la misma luz a todas las casas en tramas de 125 microsegundos, cifradas, y cada ONT se queda solo con lo que lleva su identificador.</p></div>
+    <div class="mod soon" data-id="la-subida-por-turnos"><span class="n">08</span><b>La subida por turnos (TDMA): hablar sin pisarse</b><p>Muchas casas comparten una sola fibra de subida; la OLT les da turnos tan cortos que nadie nota que espera.</p></div>
+    <div class="mod soon" data-id="ranging"><span class="n">09</span><b>Ranging: medir la distancia para que los turnos encajen</b><p>Una casa a 1 km y otra a 18 km no pueden hablar al mismo tiempo de la misma forma: la OLT mide a cada una y la hace esperar lo justo.</p></div>
+    <div class="mod soon" data-id="convivencia-y-capacidad"><span class="n">10</span><b>GPON y XGS-PON en la misma fibra: capacidad y migración</b><p>Cuánto le toca a cada cliente, cuándo se queda corto un puerto GPON y cómo se suma XGS-PON sin tocar la fibra ni los splitters.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> Medir y mantener la planta</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="medir-la-potencia"><span class="n">11</span><b>Medir la potencia: medidor, inspección y limpieza</b><p>Las herramientas del técnico de planta y el hábito que más fallas evita: inspeccionar y limpiar cada conector.</p></div>
+    <div class="mod soon" data-id="otdr"><span class="n">12</span><b>El OTDR: el radar de la fibra</b><p>Un equipo que manda pulsos de luz y escucha el eco para dibujar la fibra entera y decir a cuántos metros está el problema.</p></div>
+    <div class="mod soon" data-id="fallas-de-planta"><span class="n">13</span><b>Fallas de planta: leer el patrón y mandar al técnico correcto</b><p>Una casa sin luz, una caja entera caída o medio barrio: cada patrón apunta a un tramo distinto de la planta.</p></div>
+  </div>
+</details>
+
+
+
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+</body>
+</html>
