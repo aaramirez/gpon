@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La luz en la fibra · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-luz-en-la-fibra">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 13</span><h1>La luz en la fibra: longitudes de onda, atenuación y curvas</h1><p class="lede">Una fibra no es un tubo perfecto: cada kilómetro, cada curva y cada conector se quedan con un poco de luz, y no con la misma cantidad para cada color. Este capítulo enseña a contar esas pérdidas en decibeles, la unidad con que se diseña y se repara toda la planta.</p></header>
+<section><div class="prose"><p>En Las Acacias ya hay fibra tendida en tres calles. Una mañana, la jefa de planta de Fibra Ejemplo recibe dos reportes del mismo técnico. El primero: «la casa de la manzana 4 recibe −21,7; todo bien». El segundo: «la casa de la manzana 9 recibe −26,5; la acometida pasa por detrás de un ropero y la dejé enrollada en un lazo apretado». La casa 9 está más cerca de la central que la 4, y sin embargo le llega menos luz. Y el técnico agrega una frase que confunde a la gente de ventas que lee el reporte: «el lazo le quita casi 5 dB; si fuera solo un poco más cerrado, la casa se cae».</p><p>Para entender ese reporte hay que saber qué fibra se usa, qué «colores» de luz viajan por ella, cuánto se pierde por kilómetro y por cada curva, y qué quieren decir números como −21,7 o «5 dB». Este capítulo las cuenta en ese orden y termina con la luz que rebota en los conectores.</p></div></section>
+<section><h2>Monomodo G.652 y la fibra resistente a curvas G.657</h2><div class="prose"><p>El capítulo 17 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/17-la-fibra-y-la-red-de-distribucion-optica.html" target="_blank" rel="noopener">La fibra y la red de distribución óptica</a>, explica la fibra por dentro. En resumen: una <b>fibra óptica</b> (<i>optical fiber</i>) es un hilo de vidrio de 125 micras con dos partes, el <b>núcleo</b> (<i>core</i>), por donde viaja la luz, y el <b>revestimiento</b> (<i>cladding</i>), un vidrio un poco distinto que la devuelve hacia adentro cada vez que intenta salir. Los operadores usan fibra <b>monomodo</b> (<i>single-mode</i>), con un núcleo de unas 9 micras, tan fino que la luz va por un solo camino y llega limpia a decenas de kilómetros.</p><p>Dentro de la monomodo, la <b>UIT-T</b> (<i>ITU Telecommunication Standardization Sector</i>, sector de normalización de la Unión Internacional de Telecomunicaciones) define varios tipos con recomendaciones de la serie G. A una red <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva), la que lleva la luz desde la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo de la central, hasta la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo de cada casa, le importan dos:</p><ul><li><b>G.652</b>, la fibra monomodo «de siempre», la más instalada del mundo. Su versión actual, la <b>G.652.D</b>, tiene además <b>bajo pico de agua</b> (<i>low water peak</i>): en su fabricación se eliminó casi toda la humedad del vidrio, que antes robaba luz alrededor de 1383 nm, y por eso sirve en todos los colores de 1260 a 1625 nm. Es la de los cables troncales y de distribución.</li><li><b>G.657</b>, la fibra <b>resistente a curvas</b> (<i>bend-insensitive</i>). Tiene el mismo núcleo y el mismo grosor que la G.652, pero un diseño del revestimiento (a menudo con un anillo de vidrio de índice más bajo alrededor del núcleo, una «zanja», <i>trench</i>) que encierra mejor la luz cuando la fibra se dobla. Es la de las <b>acometidas</b> (<i>drop cables</i>), los cables finos que entran a la casa, y la del cableado dentro de los edificios.</li></ul><p>La G.657 tiene subcategorías según qué tan cerrada se puede doblar. Las que más se ven son tres:</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>Radio de curva mínimo de referencia</th><th>Dónde se usa</th><th>¿Se empalma con G.652.D sin problema?</th></tr></thead><tbody><tr><td>G.652.D</td><td>unos 30 mm</td><td>troncal y distribución</td><td>—</td></tr><tr><td>G.657.A1</td><td>10 mm</td><td>cables de distribución y acometidas</td><td>sí</td></tr><tr><td>G.657.A2</td><td>7,5 mm</td><td>acometidas y cajas pequeñas</td><td>sí</td></tr><tr><td>G.657.B3</td><td>5 mm</td><td>dentro de edificios, esquinas y molduras</td><td>casi siempre; conviene revisar la hoja de datos</td></tr></tbody></table></div><p>La categoría <b>A</b> está hecha para mezclarse con la G.652.D: mismas medidas, mismos empalmes, misma forma de trabajar. La <b>B</b> prioriza la curva y puede apartarse un poco de esas medidas. Un <b>radio de curva</b> (<i>bend radius</i>) de 10 mm es un círculo del tamaño de una moneda grande; uno de 5 mm, el de un lápiz.</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:640px" role="img" aria-label="Arriba, el corte de dos fibras: la G.652.D y la G.657 tienen el mismo revestimiento de 125 micras y un núcleo de unas 9 micras; la G.657 agrega un anillo de índice más bajo alrededor del núcleo, la zanja, que retiene la luz en las curvas. Abajo, cuatro círculos a escala con el radio mínimo de referencia de cada tipo: 30 milímetros para la G.652.D, usada en troncal y distribución; 10 para la G.657.A1, en distribución y acometidas; 7,5 para la G.657.A2, en acometidas y cajas pequeñas; y 5 para la G.657.B3, dentro de edificios">
+  
+  <text x="240" y="28" text-anchor="middle" class="t t-b">G.652.D · la de siempre</text>
+  <circle cx="240" cy="118" r="70" class="caja" style="fill:var(--grid)"/>
+  <circle cx="240" cy="118" r="5" class="c-fis" style="stroke-width:2"/>
+  <line x1="246" y1="118" x2="360" y2="90" class="ln"/><text x="366" y="94" class="t">núcleo: unas 9 micras</text>
+  <line x1="300" y1="150" x2="360" y2="160" class="ln"/><text x="366" y="164" class="t">revestimiento: 125 micras</text>
+
+  <text x="720" y="28" text-anchor="middle" class="t t-b">G.657 · resistente a curvas</text>
+  <circle cx="720" cy="118" r="70" class="caja" style="fill:var(--grid)"/>
+  <circle cx="720" cy="118" r="20" style="fill:none;stroke:var(--muted);stroke-width:7;opacity:.55"/>
+  <circle cx="720" cy="118" r="5" class="c-fis" style="stroke-width:2"/>
+  <line x1="738" y1="104" x2="820" y2="80" class="ln"/><text x="826" y="78" class="t">la «zanja»:</text><text x="826" y="94" class="t t-m" style="font-size:12px">anillo que retiene</text><text x="826" y="108" class="t t-m" style="font-size:12px">la luz al doblarse</text>
+  <text x="720" y="210" text-anchor="middle" class="t t-m" style="font-size:12px">mismo grosor y mismo núcleo: se empalman entre sí</text>
+  <text x="240" y="210" text-anchor="middle" class="t t-m" style="font-size:12px">dibujo a escala: el núcleo es 14 veces más fino</text>
+
+  <line x1="20" y1="232" x2="940" y2="232" class="ln" style="stroke-dasharray:2 4"/>
+  <text x="20" y="258" class="t t-b">Radio mínimo de referencia, a escala real relativa</text>
+
+  
+  <circle cx="110" cy="350" r="60" class="c-fis" style="fill-opacity:.25"/>
+  <line x1="110" y1="350" x2="170" y2="350" class="ln"/><text x="140" y="344" text-anchor="middle" class="t t-b" style="font-size:12px">30 mm</text>
+  <text x="200" y="320" class="t t-b">G.652.D</text>
+  <text x="200" y="338" class="t t-m" style="font-size:12px">troncal y</text>
+  <text x="200" y="354" class="t t-m" style="font-size:12px">distribución</text>
+
+  <circle cx="370" cy="350" r="20" class="c-fis" style="fill-opacity:.25"/>
+  <line x1="370" y1="350" x2="390" y2="350" class="ln"/>
+  <text x="370" y="390" text-anchor="middle" class="t t-b" style="font-size:12px">10 mm</text>
+  <text x="410" y="320" class="t t-b">G.657.A1</text>
+  <text x="410" y="338" class="t t-m" style="font-size:12px">distribución</text>
+  <text x="410" y="354" class="t t-m" style="font-size:12px">y acometidas</text>
+
+  <circle cx="580" cy="350" r="15" class="c-fis" style="fill-opacity:.25"/>
+  <line x1="580" y1="350" x2="595" y2="350" class="ln"/>
+  <text x="580" y="390" text-anchor="middle" class="t t-b" style="font-size:12px">7,5 mm</text>
+  <text x="615" y="320" class="t t-b">G.657.A2</text>
+  <text x="615" y="338" class="t t-m" style="font-size:12px">acometidas y</text>
+  <text x="615" y="354" class="t t-m" style="font-size:12px">cajas pequeñas</text>
+
+  <circle cx="780" cy="350" r="10" class="c-fis" style="fill-opacity:.25"/>
+  <line x1="780" y1="350" x2="790" y2="350" class="ln"/>
+  <text x="780" y="390" text-anchor="middle" class="t t-b" style="font-size:12px">5 mm</text>
+  <text x="808" y="320" class="t t-b">G.657.B3</text>
+  <text x="808" y="338" class="t t-m" style="font-size:12px">dentro de</text>
+  <text x="808" y="354" class="t t-m" style="font-size:12px">edificios</text>
+
+  <text x="480" y="440" text-anchor="middle" class="t t-m" style="font-size:12px">Por debajo de su radio, cada fibra empieza a perder luz rápido; la G.657 aguanta curvas varias veces más cerradas.</text>
+  <text x="480" y="458" text-anchor="middle" class="t t-m" style="font-size:12px">Las Acacias: G.652.D en troncal y distribución, G.657.A2 en todas las acometidas.</text>
+</svg></div><figcaption><b>Dos fibras que se ven iguales.</b> Arriba, el corte de cada una: la G.652.D y la G.657 tienen el mismo revestimiento de 125 micras y un núcleo de unas 9; la G.657 suma un anillo oscuro alrededor del núcleo, la «zanja» que retiene la luz en las curvas. Abajo, los círculos son, a escala, el radio mínimo de referencia de cada tipo: 30 mm para la G.652.D, 10 para la G.657.A1, 7,5 para la A2 y 5 para la B3. A la derecha de cada círculo, el tramo de la red donde suele usarse.</figcaption></figure><div class="prose"><p>En Las Acacias, Fibra Ejemplo usa G.652.D en el troncal y en los cables de distribución, y G.657.A2 en todas las acometidas. No es un lujo: la acometida es el tramo que más se dobla, el que pasa por marcos de puertas, cajas de paso y detrás de muebles, y el que menos control tiene una vez que el técnico se va.</p></div></section>
+<section><h2>La ventana de colores: 1310, 1490, 1550, 1270 y 1577 nm</h2><div class="prose"><p>La luz que viaja por la fibra no es visible: es <b>infrarroja</b> (<i>infrared</i>), de un «color» que el ojo no ve. Cada color se nombra por su <b>longitud de onda</b> (<i>wavelength</i>), la distancia entre una cresta y la siguiente de la onda de luz, medida en <b>nanómetros</b> (nm, la millonésima parte de un milímetro). La luz roja que vemos ronda los 650 nm; la de la fibra va de unos 1260 a 1650 nm.</p><p>Ese rango no se eligió al azar: es donde el vidrio es más transparente. Por eso se le llama <b>ventana</b> (<i>transmission window</i>), y la industria la divide en <b>bandas</b> (<i>bands</i>) con letras. La tabla nombra las dos variantes de PON que más se instalan, que el capítulo 2 presenta: <b>GPON</b> (<i>Gigabit-capable PON</i>, PON con capacidad de gigabits) y su sucesora, <b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica de 10 gigabits).</p><div class="tbl"><table><thead><tr><th>Banda</th><th>Rango (nm)</th><th>Qué viaja por ella en una PON</th></tr></thead><tbody><tr><td>O (<i>original</i>)</td><td>1260 a 1360</td><td>la subida de GPON (1310) y la de XGS-PON (1270); también la bajada de 50G-PON (1342)</td></tr><tr><td>E (<i>extended</i>)</td><td>1360 a 1460</td><td>casi siempre libre: ahí estaba el pico de agua de las fibras antiguas</td></tr><tr><td>S (<i>short</i>)</td><td>1460 a 1530</td><td>la bajada de GPON (1490)</td></tr><tr><td>C (<i>conventional</i>)</td><td>1530 a 1565</td><td>el video por la fibra (1550 a 1560)</td></tr><tr><td>L (<i>long</i>)</td><td>1565 a 1625</td><td>la bajada de XGS-PON (1577)</td></tr><tr><td>U (<i>ultra-long</i>)</td><td>1625 a 1675</td><td>la luz de prueba para vigilar la fibra en servicio (1625 o 1650)</td></tr></tbody></table></div><p>Los cinco colores del título son los que un técnico de PON oye nombrar todos los días:</p><ul><li><b>1310 nm</b>: la subida de GPON, de la casa a la central.</li><li><b>1490 nm</b>: la bajada de GPON, de la central a la casa.</li><li><b>1550 nm</b>: el color «clásico» de las fibras largas. En una PON lo usan algunos operadores para llevar <b>televisión por la fibra</b> (<i>RF video overlay</i>): la señal de un sistema de televisión por cable montada sobre luz, que la ONT convierte de vuelta en señal para el televisor. También es el color con que se miden las curvas, como se verá enseguida.</li><li><b>1270 nm</b>: la subida de XGS-PON.</li><li><b>1577 nm</b>: la bajada de XGS-PON.</li></ul><p>Hay una lógica detrás del reparto. La subida la emite un láser en cada casa, que tiene que ser barato porque hay miles, y por eso va en la banda O, donde los láseres son más simples. Y cada generación nueva tomó colores que la anterior dejó libres, para que las dos viajen juntas por la misma fibra (capítulo 2).</p></div><figure class="fig fig-comparacion" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:640px" role="img" aria-label="Curva de atenuación de una fibra G.652.D según la longitud de onda, de 1250 a 1650 nanómetros, con las bandas O, E, S, C, L y U arriba. La pérdida es de unos 0,37 dB por kilómetro en 1270 nm, 0,33 en 1310, 0,21 en 1490, mínima de unos 0,19 a 0,20 entre 1550 y 1577, y vuelve a subir hasta unos 0,28 en 1650. La línea punteada es una fibra antigua con un pico de agua de más de 0,5 dB por kilómetro cerca de 1383 nm. Marcas verticales: subidas en 1270 y 1310, bajadas en 1490 y 1577, video en 1550 y luz de prueba en 1650">
+<rect x="120" y="24" width="200" height="26" class="caja"/><text x="220" y="42" text-anchor="middle" class="t t-b t-m">O</text>
+<rect x="320" y="24" width="200" height="26" class="caja" style="fill:var(--grid)"/><text x="420" y="42" text-anchor="middle" class="t t-b t-m">E</text>
+<rect x="520" y="24" width="140" height="26" class="caja"/><text x="590" y="42" text-anchor="middle" class="t t-b t-m">S</text>
+<rect x="660" y="24" width="70" height="26" class="caja" style="fill:var(--grid)"/><text x="695" y="42" text-anchor="middle" class="t t-b t-m">C</text>
+<rect x="730" y="24" width="120" height="26" class="caja"/><text x="790" y="42" text-anchor="middle" class="t t-b t-m">L</text>
+<rect x="850" y="24" width="50" height="26" class="caja" style="fill:var(--grid)"/><text x="875" y="42" text-anchor="middle" class="t t-b t-m">U</text>
+<line x1="100" y1="400" x2="900" y2="400" class="vida" style="stroke-opacity:.6"/><text x="92" y="404" text-anchor="end" class="t t-m" style="font-size:12px">0,0</text>
+<line x1="100" y1="352" x2="900" y2="352" class="vida" style="stroke-opacity:.6"/><text x="92" y="356" text-anchor="end" class="t t-m" style="font-size:12px">0,1</text>
+<line x1="100" y1="304" x2="900" y2="304" class="vida" style="stroke-opacity:.6"/><text x="92" y="308" text-anchor="end" class="t t-m" style="font-size:12px">0,2</text>
+<line x1="100" y1="256" x2="900" y2="256" class="vida" style="stroke-opacity:.6"/><text x="92" y="260" text-anchor="end" class="t t-m" style="font-size:12px">0,3</text>
+<line x1="100" y1="208" x2="900" y2="208" class="vida" style="stroke-opacity:.6"/><text x="92" y="212" text-anchor="end" class="t t-m" style="font-size:12px">0,4</text>
+<line x1="100" y1="160" x2="900" y2="160" class="vida" style="stroke-opacity:.6"/><text x="92" y="164" text-anchor="end" class="t t-m" style="font-size:12px">0,5</text>
+<text x="20" y="80" class="t t-m" style="font-size:12px">dB/km</text>
+<line x1="100" y1="400" x2="100" y2="406" class="ln"/><text x="100" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1250</text>
+<line x1="200" y1="400" x2="200" y2="406" class="ln"/><text x="200" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1300</text>
+<line x1="300" y1="400" x2="300" y2="406" class="ln"/><text x="300" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1350</text>
+<line x1="400" y1="400" x2="400" y2="406" class="ln"/><text x="400" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1400</text>
+<line x1="500" y1="400" x2="500" y2="406" class="ln"/><text x="500" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1450</text>
+<line x1="600" y1="400" x2="600" y2="406" class="ln"/><text x="600" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1500</text>
+<line x1="700" y1="400" x2="700" y2="406" class="ln"/><text x="700" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1550</text>
+<line x1="800" y1="400" x2="800" y2="406" class="ln"/><text x="800" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1600</text>
+<line x1="900" y1="400" x2="900" y2="406" class="ln"/><text x="900" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">1650</text>
+<line x1="100" y1="400" x2="900" y2="400" class="ln"/>
+<text x="500" y="444" text-anchor="middle" class="t t-m" style="font-size:12px">longitud de onda (nm)</text>
+<line x1="140" y1="114" x2="140" y2="400" style="stroke:var(--c-enl);stroke-width:1.6;stroke-dasharray:5 3"/>
+<circle cx="140" cy="224.327" r="4.5" style="fill:var(--card);stroke:var(--c-enl);stroke-width:2"/>
+<text x="140" y="96" text-anchor="middle" class="t t-b" style="font-size:12px">1270 · 0,37</text>
+<text x="140" y="110" text-anchor="middle" class="t t-m" style="font-size:12px">subida XGS</text>
+<line x1="220" y1="90" x2="220" y2="400" style="stroke:var(--c-enl);stroke-width:1.6;stroke-dasharray:5 3"/>
+<circle cx="220" cy="243.675" r="4.5" style="fill:var(--card);stroke:var(--c-enl);stroke-width:2"/>
+<text x="220" y="72" text-anchor="middle" class="t t-b" style="font-size:12px">1310 · 0,33</text>
+<text x="220" y="86" text-anchor="middle" class="t t-m" style="font-size:12px">subida GPON</text>
+<line x1="580" y1="90" x2="580" y2="400" style="stroke:var(--c-fis);stroke-width:1.6;stroke-dasharray:5 3"/>
+<circle cx="580" cy="299.81" r="4.5" style="fill:var(--card);stroke:var(--c-fis);stroke-width:2"/>
+<text x="580" y="72" text-anchor="middle" class="t t-b" style="font-size:12px">1490 · 0,21</text>
+<text x="580" y="86" text-anchor="middle" class="t t-m" style="font-size:12px">bajada GPON</text>
+<line x1="700" y1="114" x2="700" y2="400" style="stroke:var(--c-fis);stroke-width:1.6;stroke-dasharray:5 3"/>
+<circle cx="700" cy="305.317" r="4.5" style="fill:var(--card);stroke:var(--c-fis);stroke-width:2"/>
+<text x="700" y="96" text-anchor="middle" class="t t-b" style="font-size:12px">1550 · 0,20</text>
+<text x="700" y="110" text-anchor="middle" class="t t-m" style="font-size:12px">video</text>
+<line x1="754" y1="90" x2="754" y2="400" style="stroke:var(--c-fis);stroke-width:1.6;stroke-dasharray:5 3"/>
+<circle cx="754" cy="303.152" r="4.5" style="fill:var(--card);stroke:var(--c-fis);stroke-width:2"/>
+<text x="754" y="72" text-anchor="middle" class="t t-b" style="font-size:12px">1577 · 0,20</text>
+<text x="754" y="86" text-anchor="middle" class="t t-m" style="font-size:12px">bajada XGS</text>
+<line x1="900" y1="114" x2="900" y2="400" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 3"/>
+<circle cx="900" cy="265.225" r="4.5" style="fill:var(--card);stroke:var(--muted);stroke-width:2"/>
+<text x="904" y="96" text-anchor="end" class="t t-b" style="font-size:12px">1650 · 0,28</text>
+<text x="904" y="110" text-anchor="end" class="t t-m" style="font-size:12px">prueba</text>
+<polyline points="100.0,213.4 108.0,215.7 116.0,217.9 124.0,220.1 132.0,222.2 140.0,224.3 148.0,226.4 156.0,228.4 164.0,230.5 172.0,232.4 180.0,234.4 188.0,236.3 196.0,238.2 204.0,240.0 212.0,241.9 220.0,243.7 228.0,245.4 236.0,247.2 244.0,248.9 252.0,250.6 260.0,252.3 268.0,253.9 276.0,255.5 284.0,257.1 292.0,258.5 300.0,259.5 308.0,259.0 316.0,254.9 324.0,243.5 332.0,220.0 340.0,182.5 348.0,135.6 356.0,92.9 364.0,71.2 372.0,80.5 380.0,117.4 388.0,166.9 396.0,213.0 404.0,246.2 412.0,265.9 420.0,275.7 428.0,280.3 436.0,282.6 444.0,284.0 452.0,285.2 460.0,286.3 468.0,287.4 476.0,288.5 484.0,289.5 492.0,290.5 500.0,291.5 508.0,292.4 516.0,293.4 524.0,294.3 532.0,295.1 540.0,296.0 548.0,296.8 556.0,297.6 564.0,298.4 572.0,299.1 580.0,299.8 588.0,300.5 596.0,301.1 604.0,301.7 612.0,302.3 620.0,302.8 628.0,303.3 636.0,303.7 644.0,304.1 652.0,304.4 660.0,304.7 668.0,305.0 676.0,305.2 684.0,305.3 692.0,305.3 700.0,305.3 708.0,305.2 716.0,305.1 724.0,304.8 732.0,304.5 740.0,304.1 748.0,303.6 756.0,303.0 764.0,302.3 772.0,301.4 780.0,300.5 788.0,299.4 796.0,298.2 804.0,296.8 812.0,295.3 820.0,293.6 828.0,291.8 836.0,289.7 844.0,287.5 852.0,285.1 860.0,282.4 868.0,279.5 876.0,276.3 884.0,272.9 892.0,269.2 900.0,265.2" class="ln ln-d" style="stroke-width:1.6"/>
+<polyline points="100.0,213.4 108.0,215.7 116.0,217.9 124.0,220.1 132.0,222.2 140.0,224.3 148.0,226.4 156.0,228.4 164.0,230.5 172.0,232.4 180.0,234.4 188.0,236.3 196.0,238.2 204.0,240.0 212.0,241.9 220.0,243.7 228.0,245.4 236.0,247.2 244.0,248.9 252.0,250.6 260.0,252.3 268.0,253.9 276.0,255.5 284.0,257.1 292.0,258.7 300.0,260.2 308.0,261.6 316.0,262.7 324.0,263.2 332.0,262.9 340.0,261.5 348.0,259.5 356.0,257.7 364.0,257.4 372.0,259.3 380.0,263.2 388.0,267.9 396.0,272.4 404.0,275.9 412.0,278.5 420.0,280.3 428.0,281.7 436.0,282.9 444.0,284.1 452.0,285.2 460.0,286.3 468.0,287.4 476.0,288.5 484.0,289.5 492.0,290.5 500.0,291.5 508.0,292.4 516.0,293.4 524.0,294.3 532.0,295.1 540.0,296.0 548.0,296.8 556.0,297.6 564.0,298.4 572.0,299.1 580.0,299.8 588.0,300.5 596.0,301.1 604.0,301.7 612.0,302.3 620.0,302.8 628.0,303.3 636.0,303.7 644.0,304.1 652.0,304.4 660.0,304.7 668.0,305.0 676.0,305.2 684.0,305.3 692.0,305.3 700.0,305.3 708.0,305.2 716.0,305.1 724.0,304.8 732.0,304.5 740.0,304.1 748.0,303.6 756.0,303.0 764.0,302.3 772.0,301.4 780.0,300.5 788.0,299.4 796.0,298.2 804.0,296.8 812.0,295.3 820.0,293.6 828.0,291.8 836.0,289.7 844.0,287.5 852.0,285.1 860.0,282.4 868.0,279.5 876.0,276.3 884.0,272.9 892.0,269.2 900.0,265.2" class="ln s-fis" style="stroke-width:3"/>
+<text x="384" y="74.4716" class="t t-m" style="font-size:12px">fibra antigua: pico de agua</text>
+<text x="410" y="297.901" class="t k-fis t-b" style="font-size:12px">G.652.D</text>
+</svg></div><figcaption><b>La ventana de colores y lo que pierde cada uno.</b> El eje horizontal es la longitud de onda, de 1250 a 1650 nm, con las bandas O, E, S, C, L y U arriba. La curva muestra cuánta luz se pierde por kilómetro en una fibra G.652.D: alta a la izquierda, mínima alrededor de 1550 y otra vez en subida hacia la derecha. La línea punteada es la fibra antigua, con su «pico de agua» cerca de 1383 nm. Las marcas verticales son los colores de la PON: subidas en verde (1270 y 1310), bajadas en naranja (1490 y 1577), el video en 1550 y la luz de prueba en 1650.</figcaption></figure></section>
+<section><h2>Atenuación por kilómetro: cuánto se pierde a 1310 y a 1550 nm</h2><div class="prose"><p>Incluso en una fibra recta, perfecta y sin un solo conector, la luz se va apagando con la distancia. A esa pérdida se le llama <b>atenuación</b> (<i>attenuation</i>). Tiene dos causas principales:</p><ul><li><b>Dispersión de Rayleigh</b> (<i>Rayleigh scattering</i>). El vidrio tiene diminutas irregularidades, mucho más chicas que la longitud de onda, que desvían una pequeña parte de la luz en todas direcciones. Es el mismo fenómeno que hace azul el cielo: afecta mucho más a los colores de onda corta. Por eso, en la fibra, <b>1310 nm pierde más que 1550 nm</b>.</li><li><b>Absorción</b> (<i>absorption</i>). El propio vidrio absorbe luz más allá de unos 1600 nm, y las impurezas, sobre todo el agua, absorben en colores puntuales. Por eso la curva vuelve a subir en el extremo derecho.</li></ul><p>La atenuación se mide en <b>decibeles por kilómetro</b> (dB/km). La sección «El decibel sin miedo» explica a fondo el decibel; por ahora basta con dos reglas: <b>3 dB menos es la mitad de la luz, y 10 dB menos es la décima parte</b>.</p><p>Estos son los valores típicos de una fibra G.652.D, y los que Fibra Ejemplo usa para diseñar, que son un poco más altos para dejar lugar a los empalmes de fábrica y al envejecimiento del cable:</p><div class="tbl"><table><thead><tr><th>Color</th><th>Uso en la PON</th><th>Fibra nueva, típica (dB/km)</th><th>Valor de diseño de Fibra Ejemplo (dB/km)</th></tr></thead><tbody><tr><td>1270 nm</td><td>subida XGS-PON</td><td>0,34 a 0,38</td><td>0,40</td></tr><tr><td>1310 nm</td><td>subida GPON</td><td>0,32 a 0,35</td><td>0,35</td></tr><tr><td>1490 nm</td><td>bajada GPON</td><td>0,21 a 0,24</td><td>0,25</td></tr><tr><td>1550 nm</td><td>video</td><td>0,18 a 0,20</td><td>0,22</td></tr><tr><td>1577 nm</td><td>bajada XGS-PON</td><td>0,19 a 0,21</td><td>0,25</td></tr></tbody></table></div><p>La norma G.652 fija los máximos para un cable: 0,4 dB/km en toda la ventana y 0,3 dB/km a 1550 nm.</p><p>Pon los números de Las Acacias. La casa más lejana está a 4,6 km de fibra de la central. En la bajada de GPON, a 1490 nm, pierde 4,6 × 0,25 = <b>1,15 dB</b>: algo menos de una cuarta parte de la luz. En la subida, a 1310 nm, pierde 4,6 × 0,35 = <b>1,61 dB</b>. Comparado con lo que se pierde en los <b>splitters</b> (divisores ópticos) del barrio, más de 20 dB (capítulo 4), la distancia es casi nada. Esa es una idea que conviene llevarse temprano: <b>en una PON de ciudad, la luz la gastan sobre todo los splitters, no los kilómetros</b>. Los kilómetros empiezan a pesar en zonas rurales, cuando la casa está a 15 o 20 km.</p></div></section>
+<section><h2>Macrocurvas y microcurvas: la fibra doblada que roba luz</h2><div class="prose"><p>La luz se queda dentro del núcleo porque choca con el borde del revestimiento en un ángulo rasante y rebota hacia adentro. Si la fibra se dobla, el borde de afuera de la curva se «aleja» y la luz llega a él en un ángulo más empinado; una parte ya no rebota y escapa al revestimiento. Esa luz no vuelve. Hay dos maneras de doblar una fibra, y las dos roban luz.</p><h3>Macrocurvas: las que se ven</h3><p>Una <b>macrocurva</b> (<i>macrobend</i>) es una curva que se ve a simple vista: la acometida que da la vuelta a un marco de puerta, el lazo apretado detrás del ropero, el cable que sobra enrollado demasiado chico en una caja. La pérdida depende de tres cosas:</p><ol class="steps"><li><span><b>El radio.</b> La pérdida crece muy rápido cuando el radio baja: no es lineal, sino casi exponencial. Una fibra G.657.A1 que pierde 0,03 dB en una vuelta de 15 mm de radio pierde unos 0,75 dB en una vuelta de 10 mm y varios decibeles en una de 7 mm.</span></li><li><span><b>Las vueltas.</b> Cada vuelta suma su pérdida. Diez vueltas de cable enrollado cuestan diez veces una.</span></li><li><span><b>El color.</b> Los colores de onda larga escapan antes. Una misma curva que casi no se nota a 1310 nm puede quitar el doble a 1625 nm que a 1550, y varias veces más a 1550 que a 1310.</span></li></ol><p>Ese tercer punto tiene dos consecuencias muy prácticas. La primera: en una casa con una curva cerrada, <b>la bajada de GPON (1490 nm) sufre más que la subida (1310 nm)</b>, y el video en 1550, todavía más. La segunda: los técnicos usan esa diferencia para encontrar curvas. Si miden la fibra con 1310 y con 1550 nm y la pérdida a 1550 es bastante mayor en un punto, ese punto es una curva, no un empalme. El capítulo 12 lo aplica con el <b>OTDR</b> (<i>Optical Time-Domain Reflectometer</i>, reflectómetro óptico en el dominio del tiempo), el instrumento que dibuja la fibra entera.</p><p>La norma G.657 fija cuánto puede perder cada subcategoría en una vuelta a 1550 nm: hasta 0,75 dB con 10 mm de radio la A1, hasta 0,5 dB con 7,5 mm la A2 y hasta 0,15 dB con 5 mm la B3. Una G.652.D, en cambio, se especifica con curvas de 30 mm de radio, y doblada a 10 mm puede perder varios decibeles por vuelta.</p></div><figure class="fig fig-esquema" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 540" style="min-width:640px" role="img" aria-label="Tres dibujos de una fibra. Arriba, una curva amplia: la luz rebota en el borde y sigue por el núcleo, sin pérdidas apreciables. En el centro, una curva cerrada: en el lado de afuera parte de la luz sale hacia el revestimiento y se pierde, sobre todo la de onda larga, 1550 y 1625 nanómetros. Abajo, una microcurva: el cable se ve recto, pero una brida lo aprieta contra una superficie irregular y la fibra tiene ondulaciones diminutas; en cada una se escapa un poco de luz">
+  <defs>
+    <marker id="gp33-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="gp33-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+  </defs>
+
+  
+  <text x="20" y="30" class="t t-b">Curva amplia</text>
+  <path d="M40 140 C 200 140, 330 70, 500 60" style="fill:none;stroke:var(--grid);stroke-width:26;stroke-linecap:round"/>
+  <path d="M40 140 C 200 140, 330 70, 500 60" style="fill:none;stroke:var(--line);stroke-width:8"/>
+  <path d="M40 140 C 200 140, 330 70, 500 60" class="ln s-fis" style="stroke-width:3" marker-end="url(#gp33-fl-fis)"/>
+  <text x="560" y="84" class="t">La luz rebota en el borde del núcleo y sigue.</text>
+  <text x="560" y="104" class="t t-m" style="font-size:12px">Pérdida despreciable: el radio es mayor que el mínimo de la fibra.</text>
+
+  <line x1="20" y1="176" x2="940" y2="176" class="ln" style="stroke-dasharray:2 4"/>
+
+  
+  <text x="20" y="206" class="t t-b">Macrocurva: curva cerrada</text>
+  <path d="M40 330 H 200 A 50 50 0 1 0 250 280 V 230" style="fill:none;stroke:var(--grid);stroke-width:26"/>
+  <path d="M40 330 H 200 A 50 50 0 1 0 250 280 V 230" style="fill:none;stroke:var(--line);stroke-width:8"/>
+  <path d="M40 330 H 200 A 50 50 0 1 0 250 280 V 236" class="ln s-fis" style="stroke-width:3" marker-end="url(#gp33-fl-fis)"/>
+  <g class="ln" style="stroke:var(--warm);stroke-width:2">
+    <path d="M232 322 L 260 356" marker-end="url(#gp33-fl)"/>
+    <path d="M247 300 L 290 314" marker-end="url(#gp33-fl)"/>
+    <path d="M244 276 L 286 262" marker-end="url(#gp33-fl)"/>
+    <path d="M222 324 L 230 364" marker-end="url(#gp33-fl)" style="opacity:.6"/>
+  </g>
+  <text x="300" y="356" class="t k-warm t-b" style="font-size:12px">luz que escapa</text>
+  <text x="560" y="250" class="t">En el lado de afuera, la luz choca con el borde</text>
+  <text x="560" y="270" class="t">en un ángulo empinado y escapa.</text>
+  <text x="560" y="300" class="t t-b">Escapan primero los colores de onda larga:</text>
+  <g class="t" style="font-size:12px">
+    <rect x="560" y="312" width="62" height="20" rx="4" class="c-enl"/><text x="591" y="327" text-anchor="middle">1310</text><text x="632" y="327" class="t-m">poco</text>
+    <rect x="680" y="312" width="62" height="20" rx="4" class="c-fis"/><text x="711" y="327" text-anchor="middle">1490</text><text x="752" y="327" class="t-m">más</text>
+    <rect x="560" y="342" width="62" height="20" rx="4" class="c-fis"/><text x="591" y="357" text-anchor="middle">1550</text><text x="632" y="357" class="t-m">mucho más</text>
+    <rect x="720" y="342" width="62" height="20" rx="4" class="caja"/><text x="751" y="357" text-anchor="middle">1625</text><text x="792" y="357" class="t-m">el doble que 1550</text>
+  </g>
+
+  <line x1="20" y1="388" x2="940" y2="388" class="ln" style="stroke-dasharray:2 4"/>
+
+  
+  <text x="20" y="418" class="t t-b">Microcurva: no se ve</text>
+  <rect x="40" y="446" width="460" height="34" rx="17" class="caja"/>
+  <path d="M50 463 q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 30 0" class="ln s-fis" style="stroke-width:3"/>
+  <rect x="230" y="438" width="40" height="50" rx="4" class="caja" style="fill:var(--line)"/>
+  <text x="250" y="506" text-anchor="middle" class="t t-m" style="font-size:12px">brida apretada</text>
+  <path d="M40 494 l20 -6 20 6 20 -6 20 6 20 -6 20 6 20 -6 20 6 20 -6 20 6 20 -6 20 6 20 -6 20 6" class="ln" style="stroke-width:1.2" transform="translate(140 0)"/>
+  <g class="ln" style="stroke:var(--warm);stroke-width:1.6">
+    <path d="M110 460 l6 -18" marker-end="url(#gp33-fl)"/><path d="M190 460 l6 -18" marker-end="url(#gp33-fl)"/><path d="M310 460 l6 -18" marker-end="url(#gp33-fl)"/><path d="M390 460 l6 -18" marker-end="url(#gp33-fl)"/>
+  </g>
+  <text x="560" y="452" class="t">El cable se ve recto, pero la fibra está apretada:</text>
+  <text x="560" y="472" class="t">ondulaciones de micras, y en cada una se pierde algo.</text>
+  <text x="560" y="496" class="t t-m" style="font-size:12px">Causas: bridas, grapas, pisadas, frío que contrae la cubierta.</text>
+  <text x="560" y="514" class="t t-m" style="font-size:12px">Suele cambiar con la temperatura.</text>
+</svg></div><figcaption><b>Macrocurva y microcurva.</b> Arriba, una fibra doblada en una curva amplia: la luz (línea naranja) rebota en el borde y sigue. En el centro, la misma fibra en una curva cerrada: en el lado de afuera, parte de la luz sale en flechas hacia el revestimiento y se pierde; la más afectada es la de onda larga. Abajo, una microcurva: el cable se ve recto, pero la fibra, apretada contra una superficie irregular, tiene ondulaciones diminutas, y en cada una se escapa un poco de luz.</figcaption></figure><div class="prose"><h3>Microcurvas: las que no se ven</h3><p>Una <b>microcurva</b> (<i>microbend</i>) es una deformación diminuta, de micras, que no se ve: la fibra apretada contra algo irregular. Aparecen cuando el cable se aplasta con una brida demasiado ajustada, cuando se pisa, cuando una grapa lo muerde contra la pared o cuando el frío contrae la cubierta del cable más que el vidrio. Su pérdida se reparte a lo largo del tramo afectado, también crece con la longitud de onda y suele <b>cambiar con la temperatura</b>: una casa que «se cae de noche en invierno» puede estar sufriendo microcurvas.</p><p>Una fibra muy doblada, además, se fatiga y se puede romper meses después: por eso las cajas tienen guías que obligan a enrollar la reserva en círculos amplios.</p><p>Pruébalo con distintas fibras y radios.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dobla la fibra</h3></div><p class="hint">Elige el tipo de fibra, achica el radio de la curva y suma vueltas. Mira cuánta luz se pierde en cada color (1310, 1490, 1550 y 1625 nm) y qué le pasa a la casa de la manzana 4, que recibía −21,7 dBm en la bajada. Empieza con una G.657.A2 a 15 mm; baja a 7 mm; después cambia a G.652.D con el mismo radio.</p><style>
+[id="03-lab-2"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-2"] svg .gp3b-s{fill:var(--muted);font-size:12px}
+[id="03-lab-2"] svg .gp3b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="03-lab-2"] svg .gp3b-v{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="03-lab-2"] svg .gp3b-eje{stroke:var(--line);stroke-width:1}
+[id="03-lab-2"] svg .gp3b-fibra{fill:none;stroke:var(--grid);stroke-width:14}
+[id="03-lab-2"] svg .gp3b-nucleo{fill:none;stroke:var(--c-fis);stroke-width:3}
+[id="03-lab-2"] svg .gp3b-fuga{stroke:var(--warm);stroke-width:2}
+[id="03-lab-2"] svg .gp3b-min{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+[id="03-lab-2"] svg .gp3b-b1310{fill:var(--c-enl)}
+[id="03-lab-2"] svg .gp3b-b1490{fill:var(--c-fis)}
+[id="03-lab-2"] svg .gp3b-b1550{fill:var(--warm)}
+[id="03-lab-2"] svg .gp3b-b1625{fill:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Tipo de fibra
+    <select id="gp3b-f" aria-label="Tipo de fibra">
+      <option value="652">G.652.D (troncal)</option>
+      <option value="a1">G.657.A1</option>
+      <option value="a2" selected>G.657.A2 (acometidas de Las Acacias)</option>
+      <option value="b3">G.657.B3</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Radio de la curva <output id="gp3b-rv">15 mm</output><input type="range" id="gp3b-r" min="3" max="40" step="0.5" value="15" aria-label="Radio de la curva en milímetros"></label>
+  <label class="ctl">Vueltas <output id="gp3b-nv">1</output><input type="range" id="gp3b-n" min="1" max="10" step="1" value="1" aria-label="Número de vueltas"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp3b-svg" viewBox="0 0 640 300" role="img" aria-label="A la izquierda, la fibra doblada con el radio elegido y la luz que escapa; a la derecha, barras con la pérdida de la curva en 1310, 1490, 1550 y 1625 nanómetros"></svg></div>
+<div class="readout texto" id="gp3b-out" aria-live="polite"></div>
+<p class="hint">Modelo aproximado, ajustado a los máximos de la norma G.657 a 1550 nm (A1: 0,75 dB por vuelta de 10 mm; A2: 0,5 dB a 7,5 mm; B3: 0,15 dB a 5 mm) y al de la G.652 (0,1 dB en 100 vueltas de 30 mm a 1625 nm). Una fibra real puede perder menos; la forma de la curva es la misma.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región empezó a llevar televisión por la misma fibra, en 1550 nm, a clientes que ya tenían Internet por GPON. En la mayoría de las casas funcionó sin tocar nada. En unas pocas, Internet seguía perfecto pero la imagen se pixelaba. Todas tenían algo en común: acometidas viejas, de fibra G.652, con curvas cerradas en las esquinas y lazos detrás de los muebles. A 1490 nm la curva costaba unas décimas y el servicio de Internet tenía margen; a 1550 nm costaba varias veces más y la señal de video, que necesita más luz, quedaba por debajo de su mínimo. La solución fue cambiar esas acometidas por G.657 y revisar las curvas en cada visita. Desde entonces, en ese operador cada instalación nueva se certifica midiendo también a 1550 nm.</p></div></section>
+<section><h2>El decibel sin miedo: por qué las pérdidas se suman y la potencia se mide en dBm</h2><div class="prose"><p>Hasta aquí aparecieron números como «pierde 0,25 dB por km», «el lazo le quita 5 dB» o «la casa recibe −21,7». Todos usan el <b>decibel</b> (dB, <i>decibel</i>), y conviene perderle el miedo, porque es la unidad con que se diseña, se mide y se repara toda la planta.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una fotocopia de una fotocopia. Cada copia sale con un porcentaje del contraste de la anterior: el 90 %, digamos. Después de tres copias, ¿cuánto queda? Hay que multiplicar: 0,9 × 0,9 × 0,9 = 0,73. Con diez copias de distintas máquinas, cada una con su porcentaje, la cuenta se vuelve tediosa. Ahora imagina que, en lugar de porcentajes, cada máquina tuviera escrito cuántos «puntos» de contraste quita: 0,5 esta, 1,2 aquella. Para saber cuánto quitan todas juntas, sumas los puntos. Eso es el decibel: <b>un puntaje que convierte las multiplicaciones en sumas</b>.</p></div><div class="prose"><h3>El decibel: cuánto se pierde</h3><p>La luz que atraviesa un tramo sale multiplicada por una fracción: la fibra deja pasar el 94 %, el splitter un octavo, el conector el 91 %. En decibeles, cada fracción se convierte en un número que se resta. La cuenta es <code>pérdida en dB = 10 × log10(potencia que entra ÷ potencia que sale)</code>, pero no hace falta hacerla: alcanza con una tabla y dos reglas.</p><div class="tbl"><table><thead><tr><th>Pérdida</th><th>Luz que queda</th><th>Cómo recordarlo</th></tr></thead><tbody><tr><td>0,1 dB</td><td>97,7 %</td><td>un buen empalme</td></tr><tr><td>0,4 dB</td><td>91 %</td><td>un conector, en el diseño</td></tr><tr><td>1 dB</td><td>79 %</td><td></td></tr><tr><td>3 dB</td><td>50 %</td><td><b>la mitad</b></td></tr><tr><td>6 dB</td><td>25 %</td><td>la mitad de la mitad</td></tr><tr><td>10 dB</td><td>10 %</td><td><b>la décima parte</b></td></tr><tr><td>20 dB</td><td>1 %</td><td>la centésima parte</td></tr><tr><td>30 dB</td><td>0,1 %</td><td>la milésima parte</td></tr></tbody></table></div><p>Las dos reglas: <b>cada 3 dB, la mitad; cada 10 dB, una décima parte</b>. Con ellas se estima casi todo de cabeza. Un splitter 1:8 reparte la luz en ocho: la mitad tres veces, 3 + 3 + 3 = 9 dB, más lo que pierde el propio chip; por eso la tabla del capítulo 4 dice 10,5 dB.</p><p>Y la ventaja de fondo: <b>las pérdidas se suman</b>. Si la luz cruza 4,6 km de fibra a 1490 nm (1,15 dB), dos splitters 1:8 (10,5 + 10,5 dB), cuatro conectores (4 × 0,4 = 1,6 dB) y ocho empalmes (8 × 0,1 = 0,8 dB), la pérdida total es 1,15 + 21 + 1,6 + 0,8 = 24,55 dB, sin multiplicar nada.</p><h3>El dBm: cuánta luz hay</h3><p>El decibel dice cuánto se pierde, pero no cuánta luz hay. Para eso se usa el <b>dBm</b> (<i>decibel-milliwatt</i>, decibeles referidos a un milivatio): la potencia comparada con 1 milivatio (mW, la milésima parte de un vatio). Cero dBm es exactamente 1 mW; lo que está por encima es positivo y lo que está por debajo, negativo.</p><div class="tbl"><table><thead><tr><th>Potencia</th><th>En dBm</th><th>Dónde aparece</th></tr></thead><tbody><tr><td>2 mW</td><td>+3 dBm</td><td>un láser típico de OLT GPON clase B+</td></tr><tr><td>1 mW</td><td>0 dBm</td><td>la referencia</td></tr><tr><td>0,1 mW = 100 µW</td><td>−10 dBm</td><td></td></tr><tr><td>0,16 mW = 160 µW</td><td>−8 dBm</td><td>lo máximo que tolera una ONT GPON clase B+</td></tr><tr><td>6,8 µW</td><td>−21,7 dBm</td><td>la casa de la manzana 4</td></tr><tr><td>2 µW</td><td>−27 dBm</td><td>lo mínimo que oye bien una ONT GPON clase B+</td></tr><tr><td>1 µW</td><td>−30 dBm</td><td></td></tr></tbody></table></div><p>(µW es un <b>microvatio</b>, la millonésima parte de un vatio.)</p><p>Los dBm se combinan con los dB con una resta: <b>potencia que llega (dBm) = potencia que sale (dBm) − pérdidas (dB)</b>. Un láser de +3 dBm con 24,55 dB de pérdidas entrega +3 − 24,55 = −21,55 dBm. Es la cuenta que, con todo detalle, hace el capítulo 6.</p><p>El rango de una ONT GPON clase B+ va de <b>−8 a −27 dBm</b> (UIT-T G.984.2). Parecen 19 «puntos»; en milivatios es de 0,16 a 0,002: una recibe 80 veces más luz que la otra, y las dos funcionan. El decibel comprime esa enorme diferencia en números manejables. Por debajo de −27 dBm, la ONT empieza a confundir unos con ceros; por encima de −8, la luz la encandila, y hace falta un <b>atenuador</b> (<i>attenuator</i>), una pieza que resta luz a propósito (capítulo 6).</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:640px" role="img" aria-label="Dos escalas para la misma potencia. A la izquierda, una regla de dBm de +5 a −35; la franja verde es el rango de una ONT GPON clase B+, de −8 a −27 dBm, y una marca naranja señala la casa de la manzana 4 en −21,7 dBm. A la derecha, la misma potencia en microvatios en una regla común de 0 a unos 3.000: +3 dBm son 2.000 microvatios, 0 dBm son 1.000, −10 dBm son 100 y todo el rango de la ONT queda apretado en el borde de abajo, entre 158 y 2 microvatios. En el medio, dos reglas: menos 3 dB es la mitad y menos 10 dB es la décima parte">
+<text x="160" y="30" text-anchor="middle" class="t t-b">En dBm</text><text x="160" y="46" text-anchor="middle" class="t t-m" style="font-size:12px">cada marca, 5 dB</text>
+<text x="700" y="30" text-anchor="middle" class="t t-b">En microvatios (µW)</text><text x="700" y="46" text-anchor="middle" class="t t-m" style="font-size:12px">regla común, lineal</text>
+<rect x="150" y="190" width="24" height="190" class="c-enl"/>
+<text x="120" y="281" text-anchor="end" class="t k-enl t-b" style="font-size:12px">rango de la ONT</text><text x="120" y="297" text-anchor="end" class="t k-enl" style="font-size:12px">−8 a −27 dBm</text>
+<line x1="162" y1="60" x2="162" y2="460" class="ln" style="stroke-width:2"/>
+<line x1="156" y1="60" x2="168" y2="60" class="ln"/><text x="186" y="64" class="t t-mono" style="font-size:12px">+5</text>
+<line x1="156" y1="110" x2="168" y2="110" class="ln"/><text x="186" y="114" class="t t-mono" style="font-size:12px">0</text>
+<line x1="156" y1="160" x2="168" y2="160" class="ln"/><text x="186" y="164" class="t t-mono" style="font-size:12px">−5</text>
+<line x1="156" y1="210" x2="168" y2="210" class="ln"/><text x="186" y="214" class="t t-mono" style="font-size:12px">−10</text>
+<line x1="156" y1="260" x2="168" y2="260" class="ln"/><text x="186" y="264" class="t t-mono" style="font-size:12px">−15</text>
+<line x1="156" y1="310" x2="168" y2="310" class="ln"/><text x="186" y="314" class="t t-mono" style="font-size:12px">−20</text>
+<line x1="156" y1="360" x2="168" y2="360" class="ln"/><text x="186" y="364" class="t t-mono" style="font-size:12px">−25</text>
+<line x1="156" y1="410" x2="168" y2="410" class="ln"/><text x="186" y="414" class="t t-mono" style="font-size:12px">−30</text>
+<line x1="156" y1="460" x2="168" y2="460" class="ln"/><text x="186" y="464" class="t t-mono" style="font-size:12px">−35</text>
+<path d="M146 327 h40" style="stroke:var(--warm);stroke-width:3"/><text x="226" y="331" class="t k-warm t-b" style="font-size:12px">−21,7 casa manzana 4</text>
+<line x1="700" y1="60" x2="700" y2="460" class="ln" style="stroke-width:2"/>
+<line x1="694" y1="460" x2="706" y2="460" class="ln"/><text x="716" y="464" class="t t-mono" style="font-size:12px">0</text>
+<line x1="694" y1="396.755" x2="706" y2="396.755" class="ln"/><text x="716" y="400.755" class="t t-mono" style="font-size:12px">500</text>
+<line x1="694" y1="333.51" x2="706" y2="333.51" class="ln"/><text x="716" y="337.51" class="t t-mono" style="font-size:12px">1.000</text>
+<line x1="694" y1="270.265" x2="706" y2="270.265" class="ln"/><text x="716" y="274.265" class="t t-mono" style="font-size:12px">1.500</text>
+<line x1="694" y1="207.02" x2="706" y2="207.02" class="ln"/><text x="716" y="211.02" class="t t-mono" style="font-size:12px">2.000</text>
+<line x1="694" y1="143.774" x2="706" y2="143.774" class="ln"/><text x="716" y="147.774" class="t t-mono" style="font-size:12px">2.500</text>
+<line x1="694" y1="80.5294" x2="706" y2="80.5294" class="ln"/><text x="716" y="84.5294" class="t t-mono" style="font-size:12px">3.000</text>
+<rect x="688" y="439.953" width="24" height="19.795" class="c-enl"/>
+<text x="790" y="425.953" class="t k-enl t-b" style="font-size:12px">todo el rango de la ONT:</text><text x="790" y="441.953" class="t k-enl" style="font-size:12px">158 a 2 µW, en el borde</text>
+<path d="M480 80 C 580 80, 600 207.619, 690 207.619" class="ln ln-d"/>
+<text x="210" y="84" class="t" style="font-size:12px">+3 dBm = 2.000 µW (láser de la OLT)</text>
+<path d="M480 110 C 580 110, 600 333.51, 690 333.51" class="ln ln-d"/>
+<text x="210" y="114" class="t" style="font-size:12px">0 dBm = 1.000 µW</text>
+<rect x="280" y="376" width="300" height="104" rx="10" class="caja"/>
+<text x="430" y="402" text-anchor="middle" class="t t-b">Dos reglas</text>
+<text x="300" y="428" class="t">−3 dB → queda la mitad</text>
+<text x="300" y="452" class="t">−10 dB → queda la décima parte</text>
+<text x="300" y="472" class="t t-m" style="font-size:12px">y las pérdidas en dB se suman</text>
+</svg></div><figcaption><b>Dos reglas para el mismo número.</b> A la izquierda, una escala vertical de dBm, de +5 arriba a −35 abajo; la franja verde es el rango de una ONT GPON clase B+, de −8 a −27 dBm, y la marca naranja es la casa de la manzana 4, en −21,7. A la derecha, la misma escala en microvatios, en una regla común: 2.000 µW arriba y apenas 2 µW en el borde de abajo de la franja; casi toda la regla lineal queda vacía, y por eso los técnicos prefieren los dBm. Las líneas punteadas unen el mismo valor en las dos reglas. Abajo, en un recuadro, las dos reglas de bolsillo: «−3 dB = la mitad» y «−10 dB = la décima parte».</figcaption></figure><figure class="fig fig-flujo" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:640px" role="img" aria-label="Flujo de un destello de luz de la central a la casa más lejana de Las Acacias, con cinco participantes: el láser de la OLT, el armario, la caja de la manzana, la roseta y la ONT. Uno: la luz sale con +3 dBm y cruza el conector del repartidor, quedan +2,6. Dos: recorre 3 km de troncal y el splitter 1:8 del armario con sus conectores, quedan −9,5 dBm. Tres: recorre 1,4 km de distribución, quedan −9,8. Cuatro: el splitter 1:8 de la caja con sus conectores, quedan −21,1. Cinco: la acometida, −21,2. Seis: el conector de la roseta, y la ONT recibe −21,6 dBm, unos 7 microvatios, dentro del rango de −8 a −27. Flechas punteadas de vuelta: los ecos de los conectores">
+  <defs>
+    <marker id="gp36-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="gp36-fl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="20" y="14" width="120" height="50" rx="10" class="d-oper"/><text x="80" y="36" text-anchor="middle" class="t t-b">Láser OLT</text><text x="80" y="54" text-anchor="middle" class="t" style="font-size:12px">central</text>
+  <rect x="170" y="14" width="120" height="50" rx="10" class="c-fis"/><text x="230" y="36" text-anchor="middle" class="t t-b">Armario</text><text x="230" y="54" text-anchor="middle" class="t" style="font-size:12px">splitter 1:8</text>
+  <rect x="320" y="14" width="120" height="50" rx="10" class="c-fis"/><text x="380" y="36" text-anchor="middle" class="t t-b">Caja</text><text x="380" y="54" text-anchor="middle" class="t" style="font-size:12px">splitter 1:8</text>
+  <rect x="470" y="14" width="120" height="50" rx="10" class="d-casa"/><text x="530" y="36" text-anchor="middle" class="t t-b">Roseta</text><text x="530" y="54" text-anchor="middle" class="t" style="font-size:12px">en la pared</text>
+  <rect x="620" y="14" width="120" height="50" rx="10" class="d-casa"/><text x="680" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="680" y="54" text-anchor="middle" class="t" style="font-size:12px">casa más lejana</text>
+  <g class="vida"><line x1="80" y1="64" x2="80" y2="470"/><line x1="230" y1="64" x2="230" y2="470"/><line x1="380" y1="64" x2="380" y2="470"/><line x1="530" y1="64" x2="530" y2="470"/><line x1="680" y1="64" x2="680" y2="470"/></g>
+
+  <text x="800" y="40" class="t t-b">Queda</text><text x="890" y="40" class="t t-m" style="font-size:12px">µW</text>
+
+  
+  <path d="M80 104 h40 v18 h-36" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="128" y="110" class="t" style="font-size:12px">① sale con +3 dBm; conector −0,4</text>
+  <text x="800" y="118" class="t t-b t-mono">+2,6</text><text x="890" y="118" class="t t-mono t-m">1.820</text>
+
+  
+  <line x1="80" y1="168" x2="226" y2="168" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="88" y="160" class="t" style="font-size:12px">② 3 km: −0,75</text>
+  <path d="M230 176 h40 v22 h-36" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="278" y="190" class="t" style="font-size:12px">1:8 y 2 conectores: −11,3</text>
+  <path d="M226 210 H 86" class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#gp36-fl-w)"/>
+  <text x="96" y="226" class="t k-warm" style="font-size:12px">eco de los conectores</text>
+  <text x="800" y="196" class="t t-b t-mono">−9,5</text><text x="890" y="196" class="t t-mono t-m">114</text>
+
+  
+  <line x1="230" y1="262" x2="376" y2="262" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="238" y="254" class="t" style="font-size:12px">③ 1,4 km: −0,35</text>
+  <text x="800" y="266" class="t t-b t-mono">−9,8</text><text x="890" y="266" class="t t-mono t-m">105</text>
+
+  
+  <path d="M380 296 h40 v22 h-36" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="428" y="310" class="t" style="font-size:12px">④ 1:8 y 2 conectores: −11,3</text>
+  <path d="M376 334 H 236" class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#gp36-fl-w)"/>
+  <text x="246" y="350" class="t k-warm" style="font-size:12px">eco</text>
+  <text x="800" y="316" class="t t-b t-mono">−21,1</text><text x="890" y="316" class="t t-mono t-m">7,8</text>
+
+  
+  <line x1="380" y1="384" x2="526" y2="384" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="388" y="376" class="t" style="font-size:12px">⑤ acometida: −0,05</text>
+  <text x="800" y="388" class="t t-b t-mono">−21,2</text><text x="890" y="388" class="t t-mono t-m">7,7</text>
+
+  
+  <line x1="530" y1="436" x2="676" y2="436" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp36-fl)"/>
+  <text x="538" y="428" class="t" style="font-size:12px">⑥ conector: −0,4</text>
+  <rect x="790" y="420" width="150" height="28" rx="6" class="c-enl"/>
+  <text x="800" y="440" class="t t-b t-mono">−21,6</text><text x="890" y="440" class="t t-mono">7,0</text>
+
+  <line x1="780" y1="60" x2="780" y2="470" class="ln"/>
+  <text x="480" y="496" text-anchor="middle" class="t t-m" style="font-size:12px">Pérdida total: 24,55 dB. Llega el 0,35 % de la luz, y es suficiente: el mínimo de la ONT GPON clase B+ es −27 dBm (2 µW).</text>
+  <text x="480" y="514" text-anchor="middle" class="t t-m" style="font-size:12px">Bajada de GPON a 1490 nm, con valores de diseño. El capítulo 6 hace esta cuenta con todo detalle.</text>
+</svg></div><figcaption><b>El viaje de un destello de luz, de la central a la casa más lejana.</b> Cinco participantes: el láser de la OLT, el armario de la entrada del barrio, la caja de la manzana, la roseta de la casa y la ONT; el tiempo corre hacia abajo. ① La luz sale con +3 dBm y cruza el conector del repartidor. ② Recorre 3 km de troncal y llega al splitter 1:8 del armario. ③ Sale de él con una octava parte, y algo menos, por el cable de distribución. ④ Llega al splitter 1:8 de la caja, que vuelve a dividirla. ⑤ Recorre la acometida hasta la roseta. ⑥ La ONT recibe unos −21,6 dBm. A la derecha, la potencia en cada punto, en dBm y en microvatios: se pierde el 99,7 % de la luz, y aun así queda dentro del rango. Las flechas punteadas que vuelven son los ecos de cada conector, que la próxima sección explica.</figcaption></figure><div class="prose"><p>Juega con la cuenta. Fíjate en lo distinto que se ven los mismos pasos en decibeles y en milivatios.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El decibel en la mano</h3></div><p class="hint">Elige la potencia del láser y agrega elementos al camino: kilómetros de fibra, conectores, empalmes y splitters. Arriba verás la potencia en dBm, que baja en escalones que se suman; abajo, la misma luz en microvatios, que se desploma. Prueba el botón «El camino de Las Acacias» y luego agrega un splitter 1:2: mira cómo la luz cae a la mitad y el dBm baja solo 3,4.</p><style>
+[id="03-lab-1"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-1"] svg .gp3a-s{fill:var(--muted);font-size:12px}
+[id="03-lab-1"] svg .gp3a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="03-lab-1"] svg .gp3a-v{fill:var(--ink);font:700 11px var(--f-mono)}
+[id="03-lab-1"] svg .gp3a-eje{stroke:var(--line);stroke-width:1}
+[id="03-lab-1"] svg .gp3a-rango{fill:var(--good-soft)}
+[id="03-lab-1"] svg .gp3a-rangot{fill:var(--good);font-size:12px;font-weight:700}
+[id="03-lab-1"] svg .gp3a-linea{stroke:var(--c-fis);stroke-width:3;fill:none}
+[id="03-lab-1"] svg .gp3a-pto{fill:var(--card);stroke:var(--c-fis);stroke-width:2}
+[id="03-lab-1"] svg .gp3a-bar{fill:var(--c-fis)}
+[id="03-lab-1"] svg .gp3a-fin{fill:var(--accent)}
+[id="03-lab-1"] .gp3a-btns button{font-size:.82rem}
+</style>
+<div class="ctls">
+  <label class="ctl">Potencia del láser <output id="gp3a-pv">+3 dBm</output><input type="range" id="gp3a-p" min="-2" max="7" step="0.5" value="3" aria-label="Potencia del láser en dBm"></label>
+</div>
+<div class="btns gp3a-btns" role="group" aria-label="Agregar elementos al camino">
+  <button type="button" data-gp3a="km">+1 km de fibra (0,25 dB)</button>
+  <button type="button" data-gp3a="con">+ conector (0,4 dB)</button>
+  <button type="button" data-gp3a="emp">+ empalme (0,1 dB)</button>
+  <button type="button" data-gp3a="s2">+ splitter 1:2 (3,4 dB)</button>
+  <button type="button" data-gp3a="s8">+ splitter 1:8 (10,5 dB)</button>
+  <button type="button" data-gp3a="s32">+ splitter 1:32 (16,7 dB)</button>
+</div>
+<div class="btns">
+  <button type="button" id="gp3a-acacias" class="primary">El camino de Las Acacias</button>
+  <button type="button" id="gp3a-quitar">Quitar el último</button>
+  <button type="button" id="gp3a-vaciar">Vaciar</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp3a-svg" viewBox="0 0 640 400" role="img" aria-label="Arriba, la potencia en dBm después de cada elemento del camino, en escalones; abajo, la misma luz en microvatios, en barras"></svg></div>
+<div class="readout texto" id="gp3a-out" aria-live="polite"></div>
+<p class="hint">Valores de diseño de ejemplo, para la bajada de GPON a 1490 nm. El rango verde es el de una ONT GPON clase B+: de −8 a −27 dBm.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Convierte decibeles en luz con la consola del navegador</h3></div><p>La consola de las herramientas de desarrollador (<i>DevTools</i>) de cualquier navegador es una calculadora científica. Ábrela con F12 (o Cmd+Opción+J en un Mac con Chrome) y elige la pestaña <i>Console</i>. Escribe cada línea y pulsa Enter; solo calcula, no cambia nada.</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>10 * Math.log10(0.5)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>10 * Math.log10(1/8)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Math.pow(10, -10.5 / 10)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>3 - (0.4 + 4.6 * 0.25 + 10.5 + 10.5 + 5 * 0.4)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Math.pow(10, -21.55 / 10) * 1000</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Math.pow(10, -27 / 10) * 1000</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>La primera línea da la pérdida de dividir la luz a la mitad; la segunda, la de dividirla en ocho sin pérdidas del chip.</span></li><li><span>La tercera dice qué fracción de la luz sale por cada salida de un splitter 1:8 real, de 10,5 dB.</span></li><li><span>La cuarta es la cuenta de la casa más lejana de Las Acacias, en dBm.</span></li><li><span>Las dos últimas pasan dBm a microvatios: la casa más lejana y el mínimo de la ONT.</span></li></ol><p><b>Qué observar:</b> dividir a la mitad son −3,01 dB y dividir en ocho, −9,03 dB; el splitter real deja pasar 0,089, menos de un octavo (0,125), porque el chip también se queda con algo. La casa más lejana recibe unos −21,55 dBm, que son unos 7 microvatios, frente a los 2 microvatios del mínimo: más del triple de lo necesario, aunque en decibeles parezca «solo» 5,45 de diferencia. Si tu navegador muestra muchos decimales, es normal.</p></div></section>
+<section><h2>Reflexiones y conectores en ángulo (APC)</h2><div class="prose"><p>Hasta aquí, toda la luz que se pierde «desaparece»: escapa en una curva o se dispersa en el vidrio. Pero en cada lugar donde la luz cruza de un vidrio a otro, o del vidrio al aire, una pequeña parte <b>rebota y vuelve hacia atrás</b>. Es una <b>reflexión</b> (<i>reflection</i>), como el reflejo tenue que ves en una ventana de noche. En la fibra pasa en cada conector, en cada punta suelta y en cada empalme mal hecho.</p><p>La luz reflejada causa dos problemas:</p><ol class="steps"><li><span><b>Perturba al láser que la emitió.</b> Un láser es un instrumento delicado: si le vuelve su propia luz, se pone «nervioso» y su señal se ensucia con ruido.</span></li><li><span><b>Se suma como un eco.</b> La luz reflejada puede rebotar otra vez y llegar a la ONT un poco después que la original. Para Internet es un problema menor; para el video en 1550 nm es grave, porque el eco se ve en la imagen.</span></li></ol><p>La cantidad de luz que vuelve se mide como <b>pérdida de retorno</b> (<i>return loss</i>), en dB: cuántos decibeles más débil que la luz original vuelve el reflejo. Cuanto <b>más alto</b>, mejor: 50 dB de pérdida de retorno quiere decir que vuelve una cienmilésima parte. La norma G.984.2 pide que la red de distribución completa tenga una pérdida de retorno de al menos 32 dB.</p><h3>Por qué los conectores PON son verdes</h3><p>Un <b>conector</b> (<i>connector</i>) une dos fibras enfrentando sus puntas pulidas dentro de un adaptador. Lo que decide cuánto refleja es la forma de esa punta:</p><ul><li><b>PC</b> (<i>Physical Contact</i>, contacto físico): punta levemente redondeada, para que los núcleos se toquen sin aire en el medio. Refleja bastante: pérdida de retorno de unos 40 dB. Hoy casi no se usa en las redes de operador.</li><li><b>UPC</b> (<i>Ultra Physical Contact</i>, contacto físico ultra): el mismo redondeo, con un pulido más fino. Llega a unos 50 dB o más. Es <b>azul</b> por convención.</li><li><b>APC</b> (<i>Angled Physical Contact</i>, contacto físico en ángulo): la punta está pulida con una inclinación de <b>8 grados</b>. La luz que rebota no vuelve por el núcleo: sale en ángulo y se pierde en el revestimiento. Llega a 60 dB o más, y es <b>verde</b> por convención.</li></ul><p>En una PON se usa APC casi en todas partes, por tres razones: hay muchos conectores en el camino y sus reflexiones se suman; el láser de la ONT es barato y sensible a la luz que le vuelve; y si algún día el operador agrega video en 1550 nm, necesita una planta con muy pocos reflejos. El tipo de conector más común es el <b>SC/APC</b>, un conector <b>SC</b> (<i>Subscriber Connector</i>, conector de abonado) con pulido APC: el conector verde y cuadrado que se ve en las cajas y las rosetas; el capítulo 5 cuenta los tipos de conectores y de empalmes.</p></div><figure class="fig fig-esquema" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:640px" role="img" aria-label="Dos uniones de conectores vistas de costado. Arriba, dos conectores UPC de punta plana: la luz cruza la unión y una pequeña parte rebota de vuelta por el mismo núcleo hacia el láser, con una pérdida de retorno de unos 50 dB. Abajo, dos conectores APC con las caras pulidas a 8 grados: el reflejo sale inclinado, choca con el revestimiento y se pierde, con una pérdida de retorno de 60 dB o más. A la derecha, la regla de colores: azul para UPC, verde para APC, y una cruz sobre la mezcla de los dos, que deja una cuña de aire y pierde varios decibeles">
+  <defs>
+    <marker id="gp35-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="gp35-fl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+
+  
+  <text x="20" y="30" class="t t-b">UPC: punta plana</text>
+  <text x="20" y="48" class="t t-m" style="font-size:12px">conector azul</text>
+  <path d="M60 80 H 330 Q 338 110 330 140 H 60 Z" class="c-red" style="fill-opacity:.35"/>
+  <path d="M600 80 H 340 Q 332 110 340 140 H 600 Z" class="c-red" style="fill-opacity:.35"/>
+  <line x1="60" y1="110" x2="600" y2="110" style="stroke:var(--line);stroke-width:10"/>
+  <path d="M70 104 H 560" class="ln s-fis" style="stroke-width:3" marker-end="url(#gp35-fl)"/>
+  <path d="M330 118 H 90" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#gp35-fl-w)"/>
+  <text x="90" y="166" class="t k-warm t-b" style="font-size:12px">el reflejo vuelve por el núcleo, hacia el láser</text>
+  <text x="380" y="166" class="t t-m" style="font-size:12px">pérdida de retorno: unos 50 dB</text>
+  <text x="100" y="74" class="t t-m" style="font-size:12px">hacia la ONT →</text>
+
+  
+  <text x="20" y="230" class="t t-b">APC: punta en ángulo de 8°</text>
+  <text x="20" y="248" class="t t-m" style="font-size:12px">conector verde</text>
+  <path d="M60 280 H 338 L 326 340 H 60 Z" class="c-enl" style="fill-opacity:.35"/>
+  <path d="M600 280 H 342 L 330 340 H 600 Z" class="c-enl" style="fill-opacity:.35"/>
+  <line x1="60" y1="310" x2="600" y2="310" style="stroke:var(--line);stroke-width:10"/>
+  <path d="M70 306 H 560" class="ln s-fis" style="stroke-width:3" marker-end="url(#gp35-fl)"/>
+  <path d="M331 314 L 240 344" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#gp35-fl-w)"/>
+  <text x="90" y="370" class="t k-warm t-b" style="font-size:12px">el reflejo sale en ángulo y se pierde</text>
+  <text x="380" y="370" class="t t-m" style="font-size:12px">pérdida de retorno: 60 dB o más</text>
+  <text x="20" y="410" class="t" style="font-size:12px">Ángulo exagerado en el dibujo para que se vea.</text>
+
+  
+  <rect x="650" y="70" width="290" height="330" rx="12" class="caja"/>
+  <text x="795" y="98" text-anchor="middle" class="t t-b">La regla de colores</text>
+  <rect x="680" y="120" width="40" height="30" rx="5" class="c-red"/><text x="732" y="140" class="t">UPC, plano</text>
+  <rect x="680" y="166" width="40" height="30" rx="5" class="c-enl"/><text x="732" y="186" class="t">APC, en ángulo: la PON</text>
+  <line x1="670" y1="214" x2="920" y2="214" class="ln" style="stroke-dasharray:2 4"/>
+  <rect x="690" y="236" width="40" height="30" rx="5" class="c-red"/>
+  <rect x="730" y="236" width="40" height="30" rx="5" class="c-enl"/>
+  <path d="M684 230l92 42M776 230l-92 42" style="stroke:var(--warm);stroke-width:3.5"/>
+  <text x="790" y="250" class="t t-b k-warm">Nunca</text><text x="790" y="266" class="t k-warm">azul con verde</text>
+  <text x="670" y="306" class="t" style="font-size:12px">Queda una cuña de aire entre los</text>
+  <text x="670" y="324" class="t" style="font-size:12px">núcleos: se pierden varios dB, se</text>
+  <text x="670" y="342" class="t" style="font-size:12px">refleja mucha luz y las puntas</text>
+  <text x="670" y="360" class="t" style="font-size:12px">se pueden rayar.</text>
+</svg></div><figcaption><b>Una punta plana y una en ángulo.</b> Arriba, dos conectores UPC enfrentados: la luz (naranja) cruza la unión y una pequeña parte rebota de vuelta por el mismo núcleo, hacia el láser (flecha roja punteada); pérdida de retorno de unos 50 dB. Abajo, dos conectores APC con sus caras a 8 grados: el reflejo sale inclinado, choca con el revestimiento y se pierde; pérdida de retorno de 60 dB o más. A la derecha, la regla de color: azul para UPC, verde para APC, y una cruz sobre la mezcla de los dos.</figcaption></figure><div class="prose"><h3>La regla de oro: nunca mezclar verde con azul</h3><p>Un conector APC y uno UPC entran en el mismo adaptador, pero no encajan bien: una cara está inclinada y la otra no, así que entre los núcleos queda una cuña de aire. El resultado es una pérdida de varios decibeles, un reflejo fuerte y, muchas veces, las puntas rayadas, que ya no sirven aunque después se conecten bien. Un cordón azul en un puerto verde es una de las causas de «potencia baja» que un técnico revisa primero.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca en la norma cuánto puede perder una curva</h3></div><p>Las recomendaciones vigentes de la UIT-T se descargan gratis. Abre la página de la <a href="https://www.itu.int/rec/T-REC-G.657" target="_blank" rel="noopener">G.657</a>, la fibra resistente a curvas, elige la versión en vigor (<i>In force</i>) y descarga el PDF en inglés. No necesitas registrarte.</p><ol class="steps"><li><span>Busca la tabla de las fibras de categoría A (<i>Table A</i>, «G.657.A attributes») y, dentro de ella, la fila de pérdida por macrocurvas (<i>Macrobending loss</i>).</span></li><li><span>Anota, para la A1 y la A2, el radio (<i>Radius</i>), el número de vueltas (<i>Number of turns</i>) y la pérdida máxima a 1550 y a 1625 nm.</span></li><li><span>Haz lo mismo en la tabla de la categoría B para la B3.</span></li><li><span>Compara cada pérdida a 1625 nm con la de 1550 nm.</span></li></ol><p><b>Qué observar:</b> con una vuelta de 10 mm de radio, la A1 puede perder hasta 0,75 dB a 1550 nm y el doble a 1625; la A2, con 7,5 mm, hasta 0,5 dB, y la B3, con 5 mm, solo 0,15 dB. En todas, el color de onda más larga pierde más: es la razón por la que las curvas se detectan midiendo a 1550 o 1625 nm. Fíjate también en que la norma no promete que una curva no cueste nada: promete un máximo. Si la página de la UIT cambió de diseño, busca «G.657» en su buscador de recomendaciones.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un cliente llama porque «se corta de vez en cuando» y la OLT muestra que su ONT recibe −26 o −27 dBm, está en el borde: cualquier cambio de temperatura o un mueble que se movió contra la acometida lo saca de rango. Atención no puede ver la curva, pero puede preguntar algo útil: «¿movieron algo cerca del cable blanco fino que entra a la casa?». Y el técnico que llega sabe por dónde empezar: las curvas de la acometida, el conector de la roseta (¿verde con verde?) y el de la caja. Cómo lee la OLT la potencia de cada ONT se cuenta en los cursos <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a> y <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a>.</p></div><div class="prose"><p>Volvamos al reporte del principio. La casa de la manzana 9 está más cerca que la de la 4, pero el lazo apretado detrás del ropero le quitaba casi 5 dB a 1490 nm: dos tercios de la luz. Con −26,5 dBm, al borde del mínimo, bastaba que alguien empujara el ropero para que se cayera. El técnico volvió, deshizo el lazo, lo reemplazó por una vuelta amplia en una caja de reserva y midió −21,9 dBm.</p><p>La idea con la que cierra este capítulo es la que se usará en todo el curso: <b>en fibra todo se cuenta en decibeles: cada tramo, cada curva y cada conector restan, y las pérdidas se suman.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencia una fibra G.657 de una G.652.D, y dónde se usa cada una?</summary><p>Tienen el mismo grosor y casi el mismo núcleo, pero la G.657 está diseñada para perder mucha menos luz en curvas cerradas. La G.652.D se usa en el troncal y la distribución; la G.657, en acometidas y dentro de los edificios.</p></details><details><summary>¿Qué colores usa GPON y cuáles XGS-PON, y en qué sentido va cada uno?</summary><p>GPON baja en 1490 nm y sube en 1310 nm; XGS-PON baja en 1577 nm y sube en 1270 nm.</p></details><details><summary>¿Por qué 1310 nm pierde más luz por kilómetro que 1550 nm?</summary><p>Por la dispersión de Rayleigh: las diminutas irregularidades del vidrio desvían mucho más la luz de onda corta.</p></details><details><summary>Una curva cerrada en la acometida, ¿afecta más a la bajada o a la subida de GPON?</summary><p>A la bajada, en 1490 nm: los colores de onda larga escapan antes en las curvas. La subida, en 1310 nm, sufre menos.</p></details><details><summary>Una casa recibe −24 dBm y se le agrega un conector sucio que pierde 3 dB. ¿Cuánto recibe ahora y qué fracción de la luz perdió?</summary><p>−27 dBm: perdió la mitad de la luz y quedó justo en el mínimo de una ONT GPON clase B+.</p></details><details><summary>¿Por qué no se debe conectar un cordón azul en un adaptador verde?</summary><p>Porque el azul es UPC, de punta plana, y el verde es APC, de punta a 8 grados: no encajan, queda aire entre los núcleos, se pierden varios decibeles, se refleja mucha luz y las puntas se pueden rayar.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la dispersión cromática y por qué empieza a ser un problema en las PON de 10 Gbps y más?<small>Pista: busca «dispersión cromática fibra G.652 1310 1550».</small></li><li>¿Cómo se fabrica una fibra de bajo pico de agua y por qué el agua absorbe luz justo cerca de 1383 nm?<small>Pista: busca «OH absorption peak 1383 nm fibra».</small></li><li>¿Qué es el diámetro de campo modal (<i>mode field diameter</i>) y por qué un empalme entre fibras distintas puede mostrar una «ganancia» falsa en un OTDR?<small>Pista: busca «OTDR gainer mode field diameter mismatch».</small></li><li>¿Qué otras unidades usan decibeles, como dBi, dBµV o dB SPL, y a qué se refiere cada una?</li><li>¿Qué es la interferencia Raman entre la bajada de 1490 nm y el video de 1550 nm cuando viajan juntos?<small>Pista: busca «Raman crosstalk RF video overlay GPON».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/17-la-fibra-y-la-red-de-distribucion-optica.html" target="_blank" rel="noopener">La fibra y la red de distribución óptica, capítulo 17 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.652" target="_blank" rel="noopener">Recomendación UIT-T G.652: fibra monomodo <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.657" target="_blank" rel="noopener">Recomendación UIT-T G.657: fibra resistente a curvas para la red de acceso <small>norma</small></a><a class="vid" href="https://www.thefoa.org/tech/ref/basic/dB.html" target="_blank" rel="noopener">El decibel en la fibra óptica, de la Fiber Optic Association (inglés) <small>lectura</small></a><a class="vid" href="https://www.thefoa.org/tech/ref/testing/test/reflectance.html" target="_blank" rel="noopener">Reflectancia y pérdida de retorno, de la Fiber Optic Association (inglés) <small>lectura</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Decibelio" target="_blank" rel="noopener">Decibelio (Wikipedia) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // pérdida por vuelta a 1550 nm: L0 a R0 mm, crece como exp(-k (R-R0))
+  const F={'652':{n:'G.652.D',L0:4,R0:10,k:0.45,rmin:30},a1:{n:'G.657.A1',L0:0.75,R0:10,k:0.68,rmin:10},a2:{n:'G.657.A2',L0:0.5,R0:7.5,k:0.66,rmin:7.5},b3:{n:'G.657.B3',L0:0.15,R0:5,k:0.32,rmin:5}};
+  const COL=[[1310,0.2,'gp3b-b1310','subida GPON'],[1490,0.6,'gp3b-b1490','bajada GPON'],[1550,1,'gp3b-b1550','video'],[1625,2,'gp3b-b1625','luz de prueba']];
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const fx=x=>x>=10?f(x,0):x>=1?f(x,1):x>=0.1?f(x,2):f(x,3);
+  function calc(){
+    const t=F[$('#gp3b-f').value], R=+$('#gp3b-r').value, N=+$('#gp3b-n').value;
+    $('#gp3b-rv').textContent=f(R,1).replace(',0','')+' mm';$('#gp3b-nv').textContent=N;
+    const vuelta=t.L0*Math.exp(-t.k*(R-t.R0));
+    const L=COL.map(c=>Math.min(vuelta*c[1]*N,40));
+    // dibujo: círculo con radio a escala (3 px por mm)
+    const cx=150, cy=160, rp=Math.min(Math.max(R*3,8),110);
+    let h='';
+    const A=' A'+rp+' '+rp+' 0 0 0 ';
+    const lazo='M20 '+(cy+rp)+' H'+cx+A+(cx+rp)+' '+cy+A+cx+' '+(cy-rp)+A+(cx-rp)+' '+cy+A+cx+' '+(cy+rp)+' L'+(cx+rp+40)+' '+(cy+rp);
+    h+='<path d="'+lazo+'" class="gp3b-fibra"/><path d="'+lazo+'" class="gp3b-nucleo"/><circle cx="'+cx+'" cy="'+cy+'" r="'+Math.min(t.rmin*3,110)+'" class="gp3b-min"/>';
+    const nf=Math.min(16,Math.round(Math.min(L[1],20)*1.6));
+    for(let i=0;i<nf;i++){const a=-Math.PI/2+(i+0.5)*(2*Math.PI/Math.max(nf,1));const x1=cx+Math.cos(a)*(rp+6),y1=cy+Math.sin(a)*(rp+6),x2=cx+Math.cos(a)*(rp+20),y2=cy+Math.sin(a)*(rp+20);h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="gp3b-fuga"/>';}
+    h+='<text x="20" y="20" class="gp3b-t">'+t.n+' · radio '+f(R,1).replace(',0','')+' mm'+(N>1?' · '+N+' vueltas':'')+'</text>';
+    h+='<text x="20" y="294" class="gp3b-s">punteado: radio mínimo de referencia ('+f(t.rmin,1).replace(',0','')+' mm)</text>';
+    // barras (escala logarítmica de 0,001 a 40 dB)
+    const bx=330, bw=290, X=v=>bx+bw*(Math.log10(Math.max(v,0.001))+3)/(Math.log10(40)+3);
+    h+='<text x="'+bx+'" y="20" class="gp3b-t">Pérdida de la curva</text>';
+    [0.01,0.1,1,10].forEach(v=>{h+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="254" class="gp3b-eje" style="stroke-dasharray:2 4"/><text x="'+X(v)+'" y="272" text-anchor="middle" class="gp3b-s">'+fx(v)+' dB</text>';});
+    COL.forEach((c,i)=>{const y=50+i*52;h+='<text x="'+bx+'" y="'+(y+2)+'" class="gp3b-s">'+c[0]+' nm · '+c[3]+'</text><rect x="'+bx+'" y="'+(y+8)+'" width="'+Math.max(X(L[i])-bx,2)+'" height="16" rx="3" class="'+c[2]+'"/>'+(X(L[i])>bx+bw-45?'<text x="'+(X(L[i])-6)+'" y="'+(y+21)+'" text-anchor="end" class="gp3b-v" style="fill:var(--card)">':'<text x="'+(X(L[i])+6)+'" y="'+(y+21)+'" class="gp3b-v">')+(L[i]>=40?'≥ 40':fx(L[i]))+'</text>';});
+    h+='<text x="'+bx+'" y="294" class="gp3b-s">escala logarítmica: cada marca, diez veces más</text>';
+    $('#gp3b-svg').innerHTML=h;
+    const casa=-21.7-L[1], ok=casa>=-27;
+    let r='<span class="big">A 1490 nm, la curva quita '+fx(L[1])+' dB; a 1550, '+fx(L[2])+' dB; a 1310, solo '+fx(L[0])+' dB.</span>';
+    r+='<span class="'+(ok?'ok':'warn')+'">La casa de la manzana 4 pasa de −21,7 a '+f(casa,1).replace('-','−')+' dBm en la bajada: '+(ok?(casa<-24?'sigue funcionando, pero ya casi sin margen.':'sigue dentro del rango.'):'queda fuera de rango, por debajo de −27 dBm: la ONT pierde datos o se cae.')+'</span>';
+    if(R<t.rmin)r+='<span class="warn">El radio está por debajo del mínimo de referencia de la '+t.n+': además de la luz, se arriesga a que el vidrio se fatigue y se rompa con el tiempo.</span>';
+    if(L[2]>=3*L[0]&&L[2]>0.3)r+='<span>Mira la diferencia entre colores: por eso un técnico que mide a 1310 y a 1550 nm puede distinguir una curva de un empalme.</span>';
+    $('#gp3b-out').innerHTML=r;
+  }
+  $('#gp3b-f').addEventListener('change',calc);['#gp3b-r','#gp3b-n'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const TIPOS={km:{n:'fibra',db:0.25},con:{n:'conector',db:0.4},emp:{n:'empalme',db:0.1},s2:{n:'1:2',db:3.4},s8:{n:'1:8',db:10.5},s32:{n:'1:32',db:16.7}};
+  let pasos=[];
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const fd=x=>(x>0?'+':'')+f(x,1).replace('-','−');
+  const uw=mw=>{const u=mw*1000;return u>=100?f(u,0):u>=1?f(u,1):f(u,3);};
+  function agregar(t,km){
+    if(t==='km'&&pasos.length&&pasos[pasos.length-1].t==='km'){pasos[pasos.length-1].km+=(km||1);}
+    else pasos.push({t,km:t==='km'?(km||1):0});
+    if(pasos.length>16)pasos.shift();
+  }
+  const perd=p=>p.t==='km'?p.km*TIPOS.km.db:TIPOS[p.t].db;
+  const nom=p=>p.t==='km'?f(p.km,1)+' km':TIPOS[p.t].n;
+  function calc(){
+    const P0=+$('#gp3a-p').value;$('#gp3a-pv').textContent=fd(P0)+' dBm';
+    const niveles=[P0];let L=0;pasos.forEach(p=>{L+=perd(p);niveles.push(P0-L);});
+    const n=niveles.length, x0=70, x1=620, dx=(x1-x0)/Math.max(n-1,1);
+    const Y=d=>20+(8-d)*(190/48);
+    let h='';
+    h+='<rect x="'+x0+'" y="'+Y(-8)+'" width="'+(x1-x0)+'" height="'+(Y(-27)-Y(-8))+'" class="gp3a-rango"/><text x="'+(x1-4)+'" y="'+(Y(-27)-6)+'" text-anchor="end" class="gp3a-rangot">rango de la ONT</text>';
+    [5,0,-10,-20,-30,-40].forEach(d=>{h+='<line x1="'+x0+'" y1="'+Y(d)+'" x2="'+x1+'" y2="'+Y(d)+'" class="gp3a-eje" style="stroke-dasharray:2 4"/><text x="'+(x0-6)+'" y="'+(Y(d)+4)+'" text-anchor="end" class="gp3a-s">'+fd(d).replace(',0','')+'</text>';});
+    h+='<text x="8" y="14" class="gp3a-s">dBm</text>';
+    let d='M'+x0+' '+Y(niveles[0]);
+    for(let i=1;i<n;i++){d+=' H'+(x0+i*dx)+' V'+Y(Math.max(niveles[i],-40));}
+    h+='<path d="'+d+'" class="gp3a-linea"/>';
+    niveles.forEach((v,i)=>{h+='<circle cx="'+(x0+i*dx)+'" cy="'+Y(Math.max(v,-40))+'" r="3.5" class="gp3a-pto"/>';});
+    // barras en µW
+    const yb=390, hb=140, mw0=Math.pow(10,P0/10);
+    h+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" class="gp3a-eje"/><text x="8" y="'+(yb-hb-6)+'" class="gp3a-s">µW</text>';
+    const bw=Math.min(28,dx*0.6);
+    niveles.forEach((v,i)=>{const mw=Math.pow(10,v/10), hh=Math.max(hb*mw/mw0,0.6), x=x0+i*dx-bw/2;
+      h+='<rect x="'+x+'" y="'+(yb-hh)+'" width="'+bw+'" height="'+hh+'" class="'+(i===n-1&&n>1?'gp3a-fin':'gp3a-bar')+'"/>';
+      if(i===0||i===n-1||n<=8)h+='<text x="'+(x0+i*dx)+'" y="'+(yb-hh-4)+'" text-anchor="middle" class="gp3a-v">'+uw(mw)+'</text>';});
+    pasos.forEach((p,i)=>{if(n<=10||i%2===0)h+='<text x="'+(x0+(i+0.5)*dx)+'" y="'+(Y(-40)+16)+'" text-anchor="middle" class="gp3a-s">'+nom(p)+'</text>';});
+    $('#gp3a-svg').innerHTML=h;
+    const Pf=niveles[n-1], frac=Math.pow(10,-L/10);
+    let est;
+    if(!pasos.length)est='<span class="big">Agrega elementos al camino.</span><span>Sin nada en el medio, la ONT recibiría toda la luz del láser: '+fd(P0)+' dBm, unos '+uw(mw0)+' µW. Demasiada: por encima de −8 dBm la encandila.</span>';
+    else{
+      const cls=Pf>-8?'warn':Pf<-27?'warn':'ok';
+      const msg=Pf>-8?'Demasiada luz: la ONT se encandila (más de −8 dBm). Haría falta un atenuador.':Pf<-27?'Muy poca luz: por debajo de −27 dBm la ONT empieza a perder datos.':'Dentro del rango de la ONT, con '+f(Pf+27,1)+' dB de margen sobre el mínimo.';
+      est='<span class="big">Pérdida total: '+f(L,2)+' dB · llegan '+fd(Pf)+' dBm ('+uw(Math.pow(10,Pf/10))+' µW)</span>'+
+        '<span>Llega el '+(frac>=0.01?f(frac*100,1):f(frac*100,3))+' % de la luz que salió: es como dividirla a la mitad '+f(L/3.01,1)+' veces.</span>'+
+        '<span class="'+cls+'">'+msg+'</span>'+
+        '<span>Fíjate: en dB cada paso resta y se suma con los demás; en µW, los primeros splitters se llevan casi toda la luz y lo que queda después casi no se ve en la escala.</span>';
+    }
+    $('#gp3a-out').innerHTML=est;
+  }
+  document.querySelectorAll('[data-gp3a]').forEach(b=>b.addEventListener('click',()=>{agregar(b.dataset.gp3a);calc();}));
+  $('#gp3a-quitar').addEventListener('click',()=>{pasos.pop();calc();});
+  $('#gp3a-vaciar').addEventListener('click',()=>{pasos=[];calc();});
+  $('#gp3a-acacias').addEventListener('click',()=>{pasos=[];$('#gp3a-p').value=3;
+    [['con'],['km',3],['con'],['s8'],['con'],['km',1.4],['con'],['s8'],['con'],['km',0.2],['con']].forEach(a=>agregar(a[0],a[1]));calc();});
+  $('#gp3a-p').addEventListener('input',calc);
+  $('#gp3a-acacias').click();
+})();
+</script>
+</body>
+</html>

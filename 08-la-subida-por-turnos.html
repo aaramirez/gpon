@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La subida por turnos · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-subida-por-turnos">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 13</span><h1>La subida por turnos (TDMA): hablar sin pisarse</h1><p class="lede">En la subida, las 64 casas de un puerto comparten una sola fibra hacia la central, y si dos hablan a la vez no se entiende ninguna. La OLT lo resuelve con turnos de microsegundos que anuncia ocho mil veces por segundo. Este capítulo muestra cómo funcionan esos turnos vistos desde la fibra, y qué pasa cuando una sola casa no respeta el suyo.</p></header>
+<section><div class="prose"><p>Es lunes a las nueve de la noche en Las Acacias. En la manzana 7, una familia tiene una videollamada con los abuelos; en la casa de al lado, alguien sube a la nube las fotos del fin de semana; dos casas más allá, un adolescente juega en línea. Las tres casas cuelgan del mismo puerto GPON, el puerto 3 de la OLT de Fibra Ejemplo, junto con otras 61. Las tres mandan datos hacia la central al mismo tiempo, o eso creen.</p><p>En realidad, ninguna de las tres está hablando a la vez que otra. Por la fibra que va del barrio a la central, la luz de cada casa pasa por turnos, una detrás de otra, en pedacitos tan cortos que en un segundo cada casa habla miles de veces. Nadie nota la espera. Pero si una sola de las 64 casas encendiera su láser fuera de su turno, las 64 se quedarían sin servicio en el mismo instante.</p><p>El capítulo 7 contó la bajada, donde la OLT habla y todas las casas oyen. Este capítulo cuenta el camino contrario: cómo hablan las casas hacia la central sin pisarse, por qué no pueden simplemente esperar a que la fibra esté libre, qué es una ráfaga, cómo se lee el mapa de turnos y por qué entre un turno y el siguiente hay un pequeño silencio.</p></div><figure class="fig fig-arquitectura" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:760px" role="img" aria-label="Dónde estamos: el camino de subida de un puerto PON. A la derecha, tres ONT en las casas, cada una con su láser de 1310 nanómetros. En el medio, la fibra y los splitters juntan la luz de todas en una sola fibra hacia la central. A la izquierda, la OLT con su receptor. Bajo la fibra común, las ráfagas de cada casa llegan en fila, una por turno; arriba, en línea punteada, el mapa de turnos que la OLT manda en la bajada. Resaltado: la fibra compartida en la subida y las reglas del turno. Atenuado: el reparto de cuánto turno le toca a cada casa, que es del curso OLT">
+  <defs>
+    <marker id="g81-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="g81-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+  </defs>
+  
+  <rect x="10" y="40" width="250" height="300" rx="12" class="d-oper"/>
+  <text x="24" y="62" class="t t-xs t-b k-oper">CENTRAL</text>
+  <rect x="270" y="40" width="430" height="300" rx="12" class="caja"/>
+  <text x="284" y="62" class="t t-xs t-b t-m">RED DE DISTRIBUCIÓN ÓPTICA</text>
+  <rect x="710" y="40" width="240" height="300" rx="12" class="d-casa"/>
+  <text x="724" y="62" class="t t-xs t-b k-casa">CASAS</text>
+
+  
+  <rect x="40" y="150" width="150" height="80" rx="10" class="caja"/>
+  <text x="115" y="182" text-anchor="middle" class="t t-b">OLT</text>
+  <text x="115" y="202" text-anchor="middle" class="t" style="font-size:12px">receptor de ráfagas</text>
+  <text x="115" y="218" text-anchor="middle" class="t t-m" style="font-size:12px">oye a todas</text>
+  
+  <g class="apagado">
+    <rect x="40" y="260" width="150" height="56" rx="8" class="caja"/>
+    <text x="115" y="284" text-anchor="middle" class="t t-b" style="font-size:12px">Reparto (DBA)</text>
+    <text x="115" y="302" text-anchor="middle" class="t" style="font-size:12px">curso «OLT»</text>
+  </g>
+
+  
+  <rect x="280" y="76" width="410" height="250" rx="10" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4"/>
+  <text x="485" y="94" text-anchor="middle" class="t t-b" style="font-size:12px;fill:var(--accent)">este capítulo</text>
+  <line x1="190" y1="190" x2="520" y2="190" class="ln s-fis" style="stroke-width:3"/>
+  <path d="M520 172 l34 18 -34 18z" class="c-fis"/>
+  <text x="537" y="226" text-anchor="middle" class="t" style="font-size:12px">splitter</text>
+  <line x1="554" y1="190" x2="770" y2="120" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="554" y1="190" x2="770" y2="190" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="554" y1="190" x2="770" y2="260" class="ln s-fis" style="stroke-width:3"/>
+
+  
+  <line x1="292" y1="140" x2="510" y2="140" class="ln ln-d s-fis" style="stroke-width:2" marker-end="url(#g81-fl-fis)"/>
+  <text x="296" y="130" class="t" style="font-size:12px">mapa de turnos en cada trama de bajada</text>
+
+  
+  <line x1="510" y1="250" x2="200" y2="250" class="ln s-enl" style="stroke-width:2" marker-end="url(#g81-fl-enl)"/>
+  <rect x="300" y="236" width="40" height="18" rx="3" class="c-enl"/><text x="320" y="249" text-anchor="middle" class="t t-b" style="font-size:12px">A</text>
+  <rect x="350" y="236" width="60" height="18" rx="3" class="c-enl"/><text x="380" y="249" text-anchor="middle" class="t t-b" style="font-size:12px">B</text>
+  <rect x="420" y="236" width="30" height="18" rx="3" class="c-enl"/><text x="435" y="249" text-anchor="middle" class="t t-b" style="font-size:12px">C</text>
+  <text x="290" y="282" class="t" style="font-size:12px">ráfagas de subida (1310 nm), una por turno</text>
+
+  
+  <g>
+    <rect x="772" y="100" width="150" height="40" rx="8" class="caja"/><text x="847" y="125" text-anchor="middle" class="t t-b" style="font-size:12px">ONT A · casa 12</text>
+    <rect x="772" y="170" width="150" height="40" rx="8" class="caja"/><text x="847" y="195" text-anchor="middle" class="t t-b" style="font-size:12px">ONT B · casa 13</text>
+    <rect x="772" y="240" width="150" height="40" rx="8" class="caja"/><text x="847" y="265" text-anchor="middle" class="t t-b" style="font-size:12px">ONT C · casa 15</text>
+    <text x="847" y="310" text-anchor="middle" class="t t-m" style="font-size:12px">láser apagado fuera de su turno</text>
+  </g>
+  <text x="480" y="24" text-anchor="middle" class="t t-b">La subida de un puerto: muchas casas, una fibra, un receptor</text>
+</svg></div><figcaption><b>Dónde estamos.</b> De derecha a izquierda, el camino de subida de un puerto de Las Acacias. En la franja de la casa, tres ONT, cada una con su láser de 1310 nm. En la franja del medio, la fibra (línea naranja) y los splitters, que juntan la luz de todas las casas en una sola fibra hacia la central. En la franja de la central, la OLT con su receptor, que oye a todas. Debajo de la fibra común, las ráfagas de cada casa llegan en fila, una por turno; arriba, en línea punteada, el mapa de turnos que la OLT manda en la bajada. Lo resaltado es este capítulo: la fibra compartida en la subida y las reglas del turno. Lo atenuado, el reparto de cuánto turno le toca a cada una, es del curso «OLT».</figcaption></figure></section>
+<section><h2>El problema: si dos ONT hablan a la vez, la luz se mezcla y se pierde todo</h2><div class="prose"><p>Recuerda la forma del árbol de fibra. La <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), en la central, está en la raíz. Las <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), una en cada casa, están en las hojas. En el medio, los <b>splitters</b> (divisores ópticos) del capítulo 4 reparten la luz. En la bajada, un splitter copia la luz que viene de la OLT a todas sus salidas. En la subida hace lo contrario: <b>junta</b> en una sola fibra la luz que llega por todas sus salidas.</p><p>Juntar suena inofensivo, pero no lo es. La ONT habla prendiendo y apagando su láser: luz es un 1, oscuridad es un 0, más de mil millones de veces por segundo. Si dos ONT transmiten al mismo tiempo, el splitter suma sus luces en la fibra común, y al receptor de la OLT le llega una sola luz que es la mezcla de las dos. Donde una ONT mandaba un 1 y la otra un 0, el receptor ve luz: un 1 que no mandó nadie. No hay forma de separar las dos señales después. <b>Se pierden las dos</b>, enteras.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Dos casas que hablan a la vez. La ONT de la casa 12 manda 1 0 1 1 0 y la de la casa 40 manda 0 1 1 0 0, como luz encendida y apagada. El splitter suma las dos luces y a la OLT le llega una señal con niveles de brillo distintos que el receptor lee como 1 1 1 1 0, una secuencia que no es de ninguna de las dos. A la derecha, por turnos: primero la ráfaga de la 12 y después la de la 40, cada una legible">
+  <text x="20" y="26" class="t t-b">A la vez: las luces se suman</text>
+  <text x="620" y="26" class="t t-b">Por turnos: una y después la otra</text>
+  
+  <g class="t t-mono" style="font-size:12px">
+    <text x="215" y="52" text-anchor="middle" class="t-m">bit 1</text><text x="285" y="52" text-anchor="middle" class="t-m">bit 2</text><text x="355" y="52" text-anchor="middle" class="t-m">bit 3</text><text x="425" y="52" text-anchor="middle" class="t-m">bit 4</text><text x="495" y="52" text-anchor="middle" class="t-m">bit 5</text>
+  </g>
+  
+  <text x="20" y="96" class="t t-b" style="font-size:12px">ONT casa 12</text><text x="20" y="112" class="t t-m" style="font-size:12px">más cerca, más fuerte</text>
+  <line x1="180" y1="110" x2="530" y2="110" class="ln" style="stroke-width:1"/>
+  <path d="M180 110 V74 H250 V110 H320 V74 H460 V110 H530" class="ln s-enl" style="stroke-width:2.6"/>
+  <g class="t t-mono t-b" style="font-size:13px"><text x="215" y="68" text-anchor="middle">1</text><text x="285" y="104" text-anchor="middle">0</text><text x="355" y="68" text-anchor="middle">1</text><text x="425" y="68" text-anchor="middle">1</text><text x="495" y="104" text-anchor="middle">0</text></g>
+  
+  <text x="20" y="166" class="t t-b" style="font-size:12px">ONT casa 40</text><text x="20" y="182" class="t t-m" style="font-size:12px">más lejos, más débil</text>
+  <line x1="180" y1="180" x2="530" y2="180" class="ln" style="stroke-width:1"/>
+  <path d="M180 180 H250 V160 H390 V180 H530" class="ln s-apl" style="stroke-width:2.6"/>
+  <g class="t t-mono t-b" style="font-size:13px"><text x="215" y="174" text-anchor="middle">0</text><text x="285" y="154" text-anchor="middle">1</text><text x="355" y="154" text-anchor="middle">1</text><text x="425" y="174" text-anchor="middle">0</text><text x="495" y="174" text-anchor="middle">0</text></g>
+  
+  <path d="M340 206 l20 18 20 -18z" class="c-fis"/>
+  <text x="392" y="222" class="t" style="font-size:12px">el splitter suma las dos luces</text>
+  
+  <text x="20" y="282" class="t t-b" style="font-size:12px">Llega a la OLT</text><text x="20" y="298" class="t t-m" style="font-size:12px">tres niveles de brillo</text>
+  <line x1="180" y1="320" x2="530" y2="320" class="ln" style="stroke-width:1"/>
+  <line x1="180" y1="310" x2="530" y2="310" class="ln ln-d" style="stroke-width:1"/>
+  <text x="536" y="314" class="t t-m" style="font-size:12px">umbral</text>
+  <path d="M180 320 V284 H250 V300 H320 V264 H390 V284 H460 V320 H530" class="ln s-warm" style="stroke-width:2.6"/>
+  <g class="t t-mono t-b k-warm" style="font-size:13px"><text x="215" y="350" text-anchor="middle">1</text><text x="285" y="350" text-anchor="middle">1</text><text x="355" y="350" text-anchor="middle">1</text><text x="425" y="350" text-anchor="middle">1</text><text x="495" y="350" text-anchor="middle">0</text></g>
+  <text x="355" y="380" text-anchor="middle" class="t k-warm t-b" style="font-size:12px">«1 1 1 1 0»: no es de ninguna de las dos. Se pierden ambas.</text>
+
+  
+  <line x1="600" y1="40" x2="600" y2="390" class="ln ln-d" style="stroke-width:1"/>
+  <line x1="630" y1="180" x2="940" y2="180" class="ln" style="stroke-width:1"/>
+  <path d="M630 180 V140 H655 V180 H680 V140 H730 V180 H745" class="ln s-enl" style="stroke-width:2.6"/>
+  <path d="M790 180 H815 V158 H865 V180 H915" class="ln s-apl" style="stroke-width:2.6"/>
+  <rect x="630" y="196" width="115" height="22" rx="4" class="c-enl"/><text x="687" y="212" text-anchor="middle" class="t t-b" style="font-size:12px">turno de la 12</text>
+  <rect x="790" y="196" width="125" height="22" rx="4" class="c-apl"/><text x="852" y="212" text-anchor="middle" class="t t-b" style="font-size:12px">turno de la 40</text>
+  <text x="767" y="250" text-anchor="middle" class="t" style="font-size:12px">entre las dos, un silencio corto</text>
+  <text x="767" y="290" text-anchor="middle" class="t t-b" style="font-size:12px">«1 0 1 1 0» y después «0 1 1 0 0»</text>
+  <text x="767" y="310" text-anchor="middle" class="t" style="font-size:12px">la OLT entiende a las dos</text>
+</svg></div><figcaption><b>Dos casas que hablan a la vez.</b> Arriba, la ONT de la casa 12 manda la secuencia 1 0 1 1 0 y la ONT de la casa 40 manda 0 1 1 0 0, cada una como luz encendida y apagada sobre su propia fibra. En el medio, el splitter suma las dos luces en la fibra hacia la central. Abajo, lo que recibe la OLT: luz donde cualquiera de las dos mandaba un 1, con dos niveles de brillo distintos porque una casa está más lejos que la otra. La secuencia resultante, 1 1 1 1 0, no es de ninguna de las dos. A la derecha, la misma situación por turnos: primero la 12, después la 40, cada una legible.</figcaption></figure><div class="prose"><p>En otras redes compartidas el problema se resuelve escuchando. El <b>Wi-Fi</b> (el nombre comercial de las redes inalámbricas IEEE 802.11) usa una regla llamada <b>CSMA/CA</b> (<i>Carrier Sense Multiple Access with Collision Avoidance</i>, acceso múltiple con detección de portadora y prevención de colisiones): antes de transmitir, cada equipo escucha el aire; si alguien está hablando, espera un tiempo al azar y vuelve a probar. Es la cortesía de una mesa de amigos: el que quiere hablar espera a que haya silencio.</p><p>En una PON esa cortesía es imposible, por una razón física: <b>las ONT no se oyen entre sí</b>. El splitter manda la luz de subida hacia la central, no hacia las otras casas. La ONT de la casa 12 no tiene manera de saber si la de la casa 40 está transmitiendo en este momento. La única que oye a todas es la OLT.</p><p>Por eso la solución tiene que venir de la OLT. Si nadie puede escuchar antes de hablar, alguien tiene que repartir los turnos de antemano y todos tienen que respetarlos al pie de la letra.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira un medio compartido sin turnos: el Wi-Fi de tu barrio</h3></div><p>Vas a listar las redes Wi-Fi que tu computadora oye a su alrededor y en qué canal está cada una. Las que comparten canal se reparten el aire escuchando antes de hablar, sin nadie que les dé turno. Solo se lee: no te conectas a ninguna red ni cambias nada.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>netsh wlan show networks mode=bssid</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>system_profiler SPAirPortDataType</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>nmcli -f SSID,CHAN,SIGNAL dev wifi list</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota cuántas redes ves y en qué canal está cada una (en Windows, la línea «Canal» o <i>Channel</i> de cada BSSID; en macOS, la sección <i>Other Local Wi-Fi Networks</i>).</span></li><li><span>Cuenta cuántas redes comparten el canal de la tuya.</span></li><li><span>Piensa qué pasa en ese canal a las nueve de la noche, cuando todos los vecinos usan Internet a la vez.</span></li></ol><p><b>Qué observar:</b> en un barrio con muchas casas es común ver tres, cinco o más redes en el mismo canal. Todas comparten el mismo aire y, como nadie reparte turnos, cada equipo escucha, espera y a veces choca con otro; cuantos más equipos, más tiempo se pierde esperando y reintentando. La subida de una PON no puede funcionar así, porque las ONT no se oyen entre sí, y por eso la OLT reparte turnos exactos. En macOS recientes la lista puede no mostrar los nombres de las redes por privacidad, pero sí los canales; si tu computadora no tiene Wi-Fi, haz la práctica con el celular y una aplicación de análisis de Wi-Fi gratuita.</p></div></section>
+<section><h2>Acceso múltiple por división de tiempo: turnos de microsegundos</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en una radio de dos vías, de esas que usan los taxis o los guardias de un edificio. Todos comparten el mismo canal, y si dos aprietan el botón a la vez, nadie entiende nada. En una base bien organizada, el operador central no deja hablar a cualquiera: anuncia «Móvil 3, adelante», el móvil 3 habla, suelta el botón, y el operador anuncia al siguiente. Los móviles no necesitan oírse entre ellos; solo necesitan oír a la base y respetar el orden. Ahora imagina que la base reparte la palabra ocho mil veces por segundo, y que cada móvil tiene el reloj sincronizado con la base al microsegundo.</p></div><div class="prose"><p>Esa es la idea de <b>TDMA</b> (<i>Time Division Multiple Access</i>, acceso múltiple por división de tiempo): el tiempo de la subida se corta en pedazos y cada pedazo se le asigna a una sola ONT. Varias ONT comparten (acceso múltiple) la misma fibra porque se reparten el tiempo (división de tiempo).</p><p>En GPON, el tiempo de subida se organiza en <b>tramas</b> (<i>frames</i>) de <b>125 microsegundos</b>, el mismo ritmo de la bajada del capítulo 7: ocho mil tramas por segundo. Un microsegundo (µs) es una millonésima de segundo; 125 µs es unas mil veces menos de lo que dura un parpadeo.</p><p>¿Cuánto cabe en una trama de subida? La subida de GPON va a 1,24416 Gbps (gigabits por segundo, miles de millones de bits por segundo). En 125 µs eso da 155.520 bits, es decir, <b>19.440 bytes</b> por trama. Esos 19.440 bytes son todo lo que el puerto puede recibir de sus 64 casas en ese instante, y la OLT los reparte.</p><p>Un reparto típico de una trama de Las Acacias en la hora pico podría ser así:</p><div class="tbl"><table><thead><tr><th>Casa</th><th>Qué hace</th><th>Turno en esta trama</th></tr></thead><tbody><tr><td>12</td><td>Videollamada</td><td>unos 400 bytes</td></tr><tr><td>13</td><td>Sube fotos a la nube</td><td>unos 6.000 bytes</td></tr><tr><td>15</td><td>Juega en línea</td><td>unos 150 bytes</td></tr><tr><td>3 a 61</td><td>Casi nada: mensajes, avisos, control</td><td>unas decenas de bytes cada una, o ningún turno en esta trama</td></tr></tbody></table></div><p>Con turnos tan cortos y tan seguidos, cada casa habla muchas veces por segundo. La de la videollamada, por ejemplo, tiene turno en casi todas las tramas: su espera entre un turno y el siguiente es de 125 µs, mil veces menos de lo que una persona puede notar en una llamada. Por eso el TDMA es invisible para el cliente: comparte la fibra, pero su conexión se siente propia.</p><p>Este modo de trabajar tiene un precio que la bajada no tiene: <b>la subida necesita reloj</b>. Cada ONT tiene que saber con precisión de nanosegundos cuándo empieza cada trama, para empezar a hablar justo en el instante de su turno. Ese reloj lo toma de la bajada: las tramas de 125 µs que la OLT manda sin parar son, también, el tictac que sincroniza a todas las casas. Una ONT que pierde la señal de bajada pierde el reloj, y deja de hablar.</p><p>Ahora míralo en movimiento.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Turnos en la fibra</h3></div><p class="hint">Cinco ONT del puerto 3 quieren subir datos. Mueve cuánto quiere subir cada una y elige si hablan cuando quieren o por los turnos que reparte la OLT. Mira en las filas de arriba lo que transmite cada casa y, en la fila de abajo, lo que llega a la OLT: lo que se mezcla en rojo se pierde. La lectura cuenta cuántos datos llegan y cuántos se pierden. Prueba «Sin turnos» con poca carga y con mucha, y después «Con turnos».</p><style>
+[id="08-lab-1"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-1"] svg .gp8a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="08-lab-1"] svg .gp8a-s{fill:var(--muted);font-size:12px}
+[id="08-lab-1"] svg .gp8a-fondo{fill:var(--paper);stroke:var(--line);stroke-width:1}
+[id="08-lab-1"] svg .gp8a-on{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2}
+[id="08-lab-1"] svg .gp8a-ok{fill:var(--c-enl);opacity:.85}
+[id="08-lab-1"] svg .gp8a-mal{fill:var(--warm)}
+[id="08-lab-1"] svg .gp8a-perd{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 2}
+[id="08-lab-1"] svg .gp8a-guarda{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2}
+[id="08-lab-1"] svg .gp8a-sep{stroke:var(--line);stroke-width:1}
+</style>
+<div class="btns" role="group" aria-label="Forma de hablar">
+  <button type="button" id="gp8a-libre" aria-pressed="true">Sin turnos: cada una cuando quiere</button>
+  <button type="button" id="gp8a-turnos" aria-pressed="false">Con turnos de la OLT</button>
+  <button type="button" id="gp8a-otra">Otra trama</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Cuánto quiere subir cada ONT <output id="gp8a-cv">10 %</output><input type="range" id="gp8a-c" min="2" max="30" step="1" value="10" aria-label="Cuánto quiere subir cada ONT, en porcentaje de la trama"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp8a-svg" viewBox="0 0 640 300" role="img" aria-label="Una trama de subida: cinco filas con lo que transmite cada ONT y una fila con lo que llega a la OLT; en rojo, lo que se mezcla y se pierde"></svg></div>
+<div class="readout texto" id="gp8a-out" aria-live="polite"></div>
+<p class="hint">La trama está dibujada como 60 casillas de unos 2 µs. Cada ONT quiere subir más o menos lo mismo, con algo de variación al azar. Con turnos, la guarda entre ráfagas se dibuja exagerada: en la realidad dura unos 26 nanosegundos.</p></div></section>
+<section><h2>Ráfagas: la ONT enciende su láser solo en su turno</h2><div class="prose"><p>En la bajada, el láser de la OLT nunca se apaga: cuando no hay datos para nadie, manda relleno. En la subida es al revés. <b>El láser de cada ONT está apagado casi todo el tiempo</b> y se enciende solo durante su turno, para soltar un paquete de luz corto y volver a apagarse. A ese paquete se le llama <b>ráfaga</b> (<i>burst</i>), y a este modo de transmitir, <b>modo ráfaga</b> (<i>burst mode</i>).</p><p>Que el láser esté apagado de verdad es tan importante como que se encienda a tiempo. Un láser «apagado» siempre deja escapar un poquito de luz. Con una ONT no importa; con 64 sumadas en el splitter, ese poquito de cada una puede formar un fondo de luz que tape las ráfagas débiles. Por eso la norma de la capa física, la UIT-T G.984.2, fija cuánta luz puede emitir una ONT cuando no le toca hablar, y es muy poca.</p><h3>Cómo es una ráfaga por dentro</h3><p>Una ráfaga no empieza con los datos. Antes van unos campos cortos que preparan al receptor de la OLT:</p><ol class="steps"><li><span><b>El preámbulo</b> (<i>preamble</i>): una secuencia fija de unos y ceros que no lleva información. Sirve para que el receptor de la OLT ajuste su sensibilidad a la potencia de esta ráfaga y enganche su reloj al ritmo de esta ONT.</span></li><li><span><b>El delimitador</b> (<i>delimiter</i>): un patrón de bits especial que dice «aquí empieza la ráfaga de verdad». Así la OLT sabe exactamente dónde cae el primer bit útil.</span></li><li><span><b>La cabecera de la ráfaga</b>: un control de errores de la ráfaga anterior, el número de la ONT que habla y un byte con avisos rápidos de su estado.</span></li><li><span><b>Los datos</b>, que pueden ser de uno o varios canales de esa ONT, uno detrás del otro, más los mensajes de control que la OLT le haya pedido.</span></li></ol><p>Con los valores que la norma recomienda para la subida de 1,24416 Gbps, el preámbulo y el delimitador suman 64 bits, unos 8 bytes, y la cabecera, 3 bytes más. Cada ráfaga, sea grande o pequeña, paga esos bytes fijos antes de decir nada.</p><h3>El receptor que se acomoda a cada casa</h3><p>Del lado de la OLT hay otra pieza especial: el <b>receptor de ráfagas</b> (<i>burst-mode receiver</i>). Un receptor común, como el de un enlace Ethernet entre dos equipos, recibe una luz continua y estable, y se ajusta a ella una sola vez. El de la OLT recibe una ráfaga de la casa 1, que está a 3,2 km, después una de la casa 512, que está a 4,6 km y quizás detrás de un empalme más, y después una de otra casa con un conector algo sucio. Cada ráfaga llega con <b>otra potencia</b>. Entre la más fuerte y la más débil de un mismo puerto puede haber más de 10 dB, es decir, una llega diez veces más brillante que la otra.</p><p>El receptor de ráfagas tiene que reajustarse en cada ráfaga, y tiene para hacerlo solo el tiempo del preámbulo: unas decenas de nanosegundos. Por eso los módulos ópticos de una OLT son piezas más caras y delicadas que los de un enlace común, como cuenta el capítulo 2 del curso <a href="https://aaramirez.github.io/olt/02-chasis-y-tarjetas.html" target="_blank" rel="noopener">OLT</a>. Y por eso, también, el rango de potencias de las ONT importa en el diseño: si una casa llega demasiado fuerte y otra demasiado débil, el receptor no alcanza a acomodarse a las dos (el capítulo 6 lo usa para el presupuesto óptico).</p></div><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Una trama de subida de GPON de 125 microsegundos y 19440 bytes, abierta. Arriba, las ráfagas de cuatro casas una detrás de otra, separadas por silencios cortos; la altura de cada ráfaga es su potencia al llegar, y las casas lejanas llegan más débiles. Abajo, una ráfaga ampliada: tiempo de guarda de unos 4 bytes, en el que un láser se apaga y el siguiente se enciende; preámbulo y delimitador, unos 8 bytes, con los que el receptor de la OLT ajusta su sensibilidad y su reloj y encuentra el comienzo; cabecera de la ráfaga de 3 bytes, con el número de la ONT; y los datos de sus canales, de tamaño variable">
+  <text x="40" y="26" class="t t-b">Una trama de subida: 125 µs, 19.440 bytes</text>
+  
+  <line x1="40" y1="130" x2="920" y2="130" class="ln" style="stroke-width:1.4"/>
+  <text x="40" y="150" class="t t-mono t-m" style="font-size:12px">0 µs</text>
+  <text x="920" y="150" text-anchor="end" class="t t-mono t-m" style="font-size:12px">125 µs</text>
+  
+  <rect x="60" y="62" width="130" height="68" rx="3" class="c-enl"/><text x="125" y="100" text-anchor="middle" class="t t-b" style="font-size:12px">casa 12</text>
+  <rect x="204" y="80" width="420" height="50" rx="3" class="c-enl"/><text x="414" y="110" text-anchor="middle" class="t t-b" style="font-size:12px">casa 13 · sube fotos</text>
+  <rect x="638" y="96" width="60" height="34" rx="3" class="c-enl"/><text x="668" y="118" text-anchor="middle" class="t t-b" style="font-size:12px">15</text>
+  <rect x="712" y="72" width="110" height="58" rx="3" class="c-enl"/><text x="767" y="106" text-anchor="middle" class="t t-b" style="font-size:12px">casa 40</text>
+  <text x="870" y="110" text-anchor="middle" class="t t-m" style="font-size:12px">sin turno</text>
+  <text x="40" y="52" class="t t-m" style="font-size:12px">altura = potencia al llegar a la OLT (la casa 15, la más lejana, llega más débil)</text>
+  
+  <line x1="204" y1="132" x2="40" y2="200" class="ln ln-d" style="stroke-width:1"/>
+  <line x1="300" y1="132" x2="920" y2="200" class="ln ln-d" style="stroke-width:1"/>
+  <rect x="198" y="60" width="104" height="74" rx="4" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+  <text x="40" y="190" class="t t-b" style="font-size:12px">El comienzo de la ráfaga de la casa 13, ampliado</text>
+  
+  <rect x="40" y="206" width="150" height="70" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="115" y="236" text-anchor="middle" class="t t-b" style="font-size:12px">Guarda</text>
+  <text x="115" y="254" text-anchor="middle" class="t" style="font-size:12px">un láser se apaga,</text>
+  <text x="115" y="268" text-anchor="middle" class="t" style="font-size:12px">otro se enciende</text>
+  <rect x="190" y="206" width="250" height="70" rx="4" class="c-fis"/>
+  <text x="315" y="236" text-anchor="middle" class="t t-b" style="font-size:12px">Preámbulo y delimitador</text>
+  <text x="315" y="254" text-anchor="middle" class="t" style="font-size:12px">el receptor se ajusta a esta potencia</text>
+  <text x="315" y="268" text-anchor="middle" class="t" style="font-size:12px">y encuentra el primer bit</text>
+  <rect x="440" y="206" width="150" height="70" rx="4" class="c-red"/>
+  <text x="515" y="236" text-anchor="middle" class="t t-b" style="font-size:12px">Cabecera</text>
+  <text x="515" y="254" text-anchor="middle" class="t" style="font-size:12px">errores, número</text>
+  <text x="515" y="268" text-anchor="middle" class="t" style="font-size:12px">de ONT, avisos</text>
+  <rect x="590" y="206" width="330" height="70" rx="4" class="c-enl"/>
+  <text x="755" y="236" text-anchor="middle" class="t t-b" style="font-size:12px">Datos de sus canales (T-CONT)</text>
+  <text x="755" y="254" text-anchor="middle" class="t" style="font-size:12px">uno o varios, más un informe de</text>
+  <text x="755" y="268" text-anchor="middle" class="t" style="font-size:12px">lo que tiene esperando si se lo piden</text>
+  
+  <g class="t t-mono t-b" style="font-size:12px">
+    <text x="115" y="300" text-anchor="middle">≈ 4 bytes</text>
+    <text x="315" y="300" text-anchor="middle">≈ 8 bytes</text>
+    <text x="515" y="300" text-anchor="middle">3 bytes</text>
+    <text x="755" y="300" text-anchor="middle">lo que dé su turno</text>
+  </g>
+  <path d="M40 318 h550" class="ln" style="stroke-width:2"/>
+  <path d="M40 312 v12 M590 312 v12" class="ln" style="stroke-width:2"/>
+  <text x="315" y="342" text-anchor="middle" class="t t-b" style="font-size:12px">unos 15 bytes fijos por ráfaga, sea grande o pequeña</text>
+  <text x="40" y="378" class="t t-m" style="font-size:12px">La guarda de 32 bits dura unos 26 ns: en ese tiempo la luz recorre unos 5 m de fibra.</text>
+  <text x="40" y="398" class="t t-m" style="font-size:12px">Tamaños aproximados, con los valores que la UIT-T G.984.2 recomienda para 1,24416 Gbps. El dibujo no está a escala.</text>
+</svg></div><figcaption><b>Una trama de subida de 125 microsegundos, abierta.</b> Arriba, la trama completa de GPON, 19.440 bytes, con las ráfagas de cuatro casas una detrás de otra y, entre ellas, pequeños silencios. Abajo, una ráfaga ampliada, de izquierda a derecha: el tiempo de guarda, en el que el láser de la ONT anterior se apaga y el de esta se enciende; el preámbulo, con el que el receptor de la OLT ajusta su sensibilidad y su reloj; el delimitador, que marca el comienzo; la cabecera de la ráfaga, con el número de la ONT; y los datos de sus canales. Debajo de cada campo, su tamaño aproximado en bytes. La altura de cada ráfaga de arriba es su potencia al llegar: las casas más lejanas llegan más débiles.</figcaption></figure></section>
+<section><h2>El mapa de turnos que la OLT envía en cada trama</h2><div class="prose"><p>¿Cómo sabe cada ONT cuándo le toca? Se lo dice la OLT, en la bajada, al comienzo de cada trama de 125 µs. Ahí, en la cabecera que todas las ONT leen, viaja el <b>mapa de ancho de banda</b> (<i>bandwidth map</i>, <b>BWmap</b>): la lista de los turnos de subida de una trama.</p><p>El mapa no nombra casas sino canales. Cada ONT tiene una o varias filas de subida, que la norma llama <b>T-CONT</b> (<i>Transmission Container</i>, contenedor de transmisión), y cada T-CONT tiene un número propio en el puerto, el <b>Alloc-ID</b> (<i>Allocation Identifier</i>, identificador de asignación). Cada renglón del mapa dice, en esencia, tres cosas:</p><ul><li><b>Quién</b>: el Alloc-ID del T-CONT que puede hablar.</li><li><b>Desde cuándo</b>: el instante de inicio, contado en bytes desde el comienzo de la trama de subida.</li><li><b>Hasta cuándo</b>: el instante final, también en bytes.</li></ul><p>Además, unos indicadores cortos le piden cosas extra a la ONT en ese turno: que mande el preámbulo (si es el primer turno de su ráfaga), que agregue un mensaje de control o que informe cuántos datos tiene esperando.</p><p>Un mapa de Las Acacias, simplificado, podría decir:</p><div class="tbl"><table><thead><tr><th>Alloc-ID</th><th>Casa</th><th>Desde el byte</th><th>Hasta el byte</th></tr></thead><tbody><tr><td>1302</td><td>12, videollamada</td><td>12</td><td>411</td></tr><tr><td>1305</td><td>13, fotos a la nube</td><td>440</td><td>6.439</td></tr><tr><td>1309</td><td>15, juego en línea</td><td>6.468</td><td>6.617</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table></div><p>Cada ONT lee el mapa entero, busca los Alloc-ID que son suyos y, cuando llega el byte de inicio, enciende el láser. Las demás lo ignoran. Los números de Alloc-ID, cuántos T-CONT tiene cada casa y qué servicio va en cada uno los configura la OLT; están en el capítulo 4 del curso <a href="https://aaramirez.github.io/olt/04-gem-y-t-cont.html" target="_blank" rel="noopener">OLT</a>.</p><p>Hay un detalle sutil en la columna «desde el byte». Ese byte se cuenta en el reloj de cada ONT, y cada ONT está a una distancia distinta de la central: la luz de la casa del fondo tarda más en llegar que la de la casa de la entrada. Si las dos empezaran en el mismo instante de su propio reloj, no llegarían en el mismo instante a la OLT. El mapa solo funciona si, antes, la OLT midió la distancia de cada casa y le pidió que corrija su reloj. Esa medición, el <b>ranging</b>, es el tema completo del capítulo 9; aquí basta con saber que existe y que, gracias a ella, todas las casas leen el mismo mapa como si estuvieran a la misma distancia.</p></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:760px" role="img" aria-label="Flujo de un ciclo de la subida por turnos con cuatro participantes: la OLT, el splitter y las ONT de las casas 12 y 13. Uno: la OLT manda la trama de bajada con el mapa de turnos, Alloc-ID 1302 del byte 12 al 411 y Alloc-ID 1305 del 440 al 6439. Dos: el splitter la copia a las dos ONT, que buscan sus números. Tres: la ONT 12 enciende su láser en su turno y manda su ráfaga. Cuatro: la ONT 13 espera su byte de inicio, manda la suya y agrega un informe de lo que le queda por subir. Cinco: el splitter junta las ráfagas y llegan a la OLT una detrás de otra, separadas por el tiempo de guarda. Seis: con los informes, la OLT arma el mapa de la trama siguiente">
+  <defs>
+    <marker id="g83-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="g83-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <rect x="40" y="14" width="140" height="50" rx="10" class="d-oper"/><text x="110" y="38" text-anchor="middle" class="t t-b">OLT</text><text x="110" y="55" text-anchor="middle" class="t" style="font-size:12px">reparte los turnos</text>
+  <rect x="270" y="14" width="140" height="50" rx="10" class="c-fis"/><text x="340" y="38" text-anchor="middle" class="t t-b">Splitter</text><text x="340" y="55" text-anchor="middle" class="t" style="font-size:12px">copia y junta</text>
+  <rect x="490" y="14" width="140" height="50" rx="10" class="d-casa"/><text x="560" y="38" text-anchor="middle" class="t t-b">ONT casa 12</text><text x="560" y="55" text-anchor="middle" class="t" style="font-size:12px">Alloc-ID 1302</text>
+  <rect x="670" y="14" width="140" height="50" rx="10" class="d-casa"/><text x="740" y="38" text-anchor="middle" class="t t-b">ONT casa 13</text><text x="740" y="55" text-anchor="middle" class="t" style="font-size:12px">Alloc-ID 1305</text>
+  <line x1="110" y1="64" x2="110" y2="470" class="vida"/>
+  <line x1="340" y1="64" x2="340" y2="470" class="vida"/>
+  <line x1="560" y1="64" x2="560" y2="470" class="vida"/>
+  <line x1="740" y1="64" x2="740" y2="470" class="vida"/>
+
+  
+  <line x1="110" y1="112" x2="338" y2="112" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#g83-fl-fis)"/>
+  <text x="118" y="84" class="t" style="font-size:12px">① trama de bajada con el mapa</text>
+  <text x="118" y="104" class="t t-mono" style="font-size:12px">1302: 12–411</text>
+  <text x="230" y="104" class="t t-mono" style="font-size:12px">1305: 440–6439</text>
+  
+  <line x1="340" y1="150" x2="558" y2="150" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#g83-fl-fis)"/>
+  <line x1="340" y1="150" x2="738" y2="164" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#g83-fl-fis)"/>
+  <text x="348" y="142" class="t" style="font-size:12px">② el mismo mapa llega a las dos</text>
+  <text x="560" y="190" text-anchor="middle" class="t k-fis" style="font-size:12px">busca el 1302</text>
+  <text x="740" y="190" text-anchor="middle" class="t k-fis" style="font-size:12px">busca el 1305</text>
+  
+  <line x1="560" y1="236" x2="342" y2="236" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#g83-fl-enl)"/>
+  <text x="552" y="228" text-anchor="end" class="t" style="font-size:12px">③ ráfaga de la 12, bytes 12 a 411</text>
+  
+  <line x1="740" y1="282" x2="342" y2="282" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#g83-fl-enl)"/>
+  <text x="732" y="274" text-anchor="end" class="t" style="font-size:12px">④ ráfaga de la 13 (byte 440) + «me quedan 40 kB»</text>
+  
+  <line x1="340" y1="330" x2="112" y2="330" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#g83-fl-enl)"/>
+  <rect x="150" y="320" width="34" height="18" rx="3" class="c-enl"/><text x="167" y="333" text-anchor="middle" class="t t-b" style="font-size:12px">12</text>
+  <rect x="194" y="320" width="80" height="18" rx="3" class="c-enl"/><text x="234" y="333" text-anchor="middle" class="t t-b" style="font-size:12px">13</text>
+  <text x="332" y="360" text-anchor="end" class="t" style="font-size:12px">⑤ llegan en fila, con la guarda entre ellas</text>
+  
+  <rect x="40" y="384" width="140" height="34" rx="6" class="caja"/><text x="110" y="405" text-anchor="middle" class="t" style="font-size:12px">arma el mapa nuevo</text>
+  <line x1="110" y1="446" x2="338" y2="446" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#g83-fl-fis)"/>
+  <text x="118" y="438" class="t" style="font-size:12px">⑥ trama siguiente: más turno para la 13</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M846 84v100" class="ln s-fis" style="stroke-width:3"/><text x="858" y="124" class="k-fis">ANUNCIAR</text><text x="858" y="140" class="t-m">el mapa baja</text><text x="858" y="154" class="t-m">en la cabecera</text>
+    <path d="M846 214v84" class="ln s-enl" style="stroke-width:3"/><text x="858" y="250" class="k-enl">TRANSMITIR</text><text x="858" y="266" class="t-m">cada una en</text><text x="858" y="280" class="t-m">su turno</text>
+    <path d="M846 318v130" class="ln" style="stroke-width:3"/><text x="858" y="370" class="t-m">RECIBIR Y</text><text x="858" y="386" class="t-m">REPARTIR</text><text x="858" y="402" class="t-m">125 µs por ciclo</text>
+  </g>
+  <text x="430" y="492" text-anchor="middle" class="t t-m" style="font-size:12px">Bajada en línea continua (1490 nm) y subida punteada (1310 nm). Los bytes se cuentan desde el inicio de la trama de subida.</text>
+</svg></div><figcaption><b>Un ciclo de la subida por turnos.</b> Cuatro participantes: la OLT, el splitter y las ONT de las casas 12 y 13; el tiempo corre hacia abajo. ① La OLT manda la trama de bajada con el mapa de turnos: Alloc-ID 1302 del byte 12 al 411, Alloc-ID 1305 del 440 al 6.439. ② El splitter la copia a las dos ONT, que leen el mapa y buscan sus números. ③ La ONT 12 enciende su láser en su turno y manda su ráfaga. ④ La ONT 13 espera al byte 440, manda la suya y agrega un informe de cuánto le queda por subir. ⑤ El splitter junta las dos ráfagas en la fibra común y llegan a la OLT una detrás de la otra, separadas por el tiempo de guarda. ⑥ Con los informes recibidos, la OLT arma el mapa de la trama siguiente. A la derecha, las fases: anunciar, transmitir y recibir, en 125 microsegundos.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Haz la cuenta de una trama de subida en una hoja de cálculo</h3></div><p>Vas a calcular cuánto de cada trama de subida se va en los bytes fijos de cada ráfaga, según cuántas casas hablen en ella. Abre una hoja de cálculo en línea (Google Sheets, Excel en línea o LibreOffice Calc); no hace falta compartir nada.</p><ol class="steps"><li><span>En A1 escribe <code>bytes por trama</code> y en B1 <code>=1244160000/8000/8</code> (debe dar 19.440).</span></li><li><span>En A2 escribe <code>bytes fijos por ráfaga</code> y en B2 <code>16</code> (guarda, preámbulo, delimitador y cabecera, redondeados).</span></li><li><span>En la columna D, de D2 a D7, escribe cuántas casas hablan en la trama: 1, 8, 16, 32, 64 y 128.</span></li><li><span>En E2 escribe <code>=D2*$B$2/$B$1</code> con formato de porcentaje y cópialo hasta E7: es la parte de la trama que se va en bytes fijos.</span></li><li><span>En F2 escribe <code>=($B$1-D2*$B$2)/D2</code> y cópialo: son los bytes de datos que le quedan a cada casa si se reparten la trama en partes iguales.</span></li></ol><p><b>Qué observar:</b> con una sola casa, los bytes fijos son casi nada; con 64 casas hablando en la misma trama, se lleva cerca del 5 % de la subida, y con 128, más del 10 %. Por eso la OLT no le da turno a cada casa en cada trama cuando no hace falta: a las que no tienen nada para subir les da turnos de vez en cuando, y a las que suben mucho, turnos largos. El reparto exacto es del DBA, en la última sección. Los 16 bytes son una aproximación: el tamaño real depende de lo que la OLT configure para el preámbulo y la guarda.</p></div></section>
+<section><h2>Tiempos de guarda: el espacio entre un turno y el siguiente</h2><div class="prose"><p>Si miras de cerca el mapa de la sección anterior, verás que los turnos no están pegados: el de la casa 12 termina en el byte 411 y el de la 13 empieza en el 440. Ese hueco no es un descuido. Es el <b>tiempo de guarda</b> (<i>guard time</i>), el pequeño silencio entre una ráfaga y la siguiente.</p><p>El tiempo de guarda existe por tres razones:</p><ul><li><b>El láser no se apaga en cero segundos.</b> Al terminar su turno, el láser de la casa 12 tarda unos nanosegundos en apagarse del todo, y el de la casa 13 tarda otros tantos en encenderse y estabilizarse. Si los turnos estuvieran pegados, la cola de luz de una se montaría sobre la cabeza de la otra.</li><li><b>Las distancias no se corrigen a la perfección.</b> El ranging del capítulo 9 es muy preciso, pero no exacto, y la fibra cambia un poco con la temperatura. La guarda absorbe esos pequeños desajustes.</li><li><b>El receptor necesita separar.</b> Entre una ráfaga fuerte y una débil, el receptor de la OLT necesita un instante para «olvidar» la potencia de la anterior antes de ajustarse a la siguiente.</li></ul><p>¿Cuánto mide? La norma recomienda para GPON un tiempo de guarda de 32 bits, unos <b>26 nanosegundos</b>. Para tener una idea: en 26 nanosegundos la luz recorre apenas unos cinco metros de fibra. Es un silencio diminuto, pero sin él la subida no funcionaría.</p><p>Sumando todo lo fijo de una ráfaga, la guarda, el preámbulo, el delimitador y la cabecera, cada turno cuesta unos 15 bytes de la trama, como hiciste en la hoja de cálculo. Por eso hay una tensión de diseño: <b>muchos turnos cortos</b> hacen que cada casa espere poco, lo que es bueno para la voz y los juegos, pero gastan más trama en bytes fijos; <b>pocos turnos largos</b> aprovechan mejor la trama, pero hacen esperar más a cada casa. La OLT busca el equilibrio en cada trama.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La ONT que no se calla</h3></div><p class="hint">El puerto 3 funciona bien: cinco ONT hablan por turnos. Elige una ONT y una falla: un láser que se queda encendido siempre o una ONT que habla corrida, fuera de su turno. Mira qué ráfagas llegan dañadas a la OLT y cuántas casas quedan sin servicio. Después busca a la culpable: desconecta las ONT una por una en la caja y mira cuándo vuelve el servicio.</p><style>
+[id="08-lab-2"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-2"] svg .gp8b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="08-lab-2"] svg .gp8b-s{fill:var(--muted);font-size:12px}
+[id="08-lab-2"] svg .gp8b-fondo{fill:var(--paper);stroke:var(--line);stroke-width:1}
+[id="08-lab-2"] svg .gp8b-on{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2}
+[id="08-lab-2"] svg .gp8b-rebel{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4}
+[id="08-lab-2"] svg .gp8b-ok{fill:var(--c-enl);opacity:.85}
+[id="08-lab-2"] svg .gp8b-mal{fill:var(--warm)}
+[id="08-lab-2"] svg .gp8b-ruido{fill:var(--warm-soft);stroke:var(--warm);stroke-width:.6}
+[id="08-lab-2"] svg .gp8b-est-ok{fill:var(--good);font-size:12px;font-weight:700}
+[id="08-lab-2"] svg .gp8b-est-mal{fill:var(--warm);font-size:12px;font-weight:700}
+[id="08-lab-2"] svg .gp8b-est-off{fill:var(--muted);font-size:12px;font-weight:700}
+[id="08-lab-2"] svg .gp8b-sep{stroke:var(--line);stroke-width:1}
+</style>
+<div class="opciones">
+  <label>ONT con falla
+    <select id="gp8b-r">
+      <option value="-1">Ninguna: el puerto funciona bien</option>
+      <option value="0">ONT 1</option>
+      <option value="1">ONT 2</option>
+      <option value="2" selected>ONT 3</option>
+      <option value="3">ONT 4</option>
+      <option value="4">ONT 5</option>
+    </select></label>
+  <label>Tipo de falla
+    <select id="gp8b-f">
+      <option value="cont" selected>Láser que no se apaga</option>
+      <option value="corr">Habla corrida, fuera de su turno</option>
+    </select></label>
+</div>
+<p class="hint" style="margin:0">Desconecta acometidas en la caja de la calle, una por una, para encontrar a la culpable:</p>
+<div class="btns" role="group" aria-label="Desconectar ONT en la caja" id="gp8b-btns"></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp8b-svg" viewBox="0 0 640 300" role="img" aria-label="Cinco ONT del puerto con sus ráfagas de subida y lo que llega a la OLT; a la derecha, el estado de cada casa"></svg></div>
+<div class="readout texto" id="gp8b-out" aria-live="polite"></div>
+<p class="hint">En una OLT moderna, la búsqueda la hace el propio equipo: calla a las ONT una por una y mira cuándo desaparece la luz que sobra. Si el láser está tan dañado que no obedece, solo queda desconectarlo en la calle, como aquí.</p></div><div class="prose"><h3>Cuando una ONT no respeta su turno</h3><p>El laboratorio muestra la falla más temida de la subida. Una ONT con el láser dañado, o con un software defectuoso, empieza a emitir luz fuera de su turno. Se le llama <b>ONT rebelde</b> (<i>rogue ONT</i>). Hay dos formas típicas:</p><ul><li><b>El láser que no se apaga.</b> La ONT emite luz todo el tiempo. Su luz se suma a la de todas las ráfagas del puerto, el receptor de la OLT ve un fondo de luz constante y no entiende a nadie. <b>Se cae el puerto entero</b>: las 64 casas, a la vez.</li><li><b>La ONT corrida.</b> Emite en momentos equivocados: un poco antes, un poco después, o en el turno de otra. Pisa a una o a varias vecinas, que empiezan a tener errores o a caerse a intervalos, sin que su propio equipo tenga nada malo.</li></ul><p>Desde la fibra, la falla tiene una firma clara: <b>muchas ONT del mismo puerto caen juntas</b>, y no hay ningún corte en la calle. Una fibra cortada daría un patrón parecido, pero con la luz de bajada ausente; con una ONT rebelde, la bajada llega bien y lo que falla es la subida de todas.</p><p>Encontrar a la culpable es difícil justamente porque se calla cuando le preguntan: no tiene nada de raro que la delate en el mapa de turnos. La UIT-T le dedicó a este problema un documento propio, el suplemento G.Sup49, con formas de prevenirlo, detectarlo y aislarlo. Las OLT actuales buscan a la rebelde abriendo momentos de silencio en los que nadie debería hablar y probando a callar a las ONT una por una; cuando la encuentran, le ordenan apagar su láser. Si el láser está tan dañado que no obedece, solo queda ir a la caja de la calle y desconectar su acometida. Cómo la OLT detecta y alarma una ONT rebelde está en los capítulos 10 y 11 del curso <a href="https://aaramirez.github.io/olt/11-vigilar-la-olt.html" target="_blank" rel="noopener">OLT</a>.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región tuvo durante una semana un puerto que se caía entero por la noche, durante unos minutos, y volvía solo. La fibra medía bien y la OLT no tenía fallas. El patrón dio la pista: las 60 casas del puerto caían exactamente a la vez, con la luz de bajada presente en todas. Era una ONT rebelde que, al calentarse, dejaba el láser encendido. La OLT de ese momento no tenía detección automática, así que un técnico fue a las cajas del sector y, coordinado por teléfono con el NOC, desconectó las acometidas una por una hasta que el puerto volvió. Cambiaron esa ONT y el problema desapareció. Desde entonces, el operador exige en sus compras la detección automática de ONT rebeldes y documenta qué acometida corresponde a cada puerto de cada caja, para que la búsqueda tome minutos y no horas.</p></div></section>
+<section><h2>Quién decide cuánto turno le toca a cada uno</h2><div class="prose"><p>Hasta aquí vimos <b>cómo</b> se turnan las casas: el mapa, las ráfagas y la guarda. Falta la pregunta de <b>cuánto</b>: por qué en una trama la casa 13 recibe 6.000 bytes y la 15 solo 150. Esa decisión la toma la OLT con el <b>DBA</b> (<i>Dynamic Bandwidth Allocation</i>, asignación dinámica de ancho de banda), un reparto que se ajusta cientos de veces por segundo según cuánto tiene cada casa esperando y qué servicio no puede esperar.</p><p>Desde la fibra se ven dos huellas del DBA. La primera ya la viste en el diagrama del ciclo: algunas ráfagas llevan un <b>informe</b> de cuántos datos tiene esperando la ONT, y el mapa siguiente lo refleja. La segunda es que los turnos cambian de tamaño de una trama a otra, aunque el mapa siga la misma forma.</p><p>Cómo se arma el reparto, con sus tipos de T-CONT, su orden de prioridad, la voz primero y el resto según la demanda, es configuración de la OLT y tiene su capítulo propio: <a href="https://aaramirez.github.io/olt/05-dba.html" target="_blank" rel="noopener">DBA: repartir los turnos según la demanda</a>, en el curso «OLT». Allí también está qué siente el cliente cuando el puerto está lleno en la hora pico.</p></div><div class="ml"><b>En la práctica</b><p>Para atención y para el NOC, la subida por turnos se traduce en dos reglas de diagnóstico. La primera: si una sola casa tiene la subida lenta y sus vecinos del mismo puerto no, el problema es de esa casa (su plan, su equipo, su Wi-Fi), no de los turnos. La segunda: si muchas casas del mismo puerto caen o tienen errores a la vez y la luz de bajada llega bien, hay que pensar en una ONT rebelde antes que en la fibra, y pedir el listado de qué ONT cayeron y en qué orden. Mandar un camión a buscar un corte que no existe es el error caro de este capítulo.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la regla de convivencia de toda la subida: <b>una fibra compartida en la subida funciona porque nadie habla fuera de su turno; una sola ONT que lo hace tumba a todas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué no pueden dos ONT transmitir al mismo tiempo por la misma PON?</summary><p>Porque el splitter suma sus luces en la fibra hacia la central y al receptor de la OLT le llega una sola luz mezclada: no se puede separar después, y se pierden las dos transmisiones.</p></details><details><summary>¿Por qué las ONT no pueden escuchar antes de hablar, como hace el Wi-Fi?</summary><p>Porque no se oyen entre sí: el splitter manda la luz de subida hacia la central, no hacia las otras casas. La única que oye a todas es la OLT, y por eso es ella la que reparte los turnos.</p></details><details><summary>¿Cuánto dura una trama de subida en GPON y cuántos bytes caben?</summary><p>125 microsegundos, ocho mil por segundo; a 1,24416 Gbps caben 19.440 bytes por trama.</p></details><details><summary>¿Qué dice cada renglón del mapa de turnos?</summary><p>Qué T-CONT habla (su Alloc-ID), desde qué byte de la trama y hasta cuál, más unos indicadores que piden, por ejemplo, que la ONT mande el preámbulo o un informe de cuánto tiene esperando.</p></details><details><summary>¿Para qué sirve el preámbulo de una ráfaga?</summary><p>Para que el receptor de la OLT ajuste su sensibilidad a la potencia de esa ráfaga y enganche su reloj al de esa ONT, porque cada casa llega con otra potencia.</p></details><details><summary>Un puerto entero cae por la noche y vuelve solo; la luz de bajada llega bien a todas las casas. ¿Qué sospechas?</summary><p>Una ONT rebelde: un láser que queda encendido fuera de su turno y tapa las ráfagas de todas las demás.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo funciona un fotodiodo, la pieza que convierte la luz en corriente eléctrica en el receptor de la OLT?<small>Pista: busca «fotodiodo PIN y APD en comunicaciones ópticas».</small></li><li>¿Qué es la relación de extinción de un láser y por qué importa en una PON con muchas ONT?<small>Pista: busca «extinction ratio laser optical transmitter».</small></li><li>¿Qué otras formas de compartir un medio existen además de turnos de tiempo, como repartir colores o códigos?<small>Pista: busca «FDMA CDMA WDMA comparación».</small></li><li>¿Cómo reparte los turnos de subida un cablemódem en una red de cable coaxial, que también comparte un medio entre muchas casas?<small>Pista: busca «DOCSIS upstream MAP minislots».</small></li><li>¿Por qué la subida de GPON es la mitad de la bajada, y qué cambió en las normas simétricas como XGS-PON?<small>Pista: busca «GPON asymmetric upstream 1.25 Gbps reason».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro, capítulo 18 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/olt/05-dba.html" target="_blank" rel="noopener">DBA: repartir los turnos según la demanda, capítulo 5 del curso OLT <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.3" target="_blank" rel="noopener">Recomendación UIT-T G.984.3: la capa de convergencia de transmisión de GPON, con las tramas y los turnos <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.Sup49" target="_blank" rel="noopener">Suplemento UIT-T G.Sup49: consideraciones sobre las ONU rebeldes (inglés) <small>referencia</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Acceso_m%C3%BAltiple_por_divisi%C3%B3n_de_tiempo" target="_blank" rel="noopener">Acceso múltiple por división de tiempo (Wikipedia) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const S=60, N=5, X0=96, W=528, CW=W/S;
+  let modo='libre', semilla=1;
+  function rnd(){semilla=(semilla*16807)%2147483647;return (semilla-1)/2147483646;}
+  function calc(){
+    const c=+$('#gp8a-c').value; $('#gp8a-cv').textContent=c+' %';
+    const base=semilla; // misma trama mientras no se pida otra
+    const fac=[];for(let i=0;i<N;i++)fac.push(0.6+0.8*rnd());
+    const dem=fac.map(f=>Math.max(1,Math.round(c/100*S*f)));
+    const rafagas=[]; // {o,ini,len}
+    if(modo==='libre'){
+      for(let i=0;i<N;i++){
+        let quedan=dem[i], usados=new Array(S).fill(false), intentos=0;
+        while(quedan>0&&intentos<200){
+          intentos++;
+          const len=Math.min(3,quedan), ini=Math.floor(rnd()*(S-len+1));
+          let libre=true;for(let k=ini;k<ini+len;k++)if(usados[k]){libre=false;break;}
+          if(!libre)continue;
+          for(let k=ini;k<ini+len;k++)usados[k]=true;
+          rafagas.push({o:i,ini:ini,len:len});quedan-=len;
+        }
+      }
+    }else{
+      const g=1, disp=S-N*g, tot=dem.reduce((a,b)=>a+b,0);
+      const asig=dem.map(d=>tot>disp?Math.floor(d*disp/tot):d);
+      let x=0;
+      for(let i=0;i<N;i++){x+=g;if(asig[i]>0)rafagas.push({o:i,ini:x,len:asig[i]});x+=asig[i];}
+    }
+    semilla=base;
+    const cuenta=new Array(S).fill(0);
+    rafagas.forEach(r=>{for(let k=r.ini;k<r.ini+r.len;k++)cuenta[k]++;});
+    rafagas.forEach(r=>{r.ok=true;for(let k=r.ini;k<r.ini+r.len;k++)if(cuenta[k]>1)r.ok=false;});
+    // dibujo
+    let h='<text x="'+X0+'" y="18" class="gp8a-s">0 µs</text><text x="'+(X0+W)+'" y="18" text-anchor="end" class="gp8a-s">125 µs</text>';
+    for(let i=0;i<N;i++){
+      const y=28+i*36;
+      h+='<text x="8" y="'+(y+20)+'" class="gp8a-t">ONT '+(i+1)+'</text><rect x="'+X0+'" y="'+y+'" width="'+W+'" height="26" rx="3" class="gp8a-fondo"/>';
+      rafagas.filter(r=>r.o===i).forEach(r=>{h+='<rect x="'+(X0+r.ini*CW)+'" y="'+(y+2)+'" width="'+(r.len*CW)+'" height="22" rx="2" class="'+(r.ok?'gp8a-on':'gp8a-perd')+'"/>';});
+    }
+    const yo=28+N*36+14;
+    h+='<line x1="8" y1="'+(yo-8)+'" x2="632" y2="'+(yo-8)+'" class="gp8a-sep"/>';
+    h+='<text x="8" y="'+(yo+20)+'" class="gp8a-t">Llega a</text><text x="8" y="'+(yo+36)+'" class="gp8a-t">la OLT</text><rect x="'+X0+'" y="'+yo+'" width="'+W+'" height="36" rx="3" class="gp8a-fondo"/>';
+    const perdida=new Array(S).fill(false);
+    rafagas.forEach(r=>{if(!r.ok)for(let k=r.ini;k<r.ini+r.len;k++)perdida[k]=true;});
+    for(let k=0;k<S;k++){
+      if(cuenta[k]===0)continue;
+      h+='<rect x="'+(X0+k*CW)+'" y="'+(yo+3)+'" width="'+(CW+0.4)+'" height="30" class="'+(perdida[k]?'gp8a-mal':'gp8a-ok')+'"/>';
+    }
+    if(modo==='turnos'){for(let i=0;i<N;i++){const r=rafagas.filter(q=>q.o===i)[0];if(r)h+='<rect x="'+(X0+(r.ini-1)*CW)+'" y="'+(yo+3)+'" width="'+CW+'" height="30" class="gp8a-guarda"/>';}}
+    $('#gp8a-svg').innerHTML=h;
+    // lectura
+    const pedido=dem.reduce((a,b)=>a+b,0), llego=rafagas.filter(r=>r.ok).reduce((a,r)=>a+r.len,0), env=rafagas.reduce((a,r)=>a+r.len,0);
+    const perd=rafagas.filter(r=>!r.ok).length, pct=v=>Math.round(v/S*100);
+    let t='<span class="big">Las cinco piden el '+pct(pedido)+' % de la trama; a la OLT llega bien el '+pct(llego)+' %.</span>';
+    if(modo==='libre'){
+      t+='<span class="'+(perd?'warn':'ok')+'">'+(perd?perd+' de '+rafagas.length+' ráfagas chocaron con otra y se perdieron enteras ('+pct(env-llego)+' % de la trama tirado).':'Esta vez no chocó ninguna: con poca carga, a veces hay suerte.')+'</span>';
+      t+='<span>Sin turnos, cada casa habla cuando quiere y nadie sabe si otra está hablando. Cuanto más suben, más choques: con mucha carga casi nada llega. Aprieta «Otra trama» y sube la carga.</span>';
+    }else{
+      const falt=pedido-llego;
+      t+='<span class="ok">Ningún choque: cada ONT habla en su ventana, con un silencio de guarda antes.</span>';
+      t+=falt>0?'<span class="warn">Piden más de lo que cabe: la OLT recortó cada turno en proporción y faltaron '+pct(falt)+' puntos. Ese recorte, con prioridades, lo decide el DBA (curso «OLT»).</span>':'<span>Sobra trama: el '+pct(S-llego-N)+' % queda libre para la próxima casa que pida.</span>';
+    }
+    $('#gp8a-out').innerHTML=t;
+  }
+  function setModo(m){modo=m;$('#gp8a-libre').setAttribute('aria-pressed',m==='libre');$('#gp8a-turnos').setAttribute('aria-pressed',m==='turnos');calc();}
+  $('#gp8a-libre').addEventListener('click',()=>setModo('libre'));
+  $('#gp8a-turnos').addEventListener('click',()=>setModo('turnos'));
+  $('#gp8a-otra').addEventListener('click',()=>{semilla=1+Math.floor(Math.random()*2147483000);calc();});
+  $('#gp8a-c').addEventListener('input',calc);
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const S=60, N=5, X0=96, W=440, CW=W/S;
+  const VENT=[[2,10],[13,23],[26,34],[37,47],[50,58]];
+  const desc=new Array(N).fill(false);
+  let h='';
+  for(let i=0;i<N;i++)h+='<button type="button" aria-pressed="false" data-o="'+i+'">ONT '+(i+1)+'</button>';
+  $('#gp8b-btns').innerHTML=h;
+  $('#gp8b-btns').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const o=+b.dataset.o;desc[o]=!desc[o];b.setAttribute('aria-pressed',desc[o]);b.textContent=(desc[o]?'Reconectar ':'')+'ONT '+(o+1);calc();}));
+  function calc(){
+    const r=+$('#gp8b-r').value, f=$('#gp8b-f').value;
+    const emis=[]; // {o,ini,fin,reb}
+    for(let i=0;i<N;i++){
+      if(desc[i])continue;
+      const [a,b]=VENT[i];
+      if(i===r&&f==='cont'){emis.push({o:i,ini:0,fin:S,reb:true});}
+      else if(i===r&&f==='corr'){const d=Math.round((b-a)*0.7);emis.push({o:i,ini:a+d,fin:Math.min(S,b+d),reb:true});}
+      else emis.push({o:i,ini:a,fin:b,reb:false});
+    }
+    const cuenta=new Array(S).fill(0);
+    emis.forEach(e=>{for(let k=e.ini;k<e.fin;k++)cuenta[k]++;});
+    // una casa está en línea si su ventana llega limpia: solo ella emite en toda su ventana
+    const estado=[];
+    for(let i=0;i<N;i++){
+      if(desc[i]){estado.push('off');continue;}
+      const [a,b]=VENT[i];let limpio=true;
+      const yo=emis.find(e=>e.o===i);
+      for(let k=a;k<b;k++){const mio=(yo&&k>=yo.ini&&k<yo.fin)?1:0;if(cuenta[k]-mio>0||!mio)limpio=false;}
+      estado.push(limpio?'ok':'mal');
+    }
+    let s='<text x="'+X0+'" y="18" class="gp8b-s">una trama de 125 µs</text><text x="560" y="18" class="gp8b-s">estado</text>';
+    for(let i=0;i<N;i++){
+      const y=28+i*36;
+      s+='<text x="8" y="'+(y+20)+'" class="gp8b-t">ONT '+(i+1)+'</text><rect x="'+X0+'" y="'+y+'" width="'+W+'" height="26" rx="3" class="gp8b-fondo"/>';
+      const [a,b]=VENT[i];
+      s+='<rect x="'+(X0+a*CW)+'" y="'+(y+1)+'" width="'+((b-a)*CW)+'" height="24" rx="2" style="fill:none;stroke:var(--line);stroke-dasharray:3 3"/>';
+      emis.filter(e=>e.o===i).forEach(e=>{s+='<rect x="'+(X0+e.ini*CW)+'" y="'+(y+3)+'" width="'+((e.fin-e.ini)*CW)+'" height="20" rx="2" class="'+(e.reb?'gp8b-rebel':'gp8b-on')+'"/>';});
+      const et={ok:['gp8b-est-ok','en línea'],mal:['gp8b-est-mal','sin servicio'],off:['gp8b-est-off','desconectada']}[estado[i]];
+      s+='<text x="560" y="'+(y+18)+'" class="'+et[0]+'">'+et[1]+'</text>';
+    }
+    const yo=28+N*36+14;
+    s+='<line x1="8" y1="'+(yo-8)+'" x2="632" y2="'+(yo-8)+'" class="gp8b-sep"/>';
+    s+='<text x="8" y="'+(yo+20)+'" class="gp8b-t">Llega a</text><text x="8" y="'+(yo+36)+'" class="gp8b-t">la OLT</text><rect x="'+X0+'" y="'+yo+'" width="'+W+'" height="36" rx="3" class="gp8b-fondo"/>';
+    for(let k=0;k<S;k++){
+      if(!cuenta[k])continue;
+      let cl='gp8b-mal';
+      if(cuenta[k]===1){const e=emis.find(q=>k>=q.ini&&k<q.fin);const [a,b]=VENT[e.o];cl=(k>=a&&k<b)?'gp8b-ok':'gp8b-ruido';}
+      s+='<rect x="'+(X0+k*CW)+'" y="'+(yo+3)+'" width="'+(CW+0.4)+'" height="30" class="'+cl+'"/>';
+    }
+    $('#gp8b-svg').innerHTML=s;
+    const enl=estado.filter(e=>e==='ok').length, caidas=estado.filter(e=>e==='mal').length, nd=desc.filter(Boolean).length;
+    let t='<span class="'+(caidas?'warn':'big')+'">'+enl+(enl===1?' casa':' casas')+' en línea, '+caidas+' sin servicio'+(nd?', '+nd+' desconectadas por ti':'')+'.</span>';
+    const rebActiva=r>=0&&!desc[r];
+    if(r<0)t+='<span>Cada ONT habla solo dentro de su ventana (el recuadro punteado) y todo llega limpio a la OLT.</span>';
+    else if(rebActiva&&f==='cont')t+='<span>La ONT '+(r+1)+' emite luz toda la trama. Esa luz se suma a cada ráfaga y el receptor de la OLT no entiende a nadie: cae el puerto entero. Solo la culpable puede seguir en línea, porque en su propia ventana nadie más habla: es una pista, aunque en la realidad no siempre se ve. La bajada no tiene nada que ver: la luz llega bien a todas las casas.</span><span>Pista: desconecta una ONT por vez. Si desconectas una inocente, nada cambia; cuando desconectes a la culpable, las demás vuelven.</span>';
+    else if(rebActiva&&f==='corr'){const v=r+1<N?r+2:null;t+='<span>La ONT '+(r+1)+' habla corrida: empieza tarde y se mete en '+(v?'la ventana de la ONT '+v:'el final de la trama')+'. Caen ella y su vecina de turno, y las demás siguen bien. Por eso una ONT corrida es más difícil de encontrar: el síntoma parece de otra casa.</span>';}
+    else t+='<span class="ok">Encontraste a la culpable: con la ONT '+(r+1)+' desconectada, el resto del puerto vuelve. Ahora hay que cambiar ese equipo; hasta entonces, esa casa queda sin servicio.</span>';
+    if(nd&&rebActiva)t+='<span>Las que desconectaste no tenían la culpa: reconéctalas para no dejar casas sin servicio de más.</span>';
+    $('#gp8b-out').innerHTML=t;
+  }
+  $('#gp8b-r').addEventListener('change',calc);$('#gp8b-f').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

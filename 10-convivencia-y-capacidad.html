@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convivencia y capacidad · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="convivencia-y-capacidad">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 13</span><h1>GPON y XGS-PON en la misma fibra: capacidad y migración</h1><p class="lede">Un puerto GPON reparte 2,5 Gbps entre 64 casas, y funciona porque nadie usa su plan entero todo el tiempo. Cuando ventas lleva a medio barrio al plan de 500 Mbps, esa cuenta empieza a apretar. Este capítulo muestra cuándo se queda corto un puerto y cómo se le suma XGS-PON por la misma fibra, sin abrir la calle.</p></header>
+<section><div class="prose"><p>Dos años después de encender Las Acacias, ventas de Fibra Ejemplo lanza una campaña: «Pásate al plan de 500 Mbps por el mismo precio durante seis meses». Funciona demasiado bien. En el puerto 3, el del sector de edificios, ya casi todas las casas conectadas tienen el plan de 500. Y a las nueve de la noche empiezan a llegar los primeros reclamos: «pago 500 y la prueba de velocidad me da 280».</p><p>En la reunión siguiente aparecen dos posturas. Finanzas pregunta si de verdad hace falta invertir: «¿no vendimos 500 a todo el mundo sabiendo que nadie los usa a la vez?». Ingeniería responde que sí, que así es, pero que la cuenta tiene un límite y el puerto 3 lo está tocando. Y propone algo que suena a magia: sumar XGS-PON a ese puerto <b>sin cambiar un metro de fibra ni un solo splitter</b>.</p><p>Este capítulo explica las dos cosas. Primero, la cuenta de la capacidad compartida: por qué funciona vender más de lo que hay, y qué le hace el salto de 200 a 500 Mbps a un puerto GPON. Después, cómo dos generaciones de PON viajan por la misma fibra con colores distintos, qué cambia en la central y en la casa, y a quién conviene pasar primero.</p></div><figure class="fig fig-arquitectura" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="GPON y XGS-PON en la misma planta. En la central, un puerto GPON que emite en 1490 y escucha en 1310 nanómetros y un puerto XGS-PON que emite en 1577 y escucha en 1270 entran en un combinador pasivo, el elemento de coexistencia, que junta sus colores en una sola fibra hacia el ODF. En la calle, la misma troncal y los mismos splitters, sin cambios. En las casas, dos ONT GPON y una XGS-PON, cada una con un filtro que deja entrar solo su color de bajada. Resaltado lo agregado: el puerto XGS-PON, el combinador y la ONT nueva">
+  
+  <rect x="10" y="40" width="340" height="340" rx="12" class="d-oper"/>
+  <text x="24" y="62" class="t t-xs t-b k-oper">CENTRAL</text>
+  <rect x="360" y="40" width="330" height="340" rx="12" class="caja"/>
+  <text x="374" y="62" class="t t-xs t-b t-m">CALLE: SIN CAMBIOS</text>
+  <rect x="700" y="40" width="250" height="340" rx="12" class="d-casa"/>
+  <text x="714" y="62" class="t t-xs t-b k-casa">CASAS</text>
+  <text x="480" y="24" text-anchor="middle" class="t t-b">Dos generaciones sobre el mismo árbol de fibra</text>
+
+  
+  <rect x="30" y="100" width="150" height="62" rx="8" class="caja"/>
+  <text x="105" y="124" text-anchor="middle" class="t t-b" style="font-size:13px">Puerto GPON</text>
+  <text x="105" y="144" text-anchor="middle" class="t" style="font-size:12px">↓1490 · ↑1310</text>
+  <rect x="30" y="200" width="150" height="62" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+  <text x="105" y="224" text-anchor="middle" class="t t-b" style="font-size:13px">Puerto XGS-PON</text>
+  <text x="105" y="244" text-anchor="middle" class="t" style="font-size:12px">↓1577 · ↑1270</text>
+  <text x="105" y="290" text-anchor="middle" class="t" style="font-size:12px;fill:var(--accent)">nuevo</text>
+  
+  <rect x="206" y="140" width="94" height="84" rx="8" class="c-fis" style="stroke-width:2"/>
+  <text x="253" y="170" text-anchor="middle" class="t t-b" style="font-size:12px">Combinador</text>
+  <text x="253" y="188" text-anchor="middle" class="t" style="font-size:12px">(CEx)</text>
+  <text x="253" y="206" text-anchor="middle" class="t" style="font-size:12px">≈ 1 dB</text>
+  <text x="253" y="244" text-anchor="middle" class="t" style="font-size:12px;fill:var(--accent)">nuevo</text>
+  <line x1="180" y1="131" x2="206" y2="168" class="ln s-fis" style="stroke-width:2"/>
+  <line x1="180" y1="231" x2="206" y2="196" class="ln s-fis" style="stroke-width:2"/>
+  
+  <rect x="312" y="166" width="22" height="32" rx="3" class="caja"/>
+  <text x="323" y="214" text-anchor="middle" class="t t-m" style="font-size:12px">ODF</text>
+  <line x1="300" y1="182" x2="312" y2="182" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="334" y1="182" x2="470" y2="182" class="ln s-fis" style="stroke-width:3"/>
+  <text x="410" y="170" text-anchor="middle" class="t" style="font-size:12px">troncal</text>
+  <path d="M470 166 l30 16 -30 16z" class="c-fis"/>
+  <text x="485" y="214" text-anchor="middle" class="t" style="font-size:12px">splitter</text>
+  <line x1="500" y1="182" x2="580" y2="120" class="ln s-fis" style="stroke-width:2.4"/>
+  <line x1="500" y1="182" x2="580" y2="244" class="ln s-fis" style="stroke-width:2.4"/>
+  <path d="M580 106 l26 14 -26 14z" class="c-fis"/>
+  <path d="M580 230 l26 14 -26 14z" class="c-fis"/>
+  <line x1="606" y1="120" x2="740" y2="100" class="ln s-fis" style="stroke-width:2"/>
+  <line x1="606" y1="120" x2="740" y2="190" class="ln s-fis" style="stroke-width:2"/>
+  <line x1="606" y1="244" x2="740" y2="290" class="ln s-fis" style="stroke-width:2"/>
+  <text x="525" y="300" text-anchor="middle" class="t t-m" style="font-size:12px">por la misma fibra viajan</text>
+  <text x="525" y="316" text-anchor="middle" class="t t-m" style="font-size:12px">los cuatro colores a la vez</text>
+  
+  <rect x="740" y="78" width="190" height="48" rx="8" class="caja"/>
+  <text x="835" y="99" text-anchor="middle" class="t t-b" style="font-size:12px">ONT GPON</text>
+  <text x="835" y="116" text-anchor="middle" class="t" style="font-size:12px">filtro: solo 1490</text>
+  <rect x="740" y="168" width="190" height="48" rx="8" class="caja"/>
+  <text x="835" y="189" text-anchor="middle" class="t t-b" style="font-size:12px">ONT GPON</text>
+  <text x="835" y="206" text-anchor="middle" class="t" style="font-size:12px">filtro: solo 1490</text>
+  <rect x="740" y="268" width="190" height="48" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+  <text x="835" y="289" text-anchor="middle" class="t t-b" style="font-size:12px">ONT XGS-PON (nueva)</text>
+  <text x="835" y="306" text-anchor="middle" class="t" style="font-size:12px">filtro: solo 1577</text>
+  <text x="825" y="352" text-anchor="middle" class="t t-m" style="font-size:12px">misma roseta, mismo cable</text>
+</svg></div><figcaption><b>GPON y XGS-PON en la misma planta.</b> En la franja de la central, dos puertos de OLT: uno GPON, que emite en 1490 nm y escucha en 1310, y uno XGS-PON, que emite en 1577 y escucha en 1270. Los dos entran en un combinador pasivo, el elemento de coexistencia, que junta sus colores en una sola fibra hacia el ODF. En la franja de la calle, la misma troncal y los mismos splitters de siempre, sin ningún cambio. En la franja de las casas, tres ONT: dos GPON y una XGS-PON; cada una tiene un filtro que deja entrar solo su color de bajada y rechaza el otro. Lo resaltado es lo que se agregó: el puerto XGS-PON, el combinador y las ONT nuevas.</figcaption></figure></section>
+<section><h2>Capacidad compartida y sobresuscripción: por qué no todos usan su plan a la vez</h2><div class="prose"><p>El capítulo 1 dejó planteada la idea: un puerto GPON tiene unos 2,5 Gbps de bajada para todas las casas que cuelgan de él. Descontado lo que ocupan los encabezados, el mapa de turnos y el control, quedan unos <b>2,3 Gbps útiles de bajada</b> y, en la subida, de los 1,25 Gbps quedan unos <b>1,1 útiles</b>, por los bytes fijos de cada ráfaga que viste en el capítulo 8.</p><p>Si las 64 casas de un puerto descargaran a tope al mismo tiempo, a cada una le tocarían unos 36 Mbps. Y sin embargo, Fibra Ejemplo vende planes de 200 y de 500 Mbps en esos mismos puertos. La suma de lo vendido en un puerto con todas las casas en 500 Mbps es de 32 Gbps: unas catorce veces lo que el puerto tiene.</p><p>No es un engaño. Es <b>sobresuscripción</b> (<i>oversubscription</i>): vender en total más capacidad de la que existe, porque nadie usa todo su plan todo el tiempo. El plan dice qué tan rápido puede ir la conexión cuando se la necesita, no cuánto se usa siempre.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el estacionamiento de un centro comercial con 300 lugares. El centro tiene miles de clientes, y si todos llegaran a la misma hora no cabrían ni en sueños. Pero no llegan juntos: unos vienen a la mañana, otros a la tarde, la mayoría se queda una hora. El que diseñó el estacionamiento no contó clientes, contó <b>cuántos autos hay a la vez en la hora más llena</b>, el sábado a las seis de la tarde, y le sumó un margen. El día que el centro abre un cine con estreno a las siete, esa cuenta cambia, aunque los clientes sean los mismos.</p></div><div class="prose"><p>En una red, la hora más llena se llama <b>hora pico</b> (<i>peak hour</i>), y en una red residencial cae entre las ocho y las once de la noche. Lo que cuenta en el diseño no es lo que vende el plan sino dos números de la hora pico:</p><ul><li><b>El tráfico promedio por cliente</b>: cuánto usa, en promedio, cada casa conectada en la hora pico. Es un número sorprendentemente bajo. Fibra Ejemplo mide alrededor del 2 % del plan: unos 4 Mbps para el de 200 y unos 10 Mbps para el de 500. Es el promedio entre la casa que mira una serie (unos 15 a 25 Mbps), la que tiene todo apagado y la que no está.</li><li><b>Las ráfagas a toda velocidad</b>: en cualquier momento, unas pocas casas del puerto están usando su plan entero: una descarga de un juego, una actualización del celular, alguien haciendo una prueba de velocidad. Son pocas, pero cada una pide su plan completo.</li></ul><p>Esa mezcla, mucho tráfico chico y pocas ráfagas grandes, es lo que permite compartir. Se llama <b>multiplexación estadística</b> (<i>statistical multiplexing</i>): como cada casa usa la capacidad en momentos distintos, la suma real queda muy por debajo de la suma de los planes.</p><p>Esta cuenta tiene tres tramos: el puerto PON, la tarjeta de la OLT y el enlace de la OLT hacia la red. Los tres, con los números de Las Acacias, están en el capítulo 3 del curso <a href="https://aaramirez.github.io/olt/03-puertos-pon-y-subida.html" target="_blank" rel="noopener">OLT</a>. Aquí nos quedamos con el primero, el que vive en la fibra: <b>el puerto PON, que comparten las casas de un mismo árbol de splitters</b>. Es el único de los tres que no se arregla agregando un enlace: su capacidad la fija el estándar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide cuánto usas de tu plan</h3></div><p>Vas a leer los contadores de bytes de tu computadora dos veces, con un minuto de diferencia, y calcular cuánto usó de verdad en ese minuto. Solo se leen contadores: no cambia nada.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>Get-NetAdapterStatistics | Select-Object Name,ReceivedBytes,SentBytes</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>netstat -ib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>ip -s link</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecuta el comando y anota los bytes recibidos (<i>ReceivedBytes</i>, <i>Ibytes</i> o <i>RX bytes</i>) del adaptador con el que navegas (Wi-Fi o Ethernet).</span></li><li><span>Sigue usando la computadora como siempre durante un minuto, y vuelve a ejecutarlo.</span></li><li><span>Resta los dos valores, multiplica por 8 y divide entre 60 y entre 1.000.000: son los Mbps promedio de ese minuto.</span></li><li><span>Compáralo con la velocidad de tu plan.</span></li></ol><p><b>Qué observar:</b> salvo que estés descargando algo grande o mirando video en alta resolución, tu promedio será una fracción pequeña de tu plan, muchas veces menos del 5 %. Eso es lo que hace funcionar la sobresuscripción. Si repites la medición mientras miras una serie, verás unos pocos Mbps más; si haces una prueba de velocidad en medio, verás un pico que dura segundos. Este contador mide solo esta computadora, no toda tu casa; en macOS y Linux los bytes de cada interfaz aparecen en su fila (columna <i>Ibytes</i> en macOS y línea <i>RX</i> en Linux).</p></div></section>
+<section><h2>El salto de planes de 200 a 500 Mbps y lo que le hace a un puerto GPON</h2><div class="prose"><p>Volvamos al puerto 3 de Las Acacias, ahora con las 64 casas conectadas. Haz la cuenta en dos momentos.</p><p><b>Antes de la campaña</b>: el 70 % de las casas en el plan de 200 y el 30 % en el de 500. El plan promedio es de 290 Mbps. En la hora pico:</p><ul><li>Tráfico promedio: 64 casas × 290 Mbps × 2 % = unos <b>370 Mbps</b>.</li><li>Ráfagas: unas dos casas a la vez usando su plan entero, en promedio unos <b>580 Mbps</b>.</li><li>Total: unos <b>950 Mbps</b> de 2.300 útiles: el <b>41 %</b> del puerto. Holgado.</li></ul><p><b>Después de la campaña</b>: todas las casas en el plan de 500.</p><ul><li>Tráfico promedio: 64 × 500 × 2 % = <b>640 Mbps</b>.</li><li>Ráfagas: dos casas a 500, <b>1.000 Mbps</b>.</li><li>Total: <b>1.640 Mbps</b>, el <b>71 %</b> del puerto.</li></ul><p>Todavía cabe, pero ya cerca del <b>umbral</b> (<i>threshold</i>) del 80 % en el que los operadores suelen planificar el crecimiento, porque crecer lleva semanas. Y hay dos cosas que empujan ese número hacia arriba cada año:</p><ol class="steps"><li><span><b>El consumo crece solo.</b> El tráfico por cliente en la hora pico sube año tras año: video en mayor resolución, más pantallas, juegos que se descargan en vez de comprarse en disco. Si crece un 30 % por año, el 2 % del plan se vuelve un 2,6 % al año siguiente y un 3,4 % al otro. Con todas las casas en 500, el puerto pasa del 80 % en el segundo año.</span></li><li><span><b>Las ráfagas pesan más.</b> Con planes de 200, una ráfaga es el 9 % del puerto; con planes de 500, es el 22 %. Tres o cuatro casas descargando a la vez a 500 Mbps ya llenan un puerto GPON, aunque el resto del barrio esté dormido. Ahí aparece el reclamo de «pago 500 y me da 280»: no es el plan, es el puerto lleno en ese momento.</span></li></ol><p>Hay una tercera presión, menos visible: <b>la subida</b>. Con solo 1,1 Gbps útiles de subida, GPON no puede ofrecer planes simétricos altos. Un plan de 500/500 en un puerto GPON es una promesa difícil: dos casas subiendo a la vez ya lo llenan. A medida que crecen el teletrabajo con video, las cámaras de seguridad y los respaldos en la nube, la subida suele ser la que se llena primero.</p></div><figure class="fig fig-comparacion" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Un día en la bajada del puerto 3. Gráfico de 0 a 24 horas con la capacidad útil del puerto GPON, 2,3 gigabits por segundo, y el umbral del 80 por ciento. La curva verde, con la mezcla original de planes, llega a su pico cerca de las 21 horas con mucho margen. La curva naranja, con todas las casas en el plan de 500 megabits y dos años más de crecimiento, cruza el umbral entre las 20 y las 23 horas. A la derecha, la misma curva naranja sobre un puerto XGS-PON de 8,5 gigabits útiles llega apenas a la cuarta parte">
+<text x="20" y="28" class="t t-b">La bajada del puerto 3 a lo largo de un día (Mbps)</text>
+<line x1="90" y1="360.0" x2="640" y2="360.0" class="ln" style="stroke-width:.6;opacity:.5"/><text x="82" y="364.0" text-anchor="end" class="t t-mono t-m" style="font-size:12px">0</text>
+<line x1="90" y1="302.3" x2="640" y2="302.3" class="ln" style="stroke-width:.6;opacity:.5"/><text x="82" y="306.3" text-anchor="end" class="t t-mono t-m" style="font-size:12px">500</text>
+<line x1="90" y1="244.6" x2="640" y2="244.6" class="ln" style="stroke-width:.6;opacity:.5"/><text x="82" y="248.6" text-anchor="end" class="t t-mono t-m" style="font-size:12px">1000</text>
+<line x1="90" y1="186.9" x2="640" y2="186.9" class="ln" style="stroke-width:.6;opacity:.5"/><text x="82" y="190.9" text-anchor="end" class="t t-mono t-m" style="font-size:12px">1500</text>
+<line x1="90" y1="129.2" x2="640" y2="129.2" class="ln" style="stroke-width:.6;opacity:.5"/><text x="82" y="133.2" text-anchor="end" class="t t-mono t-m" style="font-size:12px">2000</text>
+<line x1="90" y1="71.5" x2="640" y2="71.5" class="ln" style="stroke-width:.6;opacity:.5"/><text x="82" y="75.5" text-anchor="end" class="t t-mono t-m" style="font-size:12px">2500</text>
+<text x="90.0" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">0 h</text>
+<text x="158.8" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">3 h</text>
+<text x="227.5" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">6 h</text>
+<text x="296.2" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">9 h</text>
+<text x="365.0" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">12 h</text>
+<text x="433.8" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">15 h</text>
+<text x="502.5" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">18 h</text>
+<text x="571.2" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">21 h</text>
+<text x="640.0" y="380" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">24 h</text>
+<line x1="90" y1="94.6" x2="640" y2="94.6" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<text x="96" y="86.6" class="t t-b" style="font-size:12px">capacidad útil GPON: 2.300</text>
+<line x1="90" y1="147.7" x2="640" y2="147.7" class="ln ln-d" style="stroke-width:1.4"/>
+<text x="96" y="163.7" class="t t-m" style="font-size:12px">umbral del 80 %: 1.840</text>
+<polyline points="90.0,321.6 112.9,332.6 135.8,340.3 158.8,343.6 181.7,343.6 204.6,338.1 227.5,327.1 250.4,310.7 273.3,299.7 296.2,294.2 319.2,292.0 342.1,288.8 365.0,285.5 387.9,287.7 410.8,288.8 433.8,285.5 456.7,281.1 479.6,274.5 502.5,266.8 525.4,258.1 548.3,252.6 571.2,250.4 594.2,259.2 617.1,288.8 640.0,321.6" fill="none" class="ln s-enl" style="stroke-width:3"/>
+<polyline points="90.0,275.9 112.9,300.0 135.8,316.8 158.8,324.0 181.7,324.0 204.6,312.0 227.5,287.9 250.4,251.9 273.3,227.9 296.2,215.9 319.2,211.1 342.1,203.9 365.0,196.7 387.9,201.5 410.8,203.9 433.8,196.7 456.7,187.1 479.6,172.7 502.5,155.8 525.4,136.6 548.3,124.6 571.2,119.8 594.2,139.0 617.1,203.9 640.0,275.9" fill="none" class="ln s-warm" style="stroke-width:3"/>
+<circle cx="525.4" cy="136.6" r="4" style="fill:var(--warm)"/>
+<circle cx="548.3" cy="124.6" r="4" style="fill:var(--warm)"/>
+<circle cx="571.2" cy="119.8" r="4" style="fill:var(--warm)"/>
+<circle cx="594.2" cy="139.0" r="4" style="fill:var(--warm)"/>
+<text x="296.2" y="80.8" class="t k-warm t-b" style="font-size:12px">naranja: todas en 500 Mbps, dos años después</text>
+<text x="319.2" y="310.9" class="t k-enl t-b" style="font-size:12px">mezcla original (30 % en 500)</text>
+<text x="700" y="28" class="t t-b">El pico, en cada puerto</text>
+<rect x="730" y="110" width="60" height="250" rx="4" class="caja"/>
+<rect x="730" y="133.7" width="60" height="226.3" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<line x1="726" y1="160.0" x2="794" y2="160.0" class="ln ln-d" style="stroke-width:1.4"/>
+<text x="760.0" y="125.7" text-anchor="middle" class="t t-b k-warm" style="font-size:12px">91 %</text>
+<text x="760.0" y="380" text-anchor="middle" class="t t-b" style="font-size:12px">GPON</text>
+<rect x="850" y="110" width="60" height="250" rx="4" class="caja"/>
+<rect x="850" y="298.8" width="60" height="61.2" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<line x1="846" y1="160.0" x2="914" y2="160.0" class="ln ln-d" style="stroke-width:1.4"/>
+<text x="880.0" y="290.8" text-anchor="middle" class="t t-b k-warm" style="font-size:12px">24 %</text>
+<text x="880.0" y="380" text-anchor="middle" class="t t-b" style="font-size:12px">XGS-PON</text>
+<text x="880" y="398" text-anchor="middle" class="t t-m" style="font-size:12px">8.500 útiles</text>
+<text x="760" y="398" text-anchor="middle" class="t t-m" style="font-size:12px">2.300 útiles</text>
+<text x="20" y="412" class="t t-m" style="font-size:12px">64 casas, uso del 2 % del plan en la hora pico, dos ráfagas a toda velocidad a la vez y 30 % de crecimiento anual del consumo. Cifras de ejemplo.</text>
+</svg></div><figcaption><b>Un día en la bajada del puerto 3, antes y después de la campaña.</b> Un gráfico de 0 a 24 horas. La línea horizontal de arriba es la capacidad útil del puerto GPON, 2,3 Gbps; la línea punteada, el umbral del 80 %. La curva baja, en verde, es el tráfico con la mezcla original de planes: sube por la mañana, se mantiene por la tarde y llega a su pico cerca de las 21 horas, con mucho margen. La curva alta, en naranja, es el mismo barrio con todas las casas en el plan de 500 Mbps y dos años más de crecimiento del consumo: su pico cruza el umbral entre las 20 y las 23 horas. A la derecha, la misma curva naranja sobre un puerto XGS-PON, de 8,5 Gbps útiles, apenas llega a la cuarta parte.</figcaption></figure><div class="prose"><p>Mueve tú esos números. Fíjate en qué pesa más: el número de casas, la mezcla de planes o la hora.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Capacidad del puerto</h3></div><p class="hint">Mueve cuántas casas tiene el puerto, qué parte compró el plan de 500 Mbps, la hora del día y cuánto usa cada casa de su plan en la hora pico. Las barras muestran qué tan lleno está el puerto GPON y cuánto ocuparía lo mismo en un puerto XGS-PON; la curva, el día completo. La lectura dice si un cliente de 500 Mbps todavía puede hacer su prueba de velocidad. Empieza con Las Acacias antes de la campaña (64 casas, 30 % en 500, 21 horas, 2 %); pon la mezcla en 100 % y después sube el uso al 3 %.</p><style>
+[id="10-lab-1"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-1"] svg .gp10a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="10-lab-1"] svg .gp10a-s{fill:var(--muted);font-size:12px}
+[id="10-lab-1"] svg .gp10a-n{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="10-lab-1"] svg .gp10a-eje{stroke:var(--line);stroke-width:1}
+[id="10-lab-1"] svg .gp10a-cap{stroke:var(--ink);stroke-width:2}
+[id="10-lab-1"] svg .gp10a-umb{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+[id="10-lab-1"] svg .gp10a-curva{fill:none;stroke:var(--accent);stroke-width:2.6}
+[id="10-lab-1"] svg .gp10a-area{fill:var(--accent-soft)}
+[id="10-lab-1"] svg .gp10a-hora{stroke:var(--warm);stroke-width:2}
+[id="10-lab-1"] svg .gp10a-fondo{fill:var(--paper);stroke:var(--line);stroke-width:1}
+[id="10-lab-1"] svg .gp10a-ok{fill:var(--good)}
+[id="10-lab-1"] svg .gp10a-ojo{fill:var(--accent)}
+[id="10-lab-1"] svg .gp10a-mal{fill:var(--warm)}
+</style>
+<div class="ctls">
+  <label class="ctl">Casas en el puerto <output id="gp10a-nv">64</output><input type="range" id="gp10a-n" min="8" max="128" step="8" value="64" aria-label="Casas conectadas al puerto"></label>
+  <label class="ctl">Casas en el plan de 500 Mbps <output id="gp10a-pv">30 %</output><input type="range" id="gp10a-p" min="0" max="100" step="10" value="30" aria-label="Porcentaje de casas en el plan de 500 Mbps; el resto tiene el de 200"></label>
+  <label class="ctl">Hora del día <output id="gp10a-hv">21 h</output><input type="range" id="gp10a-h" min="0" max="23" step="1" value="21" aria-label="Hora del día"></label>
+  <label class="ctl">Uso del plan en la hora pico <output id="gp10a-uv">2 %</output><input type="range" id="gp10a-u" min="1" max="6" step="0.5" value="2" aria-label="Porcentaje del plan que usa cada casa en promedio en la hora pico"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp10a-svg" viewBox="0 0 640 260" role="img" aria-label="A la izquierda, la curva del día en el puerto GPON con su capacidad y el umbral; a la derecha, barras con el uso del puerto GPON y de un puerto XGS-PON a la hora elegida"></svg></div>
+<div class="readout texto" id="gp10a-out" aria-live="polite"></div>
+<p class="hint">Modelo simplificado: capacidad útil de bajada de 2.300 Mbps en GPON y 8.500 en XGS-PON; además del uso promedio, en la hora pico un 3 % de las casas descarga a toda velocidad a la vez, y las dos cosas bajan en las horas tranquilas según una curva típica de una red residencial. Por encima de 64 casas, en la práctica la luz casi nunca alcanza (capítulo 4).</p></div></section>
+<section><h2>Colores distintos en la misma fibra: el combinador de coexistencia</h2><div class="prose"><p>Cuando el puerto 3 se llene, Fibra Ejemplo tiene tres salidas. Podría <b>partir el sector</b>: pasar la mitad de las casas a otro puerto GPON, lo que exige trabajo de fibra en la calle para separar el árbol de splitters. Podría <b>cambiar todo a XGS-PON</b>: un puerto nuevo y una ONT nueva en cada una de las 64 casas, el mismo día. O podría <b>sumar XGS-PON al lado de GPON</b>, en la misma fibra, y pasar a las casas de a una. La tercera es la que eligen casi todos los operadores, y es posible gracias a los colores de la luz.</p><p>El capítulo 2 mostró que cada variante PON tiene su par de longitudes de onda: GPON baja en <b>1490 nm</b> y sube en <b>1310 nm</b>; XGS-PON baja en <b>1577 nm</b> y sube en <b>1270 nm</b>. Son colores distintos, invisibles para el ojo, que viajan por la misma fibra sin mezclarse, igual que dos estaciones de radio en frecuencias distintas comparten el mismo aire. Una fibra y un splitter no saben de colores: dejan pasar todos. Lo que separa a cada generación son <b>filtros</b> en las puntas.</p><p>A esa técnica se le llama <b>multiplexación por división de longitud de onda</b> (<i>Wavelength Division Multiplexing</i>, WDM): varias señales, cada una en su color, por la misma fibra. Y a la convivencia de dos generaciones PON en la misma planta se le llama <b>coexistencia</b> (<i>coexistence</i>).</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="Los colores que pueden viajar por una misma fibra. Regla de longitudes de onda de 1260 a 1660 nanómetros. Subida en verde: XGS-PON de 1260 a 1280 y GPON de 1290 a 1330, la banda reducida para convivir. Bajada en naranja: GPON de 1480 a 1500 y XGS-PON de 1575 a 1581. En gris, la banda de 1550 a 1560 para televisión y la de 1650 para medir la fibra. Debajo, los filtros: la ONT GPON deja entrar solo 1490 y la ONT XGS-PON solo 1577. Arriba, punteada, la banda de subida original de GPON, de 1260 a 1360, que se pisaría con la de XGS-PON">
+<text x="20" y="26" class="t t-b">Una fibra, varios colores (longitud de onda en nm)</text>
+<rect x="110.0" y="50" width="202.99999999999997" height="26" rx="4" class="caja" style="fill:none;stroke-dasharray:5 4"/>
+<text x="211.5" y="68" text-anchor="middle" class="t t-m" style="font-size:12px">GPON original: 1260–1360</text>
+<text x="321.0" y="68" class="t k-warm t-b" style="font-size:12px">se pisaría con XGS-PON</text>
+<rect x="110.0" y="100" width="40.599999999999994" height="60" rx="4" class="c-enl"/>
+<text x="130.3" y="182" text-anchor="middle" class="t t-b" style="font-size:12px">XGS-PON</text>
+<text x="130.3" y="198" text-anchor="middle" class="t t-m" style="font-size:12px">sube 1270</text>
+<rect x="170.89999999999998" y="100" width="81.19999999999999" height="60" rx="4" class="c-enl"/>
+<text x="211.5" y="182" text-anchor="middle" class="t t-b" style="font-size:12px">GPON</text>
+<text x="211.5" y="198" text-anchor="middle" class="t t-m" style="font-size:12px">sube 1310</text>
+<rect x="556.5999999999999" y="100" width="40.599999999999994" height="60" rx="4" class="c-fis"/>
+<text x="576.9" y="182" text-anchor="middle" class="t t-b" style="font-size:12px">GPON</text>
+<text x="576.9" y="198" text-anchor="middle" class="t t-m" style="font-size:12px">baja 1490</text>
+<rect x="698.6999999999999" y="100" width="20.299999999999997" height="60" rx="4" class="caja"/>
+<text x="708.8" y="182" text-anchor="middle" class="t t-b" style="font-size:12px">TV</text>
+<text x="708.8" y="198" text-anchor="middle" class="t t-m" style="font-size:12px">1550</text>
+<rect x="749.4499999999999" y="100" width="12.18" height="60" rx="4" class="c-fis"/>
+<text x="755.5" y="182" text-anchor="middle" class="t t-b" style="font-size:12px">XGS-PON</text>
+<text x="755.5" y="198" text-anchor="middle" class="t t-m" style="font-size:12px">baja 1577</text>
+<rect x="891.55" y="100" width="20.299999999999997" height="60" rx="4" class="caja"/>
+<text x="901.7" y="182" text-anchor="middle" class="t t-b" style="font-size:12px">medir</text>
+<text x="901.7" y="198" text-anchor="middle" class="t t-m" style="font-size:12px">1650</text>
+<line x1="110.0" y1="220" x2="921.9999999999999" y2="220" class="ln" style="stroke-width:1.2"/>
+<line x1="110.0" y1="216" x2="110.0" y2="224" class="ln" style="stroke-width:1"/><text x="110.0" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1260</text>
+<line x1="211.5" y1="216" x2="211.5" y2="224" class="ln" style="stroke-width:1"/><text x="211.5" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1310</text>
+<line x1="313.0" y1="216" x2="313.0" y2="224" class="ln" style="stroke-width:1"/><text x="313.0" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1360</text>
+<line x1="414.49999999999994" y1="216" x2="414.49999999999994" y2="224" class="ln" style="stroke-width:1"/><text x="414.49999999999994" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1410</text>
+<line x1="516.0" y1="216" x2="516.0" y2="224" class="ln" style="stroke-width:1"/><text x="516.0" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1460</text>
+<line x1="617.5" y1="216" x2="617.5" y2="224" class="ln" style="stroke-width:1"/><text x="617.5" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1510</text>
+<line x1="718.9999999999999" y1="216" x2="718.9999999999999" y2="224" class="ln" style="stroke-width:1"/><text x="718.9999999999999" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1560</text>
+<line x1="820.4999999999999" y1="216" x2="820.4999999999999" y2="224" class="ln" style="stroke-width:1"/><text x="820.4999999999999" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1610</text>
+<line x1="921.9999999999999" y1="216" x2="921.9999999999999" y2="224" class="ln" style="stroke-width:1"/><text x="921.9999999999999" y="238" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">1660</text>
+<text x="20" y="286" class="t t-b" style="font-size:12px">ONT GPON</text>
+<rect x="110.0" y="270" width="811.9999999999999" height="24" rx="4" style="fill:var(--paper);stroke:var(--line)"/>
+<rect x="556.5999999999999" y="270" width="40.599999999999994" height="24" rx="4" class="c-fis"/>
+<text x="607.1999999999999" y="286" class="t" style="font-size:12px">su filtro deja entrar solo 1480–1500 y bloquea el resto</text>
+<text x="20" y="326" class="t t-b" style="font-size:12px">ONT XGS</text>
+<rect x="110.0" y="310" width="811.9999999999999" height="24" rx="4" style="fill:var(--paper);stroke:var(--line)"/>
+<rect x="749.4499999999999" y="310" width="14.18" height="24" rx="3" class="c-fis"/>
+<text x="739.4499999999999" y="326" text-anchor="end" class="t" style="font-size:12px">su filtro deja entrar solo 1575–1581</text>
+<text x="20" y="370" class="t t-m" style="font-size:12px">Verde: subida. Naranja: bajada. Gris: otros usos de la misma fibra. Bandas según UIT-T G.984.5 y G.9807.1.</text>
+</svg></div><figcaption><b>Los colores que pueden viajar por una misma fibra de Las Acacias.</b> Una regla de longitudes de onda de 1260 a 1660 nm. En verde, las bandas de subida: XGS-PON de 1260 a 1280 nm y GPON de 1290 a 1330 nm, la banda reducida que la norma pide para convivir. En naranja, las bandas de bajada: GPON de 1480 a 1500 nm y XGS-PON de 1575 a 1581 nm. En gris, la banda de 1550 a 1560 nm que algunos operadores usan para televisión y la de 1650 nm que se usa para medir la fibra sin cortar el servicio. Debajo, los filtros: el de la ONT GPON deja entrar solo 1490; el de la ONT XGS-PON, solo 1577. Encima, en línea punteada, la banda de subida original de GPON, de 1260 a 1360 nm, que se pisaría con la de XGS-PON.</figcaption></figure><div class="prose"><h3>Las dos piezas que lo hacen posible</h3><p><b>En la central, el combinador.</b> Se llama <b>elemento de coexistencia</b> (<i>coexistence element</i>, CEx), y la norma UIT-T G.984.5 lo describe. Es una caja pasiva, sin electricidad, con tres conectores: uno para el puerto GPON, otro para el puerto XGS-PON y uno común hacia la planta. Adentro tiene filtros de vidrio que juntan las dos bajadas en la fibra común y, en el otro sentido, mandan cada subida a su puerto: lo que llega en 1270 nm, al receptor XGS-PON; lo que llega en 1310 nm, al GPON. Se instala en la central, entre la OLT y el <b>ODF</b> (<i>Optical Distribution Frame</i>, repartidor óptico) del capítulo 5.</p><p>El combinador tiene un costo en luz: agrega una pérdida de alrededor de <b>1 dB</b> (entre 0,7 y 1,5 según el modelo), que se suma al presupuesto óptico del capítulo 6. Si a la casa más lejana del puerto le sobraban 3 dB de margen, después del combinador le quedan unos 2. Por eso, antes de sumar XGS-PON, se vuelve a hacer la cuenta.</p><p><b>En la casa, el filtro de la ONT.</b> Cada ONT tiene que oír solo su color de bajada. La ONT XGS-PON se fabrica con un filtro para 1577 nm. La ONT GPON necesita uno que <b>bloquee</b> los colores ajenos: la misma norma G.984.5 lo pide, con el nombre de <b>filtro de bloqueo de longitudes de onda</b> (<i>wavelength blocking filter</i>, WBF). Las ONT GPON fabricadas en la última década lo traen. Algunas muy antiguas no, y con XGS-PON en la fibra pueden empezar a tener errores, porque la luz de 1577 nm entra a su receptor como ruido.</p><p>Hay un detalle más en la subida. La norma GPON original permitía que el láser de la ONT emitiera en cualquier punto de una banda ancha, de 1260 a 1360 nm, que se pisa con la subida de XGS-PON, de 1260 a 1280. Para convivir, la G.984.5 define una <b>banda reducida</b> (<i>reduced band</i>), de 1290 a 1330 nm, y las ONT GPON modernas emiten dentro de ella. Antes de sumar XGS-PON a un puerto, el operador revisa en su inventario qué modelos de ONT GPON tiene en ese puerto y si cumplen las dos condiciones: filtro de bloqueo y banda reducida.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Coexistencia</h3></div><p class="hint">Un puerto GPON con tres casas. Agrega XGS-PON con el combinador y mira qué colores viajan por la fibra y qué recibe cada ONT. Cambia el tipo de ONT de cada casa: GPON moderna, GPON antigua sin filtro o XGS-PON. Suma la televisión por 1550 nm si quieres. Mueve el margen de luz que le quedaba a la casa más lejana y mira si el combinador la deja fuera de rango.</p><style>
+[id="10-lab-2"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-2"] svg .gp10b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="10-lab-2"] svg .gp10b-s{fill:var(--muted);font-size:12px}
+[id="10-lab-2"] svg .gp10b-n{fill:var(--ink);font-size:12px}
+[id="10-lab-2"] svg .gp10b-caja{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+[id="10-lab-2"] svg .gp10b-nuevo{fill:var(--paper);stroke:var(--accent);stroke-width:2}
+[id="10-lab-2"] svg .gp10b-cex{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6}
+[id="10-lab-2"] svg .gp10b-fibra{stroke:var(--c-fis);stroke-width:3}
+[id="10-lab-2"] svg .gp10b-baja{fill:var(--c-fis)}
+[id="10-lab-2"] svg .gp10b-sube{fill:var(--c-enl)}
+[id="10-lab-2"] svg .gp10b-tv{fill:var(--muted)}
+[id="10-lab-2"] svg .gp10b-ok{fill:var(--good);font-size:12px;font-weight:700}
+[id="10-lab-2"] svg .gp10b-mal{fill:var(--warm);font-size:12px;font-weight:700}
+[id="10-lab-2"] svg .gp10b-eje{stroke:var(--line);stroke-width:1}
+</style>
+<div class="btns">
+  <button type="button" id="gp10b-x" aria-pressed="false">Agregar XGS-PON con el combinador</button>
+  <button type="button" id="gp10b-tv" aria-pressed="false">Televisión en 1550 nm</button>
+</div>
+<div class="opciones">
+  <label>Casa 1 (cerca)
+    <select id="gp10b-o0"><option value="g" selected>ONT GPON moderna</option><option value="v">ONT GPON antigua, sin filtro</option><option value="x">ONT XGS-PON</option></select></label>
+  <label>Casa 2
+    <select id="gp10b-o1"><option value="g">ONT GPON moderna</option><option value="v" selected>ONT GPON antigua, sin filtro</option><option value="x">ONT XGS-PON</option></select></label>
+  <label>Casa 3 (la más lejana)
+    <select id="gp10b-o2"><option value="g">ONT GPON moderna</option><option value="v">ONT GPON antigua, sin filtro</option><option value="x" selected>ONT XGS-PON</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Margen de luz de la casa 3 antes del combinador <output id="gp10b-mv">2 dB</output><input type="range" id="gp10b-m" min="0" max="6" step="0.5" value="2" aria-label="Margen de luz que le quedaba a la casa más lejana, en decibeles"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp10b-svg" viewBox="0 0 640 330" role="img" aria-label="Arriba, los colores que viajan por la fibra; abajo, la central con sus puertos, el combinador, la fibra y las tres casas con el estado de cada ONT"></svg></div>
+<div class="readout texto" id="gp10b-out" aria-live="polite"></div>
+<p class="hint">El combinador de ejemplo agrega 1 dB de pérdida. Con un puerto combo el combinador va dentro del módulo de la OLT y su pérdida ya viene descontada en la hoja de datos. Las bandas son las de las normas UIT-T G.984.5 y G.9807.1.</p></div></section>
+<section><h2>Agregar XGS-PON sin tocar la planta: qué cambia en la central y en la casa</h2><div class="prose"><p>Lo más valioso de la coexistencia es lo que <b>no</b> cambia: la fibra troncal, los armarios, los splitters, las cajas en los postes, las acometidas y las rosetas de las 64 casas. Todo lo que costó obra se queda igual. Lo que cambia está en las dos puntas.</p><p><b>En la central:</b></p><ul><li>Un <b>puerto XGS-PON</b> en la OLT, con su módulo óptico. Puede estar en una tarjeta XGS-PON aparte o, cada vez más, en un <b>puerto combo</b> (<i>combo PON</i>), que trae en un solo módulo el láser GPON, el XGS-PON y el combinador adentro. Con un puerto combo no hace falta una caja de coexistencia aparte: el combinador ya está en el módulo, y su pérdida viene descontada en la hoja de datos del módulo.</li><li>Si se usa un combinador externo, <b>un cruce en el ODF</b>: la fibra del puerto GPON, que iba directo a la planta, ahora entra al combinador, y la salida común del combinador va a la planta. Ese cambio corta la luz del puerto unos minutos, así que se hace en una <b>ventana de mantenimiento</b> (<i>maintenance window</i>), de madrugada y con aviso.</li><li><b>La cuenta de la luz</b>, otra vez, con el combinador sumado y con la clase óptica del puerto XGS-PON. Las clases de XGS-PON se llaman N1 (hasta 29 dB de pérdida), N2 (hasta 31 dB) y E1 y E2 (más todavía); una N1 tolera algo más que la B+ de GPON, de hasta 28 dB.</li></ul><p><b>En la casa:</b></p><ul><li><b>Una ONT XGS-PON</b> en lugar de la GPON, en la misma roseta y con el mismo cable de conexión. Es el único cambio físico en el cliente, y exige una visita o que el cliente cambie el equipo por su cuenta siguiendo instrucciones.</li><li><b>Su alta en el puerto nuevo.</b> La OLT la ve aparecer en el puerto XGS-PON, la mide con el ranging del capítulo 9 (que en XGS-PON funciona igual) y le aplica su configuración. La ONT GPON vieja se da de baja. Cómo se autoriza y configura es de los cursos <a href="https://aaramirez.github.io/olt/09-aprovisionamiento.html" target="_blank" rel="noopener">OLT</a> y <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a>.</li></ul><p>Las dos generaciones tienen <b>subidas por turnos independientes</b>: el puerto GPON reparte sus turnos en 1310 nm entre sus ONT, y el XGS-PON, los suyos en 1270 nm entre las suyas. Como son colores distintos, sus ráfagas pueden coincidir en el tiempo sin chocar. Es como si sobre el mismo árbol de fibra hubiera dos PON superpuestas, cada una con su capacidad completa.</p></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:780px" role="img" aria-label="Flujo de la migración de un cliente a XGS-PON con cinco participantes: ingeniería, la central, ventas, el técnico de campo y el cliente. Uno: ingeniería detecta el puerto 3 sobre el umbral y elige qué casas pasar. Dos: la central instala el puerto XGS-PON y el combinador en una ventana de madrugada. Tres: la central mide la luz con el combinador sumado y confirma a ingeniería. Cuatro: ventas ofrece el plan nuevo al cliente y agenda la visita. Cinco: el técnico cambia la ONT en la misma roseta. Seis: la OLT encuentra la ONT nueva en el puerto XGS-PON, la mide, le da servicio y da de baja la vieja. Siete: el cliente navega. La fibra de la calle no se toca">
+  <defs>
+    <marker id="g104-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="g104-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="g104-fl-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+  <rect x="20" y="14" width="130" height="50" rx="10" class="d-sis"/><text x="85" y="36" text-anchor="middle" class="t t-b" style="font-size:13px">Ingeniería</text><text x="85" y="54" text-anchor="middle" class="t" style="font-size:12px">planifica</text>
+  <rect x="180" y="14" width="130" height="50" rx="10" class="d-oper"/><text x="245" y="36" text-anchor="middle" class="t t-b" style="font-size:13px">Central</text><text x="245" y="54" text-anchor="middle" class="t" style="font-size:12px">OLT y ODF</text>
+  <rect x="340" y="14" width="130" height="50" rx="10" class="d-sis"/><text x="405" y="36" text-anchor="middle" class="t t-b" style="font-size:13px">Ventas</text><text x="405" y="54" text-anchor="middle" class="t" style="font-size:12px">ofrece y agenda</text>
+  <rect x="500" y="14" width="130" height="50" rx="10" class="c-fis"/><text x="565" y="36" text-anchor="middle" class="t t-b" style="font-size:13px">Técnico</text><text x="565" y="54" text-anchor="middle" class="t" style="font-size:12px">de campo</text>
+  <rect x="660" y="14" width="130" height="50" rx="10" class="d-casa"/><text x="725" y="36" text-anchor="middle" class="t t-b" style="font-size:13px">Cliente</text><text x="725" y="54" text-anchor="middle" class="t" style="font-size:12px">casa del puerto 3</text>
+  <line x1="85" y1="64" x2="85" y2="490" class="vida"/>
+  <line x1="245" y1="64" x2="245" y2="490" class="vida"/>
+  <line x1="405" y1="64" x2="405" y2="490" class="vida"/>
+  <line x1="565" y1="64" x2="565" y2="490" class="vida"/>
+  <line x1="725" y1="64" x2="725" y2="490" class="vida"/>
+
+  
+  <rect x="20" y="84" width="200" height="40" rx="6" class="caja"/>
+  <text x="30" y="101" class="t" style="font-size:12px">① puerto 3 sobre el umbral:</text>
+  <text x="30" y="117" class="t" style="font-size:12px">elige las casas que más usan</text>
+  
+  <line x1="85" y1="150" x2="243" y2="150" class="ln" style="stroke-width:2" marker-end="url(#g104-fl)"/>
+  <text x="93" y="142" class="t" style="font-size:12px">orden de trabajo</text>
+  <rect x="160" y="160" width="250" height="40" rx="6" class="caja"/>
+  <text x="170" y="177" class="t" style="font-size:12px">② puerto XGS-PON y combinador,</text>
+  <text x="170" y="193" class="t" style="font-size:12px">ventana de madrugada (corte breve)</text>
+  
+  <line x1="245" y1="234" x2="87" y2="234" class="ln ln-d" style="stroke-width:2" marker-end="url(#g104-fl)"/>
+  <text x="237" y="226" text-anchor="end" class="t" style="font-size:12px">③ luz medida: margen OK</text>
+  
+  <line x1="85" y1="270" x2="403" y2="270" class="ln" style="stroke-width:2" marker-end="url(#g104-fl)"/>
+  <text x="93" y="262" class="t" style="font-size:12px">lista de candidatos</text>
+  <line x1="405" y1="300" x2="723" y2="300" class="ln s-sis" style="stroke-width:2;stroke:var(--d-sis)" marker-end="url(#g104-fl-sis)"/>
+  <text x="413" y="292" class="t" style="font-size:12px">④ «plan de 1 Gbps»: acepta, agenda</text>
+  <line x1="405" y1="330" x2="563" y2="330" class="ln" style="stroke-width:2" marker-end="url(#g104-fl)"/>
+  <text x="413" y="346" class="t" style="font-size:12px">visita</text>
+  
+  <line x1="565" y1="380" x2="723" y2="380" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g104-fl-fis)"/>
+  <text x="573" y="372" class="t" style="font-size:12px">⑤ cambia la ONT</text>
+  <text x="573" y="396" class="t t-m" style="font-size:12px">misma roseta</text>
+  
+  <line x1="725" y1="424" x2="247" y2="424" class="ln s-fis ln-d" style="stroke-width:2.4" marker-end="url(#g104-fl-fis)"/>
+  <text x="717" y="416" text-anchor="end" class="t" style="font-size:12px">⑥ ONT nueva en el puerto XGS-PON: ranging, alta, baja de la vieja</text>
+  
+  <rect x="640" y="446" width="170" height="34" rx="6" class="caja"/>
+  <text x="725" y="468" text-anchor="middle" class="t t-b" style="font-size:12px">⑦ navega a 1 Gbps</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M840 84v156" class="ln" style="stroke-width:3;stroke:var(--d-oper)"/><text x="852" y="150" class="k-oper">PREPARAR</text><text x="852" y="166" class="t-m">una vez</text><text x="852" y="180" class="t-m">por puerto</text>
+    <path d="M840 256v90" class="ln" style="stroke-width:3;stroke:var(--d-sis)"/><text x="852" y="296" class="k-sis">OFRECER</text><text x="852" y="312" class="t-m">casa por casa</text>
+    <path d="M840 362v124" class="ln s-fis" style="stroke-width:3"/><text x="852" y="414" class="k-fis">VISITAR</text><text x="852" y="430" class="t-m">una visita</text><text x="852" y="444" class="t-m">por cliente</text>
+  </g>
+  <text x="430" y="512" text-anchor="middle" class="t t-m" style="font-size:12px">En ningún paso se toca la fibra de la calle: ni troncal, ni splitters, ni acometida.</text>
+</svg></div><figcaption><b>La migración de un cliente, paso a paso.</b> Cinco participantes: ingeniería, la central, ventas, el técnico de campo y el cliente; el tiempo corre hacia abajo, a lo largo de semanas. En la preparación, ① ingeniería detecta el puerto 3 sobre el umbral y elige qué casas pasar, ② la central instala el puerto XGS-PON y el combinador en una ventana de madrugada y ③ mide la luz con el combinador sumado. En la oferta, ④ ventas le ofrece al cliente el plan nuevo y agenda la visita. En la visita, ⑤ el técnico cambia la ONT en la misma roseta, ⑥ la OLT encuentra la ONT nueva en el puerto XGS-PON, la mide y le da servicio, y da de baja la vieja, y ⑦ el cliente navega. A la derecha, las fases y quién trabaja en cada una. La fibra de la calle no se toca en ningún paso.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>¿En qué año se llena el puerto? La cuenta en una hoja de cálculo</h3></div><p>Vas a proyectar la hora pico de un puerto GPON de 64 casas, año por año, con un crecimiento del consumo que tú eliges. Abre una hoja de cálculo en línea (Google Sheets, Excel en línea o LibreOffice Calc).</p><ol class="steps"><li><span>En A1 escribe <code>casas</code> y en B1 <code>64</code>. En A2, <code>plan promedio (Mbps)</code> y en B2 <code>500</code>. En A3, <code>uso en la hora pico</code> y en B3 <code>2%</code>. En A4, <code>crecimiento anual</code> y en B4 <code>30%</code>. En A5, <code>ráfagas a la vez</code> y en B5 <code>2</code>. En A6, <code>capacidad útil (Mbps)</code> y en B6 <code>2300</code>.</span></li><li><span>En la columna D, de D2 a D12, escribe los años 0 a 10.</span></li><li><span>En E2 escribe <code>=$B$1*$B$2*$B$3*(1+$B$4)^D2+$B$5*$B$2</code> y cópialo hasta E12: es la hora pico del puerto en Mbps.</span></li><li><span>En F2 escribe <code>=E2/$B$6</code> con formato de porcentaje y cópialo hasta F12.</span></li><li><span>Cambia B6 por <code>8500</code>, la capacidad útil de XGS-PON, y mira cuántos años más aguanta.</span></li></ol><p><b>Qué observar:</b> con todas las casas en 500 Mbps y un 30 % de crecimiento anual, el puerto GPON pasa el 80 % en el segundo año y el 100 % en el tercero; el mismo barrio en XGS-PON no llega al 80 % hasta el noveno año, aproximadamente. Prueba con un crecimiento del 20 %: el plazo se estira, pero el final es el mismo. Los números de uso y crecimiento son de ejemplo; cada operador mide los suyos en su propia red.</p></div></section>
+<section><h2>Qué clientes migrar primero</h2><div class="prose"><p>Cambiar las 64 ONT de un puerto cuesta 64 visitas. Por suerte, no hace falta: como GPON y XGS-PON conviven, el operador puede elegir <b>a quién</b> pasar y <b>cuándo</b>. Y cada casa que pasa a XGS-PON no solo mejora ella: <b>libera capacidad en el puerto GPON</b> para las que se quedan. Las preguntas que ordenan la decisión son estas:</p><ol class="steps"><li><span><b>¿Quién paga por algo que GPON no puede dar?</b> Los planes de 1 Gbps o más, y los simétricos, no caben en un puerto GPON compartido. Esos clientes van primero, y su ONT XGS-PON se cobra en el plan.</span></li><li><span><b>¿Quién usa más?</b> Las casas que más tráfico generan en la hora pico, y sobre todo las que más suben (teletrabajo con video, creadores de contenido, comercios con cámaras), son las que más alivian al puerto GPON cuando se van. El gestor de la OLT sabe cuáles son.</span></li><li><span><b>¿Qué puertos están más calientes?</b> Se empieza por los que pasaron el umbral, no por todo el barrio. En Las Acacias, el puerto 3, el de los edificios, va antes que el 6, de casas de fin de semana.</span></li><li><span><b>¿Quién recibe una visita de todos modos?</b> Las instalaciones nuevas, las mudanzas y los cambios de equipo por falla son oportunidades de poner una ONT XGS-PON sin una visita extra. Muchos operadores, cuando el precio de la ONT XGS-PON se acerca al de la GPON, empiezan a instalarla en todas las altas nuevas.</span></li></ol><p>Lo que no conviene es lo contrario: cambiar la ONT de un cliente con el plan más bajo, que usa poco y no lo va a notar. Es una visita que no alivia el puerto ni genera ingresos. Con el tiempo, cuando quedan pocas ONT GPON en un puerto, el operador decide si las migra todas y apaga el puerto GPON, o si lo deja convivir unos años más.</p></div><div class="ml"><b>En la práctica</b><p>Para ventas y para finanzas, la coexistencia cambia la conversación sobre la inversión. Ya no es «cambiar la red», con zanjas y cientos de visitas en una semana, sino una inversión por pasos: un puerto XGS-PON y un combinador en la central por cada puerto caliente, y una ONT por cliente que paga un plan que lo justifica. Para atención, la señal que dispara el proceso es el reclamo de la hora pico: «pago 500 y a la noche me da 280», repetido por varias casas del mismo puerto. Un solo cliente con ese reclamo suele ser su Wi-Fi; muchos del mismo puerto, el puerto.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región lanzó una campaña agresiva de planes altos y, en pocos meses, tuvo decenas de puertos GPON por encima del umbral en la hora pico. Su primer plan fue partir sectores, pero cada partición exigía trabajo de fibra en la calle y permisos municipales. Cambió de estrategia: compró tarjetas combo para las OLT de esas zonas, cambió los módulos de los puertos calientes en ventanas de madrugada y empezó a migrar a XGS-PON solo a los clientes de los planes más altos, que pagaban la diferencia de la ONT. En la mayoría de los puertos alcanzó con pasar a una de cada cinco casas para volver bajo el umbral. Lo que no previó fue un lote de ONT GPON antiguas sin filtro de bloqueo: en los primeros puertos tuvo errores en esas casas hasta que las cambió. Desde entonces revisa el inventario de modelos antes de cada puerto.</p></div></section>
+<section><h2>Las tarjetas y los puertos combo de la OLT</h2><div class="prose"><p>Del lado de la central, la coexistencia se puede armar de tres formas: una tarjeta XGS-PON aparte más un combinador externo por puerto, una tarjeta combo con módulos que traen el combinador adentro, o una OLT nueva para las zonas que crecen. Cada una tiene sus costos, su consumo, su espacio en el chasis y sus límites, como la capacidad de cada ranura frente a una tarjeta XGS-PON de muchos puertos. Esas decisiones, y cómo se configuran los perfiles de un puerto que atiende a las dos generaciones, son del curso <a href="https://aaramirez.github.io/olt/02-chasis-y-tarjetas.html" target="_blank" rel="noopener">OLT</a>, que trata los módulos combo en su capítulo 2 y el crecimiento de la OLT en el capítulo 3.</p><p>Este curso se queda con lo que pasa en la fibra: que las dos generaciones viajen juntas sin pisarse, y que la planta construida para GPON sirva igual para XGS-PON y, más adelante, para 50G-PON, que el capítulo 2 mostró con colores elegidos justamente para convivir con las anteriores.</p><p>La idea con la que cierra este capítulo, y la parte 3 del curso, es la que justifica toda la inversión en planta: <b>la fibra y los splitters duran décadas; lo que se cambia para crecer son los colores de luz y los equipos de las puntas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la sobresuscripción y por qué funciona?</summary><p>Vender en total más capacidad de la que tiene el puerto. Funciona porque las casas no usan su plan entero al mismo tiempo: en la hora pico, cada una usa en promedio una fracción pequeña, y solo unas pocas descargan a toda velocidad a la vez.</p></details><details><summary>¿Por qué el paso de planes de 200 a 500 Mbps aprieta un puerto GPON aunque el número de casas no cambie?</summary><p>Porque sube el tráfico promedio de la hora pico y, sobre todo, porque cada ráfaga a toda velocidad pide 500 Mbps: tres o cuatro a la vez ya llenan los 2,3 Gbps útiles del puerto.</p></details><details><summary>¿Qué colores usan GPON y XGS-PON, y por qué pueden compartir la fibra?</summary><p>GPON baja en 1490 nm y sube en 1310; XGS-PON baja en 1577 y sube en 1270. Son colores distintos, y unos filtros en la central y en cada ONT los separan.</p></details><details><summary>¿Qué hace el elemento de coexistencia y qué le cuesta al presupuesto óptico?</summary><p>Junta en una sola fibra las bajadas de los puertos GPON y XGS-PON y separa sus subidas hacia cada puerto. Agrega una pérdida de alrededor de 1 dB.</p></details><details><summary>¿Qué cambia en la calle al sumar XGS-PON a un puerto GPON?</summary><p>Nada: la fibra, los splitters, las cajas, las acometidas y las rosetas quedan iguales. Cambian la central (el puerto y el combinador) y la ONT de cada casa que migra.</p></details><details><summary>¿A qué clientes conviene migrar primero?</summary><p>A los que compran planes que GPON no puede dar (1 Gbps o más, simétricos), a los que más usan en la hora pico, a los de los puertos más calientes y a los que reciben una visita por otro motivo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo funciona un filtro dieléctrico de película delgada, la pieza que separa los colores dentro de un combinador?<small>Pista: busca «thin film filter WDM».</small></li><li>¿Qué es la fórmula de Erlang y cómo se usaba en la telefonía para dimensionar cuántas líneas hacían falta para muchos clientes?<small>Pista: busca «Erlang B dimensionamiento de troncales».</small></li><li>¿Cuánto crece por año el tráfico de Internet en tu país o en tu región, según las estadísticas públicas del regulador o de la UIT?<small>Pista: busca «UIT Facts and Figures tráfico de banda ancha».</small></li><li>¿Qué es la televisión por radiofrecuencia sobre fibra (RF overlay) y por qué algunos operadores la siguen usando en 1550 nm?<small>Pista: busca «RF video overlay FTTH 1550 nm».</small></li><li>¿Qué tecnologías de PON de 50 Gbps ya se probaron en campo y qué colores usan para convivir con GPON y XGS-PON a la vez?<small>Pista: busca «50G-PON field trial coexistence».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro, capítulo 18 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/olt/03-puertos-pon-y-subida.html" target="_blank" rel="noopener">Puertos PON y enlaces de subida: dimensionar la OLT, capítulo 3 del curso OLT <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.5" target="_blank" rel="noopener">Recomendación UIT-T G.984.5: bandas de mejora para la coexistencia en GPON <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.9807.1" target="_blank" rel="noopener">Recomendación UIT-T G.9807.1: XGS-PON <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/10G-PON" target="_blank" rel="noopener">10G-PON y XGS-PON (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const F=[0.35,0.25,0.18,0.15,0.15,0.2,0.3,0.45,0.55,0.6,0.62,0.65,0.68,0.66,0.65,0.68,0.72,0.78,0.85,0.93,0.98,1.0,0.92,0.65];
+  const CG=2300, CX=8500, UMB=0.8;
+  const f=(v,d)=>v.toLocaleString('es',{maximumFractionDigits:d||0});
+  function dem(N,p,u,h){const plan=200*(1-p)+500*p;return (N*plan*u+N*0.03*plan)*F[h];}
+  function calc(){
+    const N=+$('#gp10a-n').value, p=+$('#gp10a-p').value/100, h=+$('#gp10a-h').value, u=+$('#gp10a-u').value/100;
+    $('#gp10a-nv').textContent=N;$('#gp10a-pv').textContent=f(p*100)+' %';$('#gp10a-hv').textContent=h+' h';$('#gp10a-uv').textContent=f(u*100,1)+' %';
+    const D=dem(N,p,u,h), plan=200*(1-p)+500*p;
+    // curva
+    const X0=56,X1=400,Y0=210,Y1=30, M=Math.max(CG*1.15,dem(N,p,u,21)*1.1);
+    const X=hh=>X0+(X1-X0)*hh/24, Y=v=>Y0-(Y0-Y1)*v/M;
+    let s='<text x="'+X0+'" y="18" class="gp10a-s">bajada del puerto GPON a lo largo del día (Mbps)</text>';
+    [0,1000,2000,3000,4000,5000].forEach(v=>{if(v<=M)s+='<line x1="'+X0+'" y1="'+Y(v)+'" x2="'+X1+'" y2="'+Y(v)+'" class="gp10a-eje" style="stroke-dasharray:2 4"/><text x="'+(X0-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="gp10a-s">'+f(v)+'</text>';});
+    [0,6,12,18,24].forEach(hh=>{s+='<text x="'+X(hh)+'" y="'+(Y0+18)+'" text-anchor="middle" class="gp10a-s">'+hh+' h</text>';});
+    let pts='';for(let hh=0;hh<=24;hh++)pts+=X(hh)+','+Y(dem(N,p,u,hh%24))+' ';
+    s+='<polygon points="'+X0+','+Y0+' '+pts+X1+','+Y0+'" class="gp10a-area"/><polyline points="'+pts+'" class="gp10a-curva"/>';
+    s+='<line x1="'+X0+'" y1="'+Y(CG)+'" x2="'+X1+'" y2="'+Y(CG)+'" class="gp10a-cap"/><text x="'+(X0+4)+'" y="'+(Y(CG)-6)+'" class="gp10a-s">capacidad 2.300</text>';
+    s+='<line x1="'+X0+'" y1="'+Y(CG*UMB)+'" x2="'+X1+'" y2="'+Y(CG*UMB)+'" class="gp10a-umb"/>';
+    s+='<line x1="'+X(h)+'" y1="'+Y1+'" x2="'+X(h)+'" y2="'+Y0+'" class="gp10a-hora"/><circle cx="'+X(h)+'" cy="'+Y(D)+'" r="5" class="gp10a-mal"/>';
+    // barras
+    const barra=(x,cap,lab)=>{const r=D/cap, hh=170, ry=Math.min(r,1);
+      const cl=r>=1?'gp10a-mal':r>=UMB?'gp10a-mal':r>=0.6?'gp10a-ojo':'gp10a-ok';
+      return '<rect x="'+x+'" y="'+(Y0-hh)+'" width="64" height="'+hh+'" rx="4" class="gp10a-fondo"/><rect x="'+x+'" y="'+(Y0-hh*ry)+'" width="64" height="'+(hh*ry)+'" rx="4" class="'+cl+'"/>'+
+      '<line x1="'+(x-4)+'" y1="'+(Y0-hh*UMB)+'" x2="'+(x+68)+'" y2="'+(Y0-hh*UMB)+'" class="gp10a-umb"/>'+
+      '<text x="'+(x+32)+'" y="'+(Y0-hh*ry-8)+'" text-anchor="middle" class="gp10a-n">'+f(r*100)+' %</text><text x="'+(x+32)+'" y="'+(Y0+18)+'" text-anchor="middle" class="gp10a-t">'+lab+'</text>';};
+    s+='<text x="450" y="18" class="gp10a-s">a las '+h+' h</text>'+barra(450,CG,'GPON')+barra(550,CX,'XGS-PON');
+    $('#gp10a-svg').innerHTML=s;
+    const rG=D/CG, libre=CG-D, pico=dem(N,p,u,21)/CG;
+    let t='<span class="'+(rG>=UMB?'warn':'big')+'">A las '+h+' h el puerto GPON lleva '+f(D)+' Mbps: el '+f(rG*100)+' % de su capacidad útil.</span>';
+    t+='<span>Lo vendido suma '+f(N*plan/1000,1)+' Gbps, '+f(N*plan/CG,0)+' veces la capacidad del puerto: eso es la sobresuscripción.</span>';
+    if(rG>=1)t+='<span class="warn">Saturado: las casas reciben menos de lo que piden y la prueba de velocidad de un cliente de 500 Mbps da mucho menos. Hace falta crecer: partir el sector o sumar XGS-PON.</span>';
+    else if(libre<500)t+='<span class="warn">Quedan '+f(libre)+' Mbps libres: un cliente de 500 Mbps que haga su prueba de velocidad ahora verá menos de lo que paga.</span>';
+    else t+='<span class="ok">Quedan '+f(libre)+' Mbps libres: un cliente de 500 Mbps puede hacer su prueba de velocidad y verla completa.</span>';
+    if(rG<UMB&&pico>=UMB)t+='<span>Ahora hay margen, pero a las 21 h el puerto llega al '+f(pico*100)+' %, sobre el umbral del 80 %.</span>';
+    t+='<span>El mismo tráfico en un puerto XGS-PON ocuparía el '+f(D/CX*100)+' %.</span>';
+    $('#gp10a-out').innerHTML=t;
+  }
+  ['#gp10a-n','#gp10a-p','#gp10a-h','#gp10a-u'].forEach(q=>$(q).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let xgs=false, tv=false;
+  const CEX=1;
+  const f=(v,d)=>v.toLocaleString('es',{maximumFractionDigits:d||0});
+  function tog(id,v){$(id).setAttribute('aria-pressed',v);}
+  function calc(){
+    const tipos=[0,1,2].map(i=>$('#gp10b-o'+i).value), m=+$('#gp10b-m').value;
+    $('#gp10b-mv').textContent=f(m,1)+' dB';
+    const m3=xgs?m-CEX:m;
+    // estado de cada casa
+    const est=tipos.map((t,i)=>{
+      if(i===2&&m3<0)return ['mal','fuera de rango: falta luz'];
+      if(t==='x')return xgs?['ok','XGS-PON: oye 1577, sube en 1270']:['mal','sin servicio: no hay luz de 1577'];
+      if(t==='v')return xgs?['mal','errores: 1577 entra como ruido']:['ok','GPON: oye 1490, sube en 1310'];
+      return ['ok','con filtro: oye solo 1490'];
+    });
+    // espectro
+    const X0=40,K=1.38, x=nm=>X0+(nm-1260)*K;
+    let s='<text x="'+X0+'" y="100" class="gp10b-s">↑ colores que viajan por la fibra (nm)</text>';
+    s+='<line x1="'+x(1260)+'" y1="64" x2="'+x(1660)+'" y2="64" class="gp10b-eje"/>';
+    [1260,1310,1360,1410,1460,1510,1560,1610,1660].forEach(nm=>{s+='<text x="'+x(nm)+'" y="80" text-anchor="middle" class="gp10b-s">'+nm+'</text>';});
+    const banda=(a,b,cl,lab)=>'<rect x="'+x(a)+'" y="26" width="'+Math.max(5,(b-a)*K)+'" height="36" rx="3" class="'+cl+'"/><text x="'+x((a+b)/2)+'" y="'+(lab.length>6?22:22)+'" text-anchor="middle" class="gp10b-n" style="font-size:11px">'+lab+'</text>';
+    const vieja=tipos.includes('v');
+    s+=banda(vieja?1260:1290,vieja?1360:1330,'gp10b-sube','');
+    s+='<text x="'+x(vieja?1310:1310)+'" y="48" text-anchor="middle" class="gp10b-n" style="fill:var(--card);font-weight:700">↑ GPON</text>';
+    s+=banda(1480,1500,'gp10b-baja','')+'<text x="'+x(1490)+'" y="22" text-anchor="middle" class="gp10b-n">↓ GPON</text>';
+    if(xgs){s+=banda(1260,1280,'gp10b-sube','')+'<text x="'+x(1270)+'" y="22" text-anchor="middle" class="gp10b-n">↑ XGS</text>';
+      s+=banda(1575,1581,'gp10b-baja','')+'<text x="'+x(1578)+'" y="22" text-anchor="middle" class="gp10b-n">↓ XGS</text>';}
+    if(tv)s+=banda(1550,1560,'gp10b-tv','')+'<text x="'+x(1545)+'" y="22" text-anchor="end" class="gp10b-n">TV</text>';
+    if(xgs&&vieja)s+='<rect x="'+x(1260)+'" y="26" width="'+20*K+'" height="36" rx="3" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>';
+    // topología
+    const yA=120;
+    s+='<rect x="10" y="'+yA+'" width="110" height="40" rx="6" class="gp10b-caja"/><text x="65" y="'+(yA+25)+'" text-anchor="middle" class="gp10b-t">Puerto GPON</text>';
+    if(xgs)s+='<rect x="10" y="'+(yA+60)+'" width="110" height="40" rx="6" class="gp10b-nuevo"/><text x="65" y="'+(yA+85)+'" text-anchor="middle" class="gp10b-t">Puerto XGS</text>';
+    if(xgs){s+='<rect x="150" y="'+(yA+28)+'" width="80" height="44" rx="6" class="gp10b-cex"/><text x="190" y="'+(yA+48)+'" text-anchor="middle" class="gp10b-t" style="font-size:12px">Combinador</text><text x="190" y="'+(yA+64)+'" text-anchor="middle" class="gp10b-s">+'+CEX+' dB</text>';
+      s+='<line x1="120" y1="'+(yA+20)+'" x2="150" y2="'+(yA+40)+'" class="gp10b-fibra" style="stroke-width:2"/><line x1="120" y1="'+(yA+80)+'" x2="150" y2="'+(yA+60)+'" class="gp10b-fibra" style="stroke-width:2"/><line x1="230" y1="'+(yA+50)+'" x2="330" y2="'+(yA+50)+'" class="gp10b-fibra"/>';}
+    else s+='<line x1="120" y1="'+(yA+20)+'" x2="200" y2="'+(yA+50)+'" class="gp10b-fibra"/><line x1="200" y1="'+(yA+50)+'" x2="330" y2="'+(yA+50)+'" class="gp10b-fibra"/>';
+    s+='<text x="280" y="'+(yA+40)+'" text-anchor="middle" class="gp10b-s">misma fibra</text>';
+    s+='<path d="M330 '+(yA+36)+' l26 14 -26 14z" class="gp10b-cex"/>';
+    const ys=[yA-10,yA+50,yA+110];
+    const nom={g:'GPON moderna',v:'GPON antigua',x:'XGS-PON'};
+    ys.forEach((y,i)=>{
+      s+='<line x1="356" y1="'+(yA+50)+'" x2="420" y2="'+(y+20)+'" class="gp10b-fibra" style="stroke-width:2"/>';
+      s+='<rect x="420" y="'+y+'" width="210" height="44" rx="6" class="gp10b-caja"/><text x="430" y="'+(y+18)+'" class="gp10b-t" style="font-size:12px">Casa '+(i+1)+' · '+nom[tipos[i]]+'</text>';
+      s+='<text x="430" y="'+(y+36)+'" class="'+(est[i][0]==='ok'?'gp10b-ok':'gp10b-mal')+'">'+est[i][1]+'</text>';
+    });
+    s+='<text x="10" y="'+(yA+190)+'" class="gp10b-s">margen de la casa 3: '+f(m,1)+' dB'+(xgs?' − '+CEX+' dB del combinador = '+f(m3,1)+' dB':'')+'</text>';
+    $('#gp10b-svg').innerHTML=s;
+    const malas=est.filter(e=>e[0]==='mal').length;
+    let t='<span class="'+(malas?'warn':'big')+'">'+(3-malas)+' de 3 casas funcionan bien.</span>';
+    if(!xgs)t+='<span>Por la fibra viajan solo los colores de GPON. Una ONT XGS-PON aquí no oye nada: espera luz de 1577 nm que nadie manda. Aprieta «Agregar XGS-PON».</span>';
+    else t+='<span>Ahora viajan los colores de las dos generaciones, separados por filtros: cada puerto tiene su propia subida por turnos, y sus ráfagas no chocan porque van en otro color.</span>';
+    if(xgs&&tipos.includes('v'))t+='<span class="warn">La ONT GPON antigua no tiene filtro de bloqueo: la luz de 1577 entra a su receptor como ruido. Además, su láser puede subir en cualquier punto de 1260 a 1360 nm, que se pisa con la subida de XGS-PON (recuadro naranja). Hay que cambiarla antes de sumar XGS-PON al puerto.</span>';
+    if(xgs&&m3<0)t+='<span class="warn">El combinador le quitó a la casa 3 el poco margen que tenía: queda fuera de rango. Antes de sumar XGS-PON hay que recuperar luz (limpiar conectores, rehacer un empalme) o usar un módulo de clase más alta (capítulo 6).</span>';
+    else if(xgs&&m3<1)t+='<span>A la casa 3 le queda menos de 1 dB de margen: funciona, pero cualquier reparación futura la puede dejar sin servicio.</span>';
+    if(tv)t+='<span>La televisión en 1550 nm viaja en su propia banda, entre la bajada de GPON y la de XGS-PON, y necesita un receptor aparte en la casa.</span>';
+    t+='<span>En la calle no cambió nada: la misma fibra, el mismo splitter y las mismas acometidas.</span>';
+    $('#gp10b-out').innerHTML=t;
+  }
+  $('#gp10b-x').addEventListener('click',()=>{xgs=!xgs;tog('#gp10b-x',xgs);calc();});
+  $('#gp10b-tv').addEventListener('click',()=>{tv=!tv;tog('#gp10b-tv',tv);calc();});
+  [0,1,2].forEach(i=>$('#gp10b-o'+i).addEventListener('change',calc));
+  $('#gp10b-m').addEventListener('input',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medir la distancia · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ranging">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 13</span><h1>Ranging: medir la distancia para que los turnos encajen</h1><p class="lede">La casa de la entrada de Las Acacias está a 3,2 km de fibra y la del fondo, a 4,6. Parece poco, pero para turnos de microsegundos es un abismo. Antes de dejar hablar a una ONT, la OLT mide cuánto tarda su luz en ir y volver y le dice cuánto esperar, para que todas las casas lleguen a tiempo como si estuvieran a la misma distancia.</p></header>
+<section><div class="prose"><p>Es la primera semana de instalaciones en Las Acacias. Por la mañana, una técnica de Fibra Ejemplo conecta la ONT de la casa 1, en la entrada del barrio; por la tarde, la de la casa 512, al fondo. Las dos ONT son idénticas, salen de la misma caja y se configuran igual. Pero la OLT, en la central, las trata distinto desde el primer segundo: a la de la entrada le dice «cuando te toque, espera 168 microsegundos antes de hablar»; a la del fondo, «espera 154».</p><p>Mientras tanto, ventas pregunta si se puede conectar al mismo puerto una granja que está a 24 km de la central, junto a la carretera. La respuesta de ingeniería es «no en ese puerto», y la razón no es solo la luz que llega, sino el tiempo que tarda en llegar.</p><p>El capítulo 8 mostró que la subida funciona por turnos y que cada ONT empieza a hablar en el byte que le indica el mapa. Dejó una pregunta pendiente: ¿cómo puede un mapa único servir para casas que están a distancias distintas? Este capítulo la responde. Se llama <b>ranging</b> (medición de distancia), y sin él los turnos no encajarían nunca.</p></div></section>
+<section><h2>Por qué importa la distancia: la luz tarda unos 5 microsegundos por kilómetro</h2><div class="prose"><p>La luz es lo más rápido que existe: en el vacío recorre unos 300.000 km por segundo. Dentro del vidrio de una fibra va más lenta, a unos 204.000 km por segundo, porque el vidrio la frena; la medida de ese frenado es el <b>índice de refracción</b> (<i>refractive index</i>), que en la fibra de las redes es de alrededor de 1,47. Dicho al revés: <b>la luz tarda unos 4,9 microsegundos en recorrer un kilómetro de fibra</b>. En este capítulo redondeamos a 5.</p><p>Cinco microsegundos parece nada. Pero recuerda las escalas del capítulo 8: una trama de subida dura 125 µs, y en un microsegundo pasan unos 1.244 bits de subida, unos 155 bytes. Con esos números, las distancias de Las Acacias se ven así:</p><div class="tbl"><table><thead><tr><th>Casa</th><th>Fibra hasta la central</th><th>Ida</th><th>Ida y vuelta</th><th>En bytes de subida</th></tr></thead><tbody><tr><td>Casa 1, la más cercana</td><td>3,2 km</td><td>16 µs</td><td>32 µs</td><td>unos 5.000</td></tr><tr><td>Casa 512, la más lejana</td><td>4,6 km</td><td>23 µs</td><td>46 µs</td><td>unos 7.150</td></tr><tr><td>Diferencia</td><td>1,4 km</td><td>7 µs</td><td>14 µs</td><td>unos 2.180</td></tr></tbody></table></div><p>La última columna es la que importa. Entre la casa más cercana y la más lejana del barrio hay una diferencia de 14 µs de ida y vuelta, el equivalente a unos 2.180 bytes de la trama de subida. El turno completo de la videollamada de la casa 12 en el capítulo 8 era de 400 bytes. Si la OLT no supiera a qué distancia está cada casa, la ráfaga de una caería varios turnos más allá de donde debía, encima de la de otra.</p><p>¿Por qué ida y vuelta? Porque el turno se anuncia en la bajada y se cumple en la subida. La ONT de la casa 512 se entera del mapa 23 µs después de que la OLT lo manda, y su ráfaga tarda otros 23 µs en llegar a la central. Para la OLT, todo lo que hace esa casa llega 46 µs tarde respecto de su reloj. A ese tiempo se le llama <b>retardo de ida y vuelta</b> (<i>round-trip delay</i>, RTD).</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 480" style="min-width:760px" role="img" aria-label="Los mismos turnos sin medir y midiendo la distancia. Arriba, sin ranging: tres casas a 1, 10 y 18 kilómetros reciben turnos seguidos, pero sus ráfagas llegan a la OLT corridas 10, 100 y 180 microsegundos, encima de los lugares de otras casas, y se pierden. Abajo, con ranging: cada casa espera un retardo distinto antes de hablar, largo la cercana y corto la lejana, y las tres ráfagas llegan una detrás de otra, en el orden exacto del mapa">
+<text x="20" y="26" class="t t-b">Sin ranging: cada ráfaga llega corrida según su distancia</text>
+<text x="20" y="66" class="t t-b" style="font-size:12px">casa a 1 km</text>
+<rect x="170.0" y="52" width="16.0" height="18" rx="3" class="c-fis"/>
+<rect x="186.0" y="52" width="96.0" height="18" rx="3" class="c-enl"/>
+<text x="20" y="96" class="t t-b" style="font-size:12px">casa a 10 km</text>
+<rect x="266.0" y="82" width="160.0" height="18" rx="3" class="c-fis"/>
+<text x="346.0" y="95" text-anchor="middle" class="t" style="font-size:12px">viaje 100 µs</text>
+<rect x="426.0" y="82" width="96.0" height="18" rx="3" class="c-enl"/>
+<text x="20" y="126" class="t t-b" style="font-size:12px">casa a 18 km</text>
+<rect x="362.0" y="112" width="288.0" height="18" rx="3" class="c-fis"/>
+<text x="506.0" y="125" text-anchor="middle" class="t" style="font-size:12px">viaje 180 µs</text>
+<rect x="650.0" y="112" width="96.0" height="18" rx="3" class="c-enl"/>
+<text x="20" y="166" class="t t-b" style="font-size:12px">llega a la OLT</text>
+<rect x="170.0" y="146" width="96.0" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="266.0" y="146" width="96.0" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="362.0" y="146" width="96.0" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="458.0" y="146" width="96.0" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="554.0" y="146" width="96.0" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<rect x="650.0" y="146" width="96.0" height="30" rx="3" class="caja" style="stroke-dasharray:4 3"/>
+<text x="218.0" y="194" text-anchor="middle" class="t t-m" style="font-size:12px">1 km</text>
+<text x="314.0" y="194" text-anchor="middle" class="t t-m" style="font-size:12px">10 km</text>
+<text x="410.0" y="194" text-anchor="middle" class="t t-m" style="font-size:12px">18 km</text>
+<text x="506.0" y="194" text-anchor="middle" class="t t-m" style="font-size:12px">otra</text>
+<text x="602.0" y="194" text-anchor="middle" class="t t-m" style="font-size:12px">otra</text>
+<text x="698.0" y="194" text-anchor="middle" class="t t-m" style="font-size:12px">otra</text>
+<rect x="186.0" y="150" width="96.0" height="22" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="234.0" y="166" text-anchor="middle" class="t t-b k-warm" style="font-size:12px">1 km</text>
+<rect x="426.0" y="150" width="96.0" height="22" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="474.0" y="166" text-anchor="middle" class="t t-b k-warm" style="font-size:12px">10 km</text>
+<rect x="650.0" y="150" width="96.0" height="22" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="698.0" y="166" text-anchor="middle" class="t t-b k-warm" style="font-size:12px">18 km</text>
+<text x="874.0" y="166" text-anchor="end" class="t k-warm t-b" style="font-size:12px">pisan turnos ajenos</text>
+<line x1="170.0" y1="208" x2="874.0" y2="208" class="ln" style="stroke-width:1"/>
+<line x1="170.0" y1="204" x2="170.0" y2="212" class="ln" style="stroke-width:1"/><text x="170.0" y="226" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">0 µs</text>
+<line x1="330.0" y1="204" x2="330.0" y2="212" class="ln" style="stroke-width:1"/><text x="330.0" y="226" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">100 µs</text>
+<line x1="490.0" y1="204" x2="490.0" y2="212" class="ln" style="stroke-width:1"/><text x="490.0" y="226" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">200 µs</text>
+<line x1="650.0" y1="204" x2="650.0" y2="212" class="ln" style="stroke-width:1"/><text x="650.0" y="226" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">300 µs</text>
+<line x1="810.0" y1="204" x2="810.0" y2="212" class="ln" style="stroke-width:1"/><text x="810.0" y="226" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">400 µs</text>
+<line x1="20" y1="236" x2="940" y2="236" class="ln ln-d" style="stroke-width:1"/>
+<text x="20" y="262" class="t t-b">Con ranging: las cercanas esperan más, las lejanas menos</text>
+<text x="20" y="292" class="t t-b" style="font-size:12px">casa a 1 km</text>
+<rect x="170.0" y="278" width="304.0" height="18" rx="3" class="caja" style="fill:var(--grid)"/>
+<text x="176.0" y="291" class="t" style="font-size:12px">espera 190 µs</text>
+<rect x="474.0" y="278" width="16.0" height="18" rx="3" class="c-fis"/>
+<rect x="490.0" y="278" width="96.0" height="18" rx="3" class="c-enl"/>
+<text x="20" y="322" class="t t-b" style="font-size:12px">casa a 10 km</text>
+<rect x="266.0" y="308" width="160.0" height="18" rx="3" class="caja" style="fill:var(--grid)"/>
+<text x="272.0" y="321" class="t" style="font-size:12px">espera 100 µs</text>
+<rect x="426.0" y="308" width="160.0" height="18" rx="3" class="c-fis"/>
+<rect x="586.0" y="308" width="96.0" height="18" rx="3" class="c-enl"/>
+<text x="20" y="352" class="t t-b" style="font-size:12px">casa a 18 km</text>
+<rect x="362.0" y="338" width="32.0" height="18" rx="3" class="caja" style="fill:var(--grid)"/>
+<text x="356.0" y="351" text-anchor="end" class="t" style="font-size:12px">espera 20 µs →</text>
+<rect x="394.0" y="338" width="288.0" height="18" rx="3" class="c-fis"/>
+<rect x="682.0" y="338" width="96.0" height="18" rx="3" class="c-enl"/>
+<text x="20" y="392" class="t t-b" style="font-size:12px">llega a la OLT</text>
+<rect x="490.0" y="372" width="96.0" height="30" rx="3" class="c-enl"/><text x="538.0" y="392" text-anchor="middle" class="t t-b" style="font-size:12px">1 km</text>
+<rect x="586.0" y="372" width="96.0" height="30" rx="3" class="c-enl"/><text x="634.0" y="392" text-anchor="middle" class="t t-b" style="font-size:12px">10 km</text>
+<rect x="682.0" y="372" width="96.0" height="30" rx="3" class="c-enl"/><text x="730.0" y="392" text-anchor="middle" class="t t-b" style="font-size:12px">18 km</text>
+<text x="482.0" y="392" text-anchor="end" class="t k-enl t-b" style="font-size:12px">en fila, en su lugar</text>
+<line x1="170.0" y1="416" x2="874.0" y2="416" class="ln" style="stroke-width:1"/>
+<line x1="170.0" y1="412" x2="170.0" y2="420" class="ln" style="stroke-width:1"/><text x="170.0" y="434" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">0 µs</text>
+<line x1="330.0" y1="412" x2="330.0" y2="420" class="ln" style="stroke-width:1"/><text x="330.0" y="434" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">100 µs</text>
+<line x1="490.0" y1="412" x2="490.0" y2="420" class="ln" style="stroke-width:1"/><text x="490.0" y="434" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">200 µs</text>
+<line x1="650.0" y1="412" x2="650.0" y2="420" class="ln" style="stroke-width:1"/><text x="650.0" y="434" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">300 µs</text>
+<line x1="810.0" y1="412" x2="810.0" y2="420" class="ln" style="stroke-width:1"/><text x="810.0" y="434" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">400 µs</text>
+<text x="170.0" y="458" class="t t-m" style="font-size:12px">naranja: viaje de ida y vuelta de la luz · gris: espera que asigna la OLT · verde: la ráfaga de 60 µs</text>
+</svg></div><figcaption><b>Los mismos turnos, sin medir y midiendo la distancia.</b> Arriba, la OLT asigna tres turnos seguidos a tres casas: a 1 km, a 10 km y a 18 km. Sin ranging, cada ráfaga llega a la OLT corrida según su distancia: la de 1 km casi a tiempo, la de 10 km 100 µs tarde y la de 18 km 180 µs tarde, encima de turnos ajenos; donde se pisan, en rojo, se pierden. Abajo, con ranging: cada casa espera un retardo distinto antes de hablar (barra gris, larga para la cercana y corta para la lejana), y las tres ráfagas llegan una detrás de otra, en el lugar exacto que marcaba el mapa.</figcaption></figure></section>
+<section><h2>La analogía del coro</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un coro que canta en un estadio enorme, con el director en el escenario y los cantantes repartidos por las gradas: unos en primera fila, otros al fondo, a cien metros. El sonido tarda casi un tercio de segundo en recorrer esos cien metros. Si todos empezaran a cantar justo cuando ven la mano del director, al escenario llegarían primero las voces de adelante y después las de atrás, y el canto sonaría como un eco desordenado. Un buen director hace una prueba antes del concierto: pide a cada cantante que diga «la» cuando él baje la mano y mide cuánto tarda en oírlo. Después les da a todos una instrucción personal: a los de adelante, «esperen un momento antes de empezar»; a los del fondo, «empiecen apenas vean la mano». Así, en el escenario, todas las voces se oyen juntas, como si el coro entero estuviera a la misma distancia.</p></div><div class="prose"><p>La traducción a la PON es directa:</p><div class="tbl"><table><thead><tr><th>En el estadio</th><th>En la PON</th></tr></thead><tbody><tr><td>El director en el escenario</td><td>La OLT, en la central</td></tr><tr><td>Los cantantes en las gradas</td><td>Las ONT, cada una a su distancia</td></tr><tr><td>El sonido que tarda en llegar</td><td>La luz que tarda unos 5 µs por kilómetro</td></tr><tr><td>La prueba del «la» antes del concierto</td><td>El ranging: la OLT mide el ida y vuelta de cada ONT</td></tr><tr><td>La instrucción personal de esperar</td><td>El <b>retardo de ecualización</b> de cada ONT</td></tr><tr><td>Todas las voces se oyen juntas</td><td>Todas las ráfagas llegan a la OLT donde dice el mapa</td></tr></tbody></table></div><p>Hay una diferencia con el coro: el director de la analogía mide una vez antes del concierto. La OLT mide cuando cada ONT se conecta, y después sigue vigilando durante todo el servicio, como verás en la sección sobre cuándo se repite la medición.</p></div></section>
+<section><h2>Medir el ida y vuelta y calcular el retardo de ecualización</h2><div class="prose"><h3>La idea: igualar a todos con la casa más lejana posible</h3><p>La OLT no puede acelerar la luz de las casas lejanas. Lo que sí puede hacer es <b>frenar a las cercanas</b>. Elige un tiempo objetivo, igual para todas las ONT del puerto, un poco mayor que el ida y vuelta de la casa más lejana que podría existir en ese puerto. Para un puerto pensado hasta 20 km, ese objetivo ronda los 200 µs. Después le pide a cada ONT que, antes de hablar, espere la diferencia entre ese objetivo y su propio ida y vuelta.</p><p>A esa espera se le llama <b>retardo de ecualización</b> (<i>equalization delay</i>, EqD). La cuenta es una resta:</p><p><b>retardo de ecualización = tiempo objetivo − ida y vuelta de esa ONT</b></p><p>Con un objetivo de 200 µs, las dos casas del comienzo del capítulo quedan así:</p><ul><li>Casa 1, a 3,2 km: ida y vuelta de 32 µs, espera de <b>168 µs</b>.</li><li>Casa 512, a 4,6 km: ida y vuelta de 46 µs, espera de <b>154 µs</b>.</li></ul><p>Para las dos, la suma de espera más ida y vuelta da lo mismo: 200 µs. Desde la OLT, las dos parecen estar a 20 km, a la misma distancia virtual. Por eso el mismo mapa de turnos del capítulo 8 sirve para todas: cuando el mapa dice «byte 440», cada ONT cuenta ese byte en su reloj ya corrido por su espera, y la ráfaga llega a la central exactamente en el byte 440 de la trama que la OLT está escuchando.</p></div><figure class="fig fig-comparacion" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:760px" role="img" aria-label="Todas a la misma distancia virtual. Tres barras, una por casa, a 3,2, 4,6 y 18 kilómetros. Cada barra suma el ida y vuelta de la luz, que crece con la distancia, 32, 46 y 180 microsegundos, y el retardo de ecualización que asigna la OLT, que se achica, 168, 154 y 20 microsegundos. Las tres barras terminan en la misma línea: el tiempo objetivo de 200 microsegundos">
+<text x="20" y="26" class="t t-b">Ida y vuelta + espera = lo mismo para todas</text>
+<text x="20" y="78" class="t t-b" style="font-size:13px">Casa 1</text><text x="20" y="94" class="t t-m" style="font-size:12px">a 3,2 km</text>
+<rect x="210" y="60" width="96" height="34" rx="4" class="c-fis"/>
+<rect x="306" y="60" width="504" height="34" rx="4" class="caja" style="fill:var(--grid)"/>
+<text x="258.0" y="82" text-anchor="middle" class="t t-b" style="font-size:12px">viaje 32 µs</text>
+<text x="588.0" y="82" text-anchor="middle" class="t" style="font-size:12px">espera 168 µs</text>
+<text x="20" y="148" class="t t-b" style="font-size:13px">Casa 512</text><text x="20" y="164" class="t t-m" style="font-size:12px">a 4,6 km</text>
+<rect x="210" y="130" width="138" height="34" rx="4" class="c-fis"/>
+<rect x="348" y="130" width="462" height="34" rx="4" class="caja" style="fill:var(--grid)"/>
+<text x="279.0" y="152" text-anchor="middle" class="t t-b" style="font-size:12px">viaje 46 µs</text>
+<text x="609.0" y="152" text-anchor="middle" class="t" style="font-size:12px">espera 154 µs</text>
+<text x="20" y="218" class="t t-b" style="font-size:13px">Casa de otro barrio</text><text x="20" y="234" class="t t-m" style="font-size:12px">a 18 km</text>
+<rect x="210" y="200" width="540" height="34" rx="4" class="c-fis"/>
+<rect x="750" y="200" width="60" height="34" rx="4" class="caja" style="fill:var(--grid)"/>
+<text x="480.0" y="222" text-anchor="middle" class="t t-b" style="font-size:12px">viaje 180 µs</text>
+<text x="820" y="222" class="t" style="font-size:12px">espera 20 µs</text>
+<line x1="810" y1="48" x2="810" y2="256" class="ln s-warm" style="stroke-width:2.4;stroke-dasharray:6 4"/>
+<text x="810" y="276" text-anchor="middle" class="t t-b k-warm" style="font-size:12px">objetivo: 200 µs</text>
+<text x="210" y="276" class="t t-mono t-m" style="font-size:12px">0 µs</text>
+<text x="20" y="304" class="t t-m" style="font-size:12px">naranja: ida y vuelta de la luz (unos 10 µs por km) · gris: retardo de ecualización que asigna la OLT</text>
+</svg></div><figcaption><b>Todas a la misma distancia virtual.</b> Tres barras horizontales, una por casa: a 3,2 km, a 4,6 km y a 18 km. Cada barra se divide en dos tramos: el ida y vuelta de la luz, en naranja, que crece con la distancia (32, 46 y 180 µs), y el retardo de ecualización que la OLT le asigna, en gris, que se achica con la distancia (168, 154 y 20 µs). Las tres barras terminan en la misma línea vertical, el tiempo objetivo de 200 µs: para la OLT, las tres casas están a la misma distancia.</figcaption></figure><div class="prose"><p>¿Con cuánta precisión? El retardo de ecualización se expresa en bits de la subida, y un bit de GPON dura unos 0,8 nanosegundos. En ese tiempo la luz recorre unos 16 centímetros de fibra. Es decir: <b>la OLT ajusta la posición de cada casa con una precisión de centímetros</b>, aunque esté a kilómetros. Es lo que permite que los tiempos de guarda entre ráfagas del capítulo 8 sean de apenas 26 nanosegundos.</p><h3>Cómo mide la OLT el ida y vuelta</h3><p>Medir el ida y vuelta de una ONT nueva tiene una dificultad: la OLT todavía no sabe dónde va a caer su respuesta. Si le diera un turno normal, en medio del tráfico de las otras 63 casas, la respuesta podría caer encima de cualquiera. La solución es abrir un silencio.</p><p>Los mensajes que se usan viajan por el canal de control básico de la PON, el <b>PLOAM</b> (<i>Physical Layer Operations, Administration and Maintenance</i>, operación, administración y mantenimiento de la capa física), y la secuencia, simplificada, es esta:</p><ol class="steps"><li><span><b>La OLT abre una ventana de silencio</b> (<i>quiet window</i>): durante un rato no le da turno de subida a ninguna ONT que ya esté funcionando.</span></li><li><span><b>Pregunta quién es nuevo.</b> En la bajada, publica un turno abierto «para cualquiera que todavía no tenga número».</span></li><li><span><b>La ONT nueva responde con su número de serie.</b> Para que dos ONT nuevas no respondan exactamente a la vez, cada una agrega una demora al azar antes de contestar.</span></li><li><span><b>La OLT le asigna un número de ONT en el puerto</b>, el <b>ONU-ID</b> (<i>ONU Identifier</i>, identificador de la ONU).</span></li><li><span><b>Abre otra ventana de silencio y le pide a esa ONT, por su número, que responda.</b> Esta vez no hay demora al azar.</span></li><li><span><b>La ONT responde</b> y la OLT mide con precisión cuánto tardó la respuesta en llegar: ese es su ida y vuelta.</span></li><li><span><b>La OLT calcula el retardo de ecualización y se lo envía.</b></span></li><li><span><b>La ONT lo aplica</b> y, desde ese momento, recibe turnos normales en el mapa como todas las demás.</span></li></ol></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 600" style="min-width:760px" role="img" aria-label="Flujo del ranging de una ONT nueva con tres participantes: la OLT, las ONT que ya están en servicio y la ONT nueva de la casa 512. Uno: la OLT abre una ventana de silencio y las ONT en servicio no reciben turno. Dos: publica un turno abierto para equipos nuevos. Tres: la ONT nueva responde con su número de serie tras una demora al azar. Cuatro: la OLT le asigna el número 37. Cinco: abre otra ventana de silencio y le pide respuesta por su número. Seis: la ONT responde y la OLT mide 46 microsegundos de ida y vuelta. Siete: la OLT le envía su retardo de ecualización de 154 microsegundos. Ocho: la ONT entra en servicio y aparece en el mapa de turnos con las demás">
+  <defs>
+    <marker id="g92-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="g92-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <rect x="50" y="14" width="160" height="50" rx="10" class="d-oper"/><text x="130" y="38" text-anchor="middle" class="t t-b">OLT</text><text x="130" y="55" text-anchor="middle" class="t" style="font-size:12px">mide y corrige</text>
+  <rect x="320" y="14" width="180" height="50" rx="10" class="d-casa"/><text x="410" y="38" text-anchor="middle" class="t t-b">ONT en servicio</text><text x="410" y="55" text-anchor="middle" class="t" style="font-size:12px">las otras casas del puerto</text>
+  <rect x="580" y="14" width="180" height="50" rx="10" class="d-casa"/><text x="670" y="38" text-anchor="middle" class="t t-b">ONT nueva</text><text x="670" y="55" text-anchor="middle" class="t" style="font-size:12px">casa 512, a 4,6 km</text>
+  <line x1="130" y1="64" x2="130" y2="570" class="vida"/>
+  <line x1="410" y1="64" x2="410" y2="570" class="vida"/>
+  <line x1="670" y1="64" x2="670" y2="570" class="vida"/>
+
+  
+  <rect x="395" y="84" width="30" height="66" rx="4" class="caja" style="fill:var(--grid)"/>
+  <line x1="130" y1="104" x2="392" y2="104" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <text x="140" y="96" class="t" style="font-size:12px">① ventana de silencio: sin turnos</text>
+  <text x="434" y="122" class="t t-m" style="font-size:12px">callan</text>
+  
+  <line x1="130" y1="142" x2="668" y2="142" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <text x="140" y="134" class="t" style="font-size:12px">② turno abierto: «¿hay alguien nuevo?»</text>
+  
+  <text x="680" y="178" class="t t-m" style="font-size:12px">demora al azar</text>
+  <line x1="670" y1="196" x2="132" y2="196" class="ln s-enl ln-d" style="stroke-width:2.4" marker-end="url(#g92-fl-enl)"/>
+  <text x="660" y="188" text-anchor="end" class="t" style="font-size:12px">③ «soy la ONT con número de serie FEJM0000512»</text>
+  
+  <line x1="130" y1="246" x2="668" y2="246" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <text x="140" y="238" class="t" style="font-size:12px">④ «tu número en este puerto es el 37» (ONU-ID)</text>
+  
+  <rect x="395" y="276" width="30" height="66" rx="4" class="caja" style="fill:var(--grid)"/>
+  <line x1="130" y1="300" x2="668" y2="300" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <text x="140" y="292" class="t" style="font-size:12px">⑤ otro silencio: «ONT 37, responde ya»</text>
+  
+  <line x1="670" y1="336" x2="132" y2="336" class="ln s-enl ln-d" style="stroke-width:2.4" marker-end="url(#g92-fl-enl)"/>
+  <text x="660" y="328" text-anchor="end" class="t" style="font-size:12px">⑥ respuesta inmediata</text>
+  <rect x="40" y="350" width="180" height="40" rx="6" class="caja"/>
+  <text x="130" y="367" text-anchor="middle" class="t t-b" style="font-size:12px">ida y vuelta: 46 µs</text>
+  <text x="130" y="382" text-anchor="middle" class="t" style="font-size:12px">espera = 200 − 46 = 154 µs</text>
+  
+  <line x1="130" y1="424" x2="668" y2="424" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <text x="140" y="416" class="t" style="font-size:12px">⑦ «tu retardo de ecualización es de 154 µs»</text>
+  
+  <line x1="130" y1="476" x2="668" y2="476" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <line x1="130" y1="476" x2="408" y2="476" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#g92-fl-fis)"/>
+  <text x="140" y="468" class="t" style="font-size:12px">⑧ mapa de turnos normal, ya con la ONT 37</text>
+  <line x1="670" y1="520" x2="132" y2="520" class="ln s-enl ln-d" style="stroke-width:2.4" marker-end="url(#g92-fl-enl)"/>
+  <line x1="410" y1="540" x2="132" y2="540" class="ln s-enl ln-d" style="stroke-width:2.4" marker-end="url(#g92-fl-enl)"/>
+  <text x="660" y="512" text-anchor="end" class="t" style="font-size:12px">ráfagas en su turno, todas alineadas</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M800 84v128" class="ln s-fis" style="stroke-width:3"/><text x="812" y="140" class="k-fis">BUSCAR</text><text x="812" y="156" class="t-m">quién es nuevo</text>
+    <path d="M800 228v30" class="ln s-fis" style="stroke-width:3"/><text x="812" y="248" class="k-fis">NUMERAR</text>
+    <path d="M800 276v116" class="ln s-enl" style="stroke-width:3"/><text x="812" y="330" class="k-enl">MEDIR</text><text x="812" y="346" class="t-m">ida y vuelta</text>
+    <path d="M800 406v140" class="ln" style="stroke-width:3"/><text x="812" y="450" class="t-m">CORREGIR</text><text x="812" y="466" class="t-m">y entrar en</text><text x="812" y="482" class="t-m">servicio</text>
+  </g>
+  <text x="430" y="592" text-anchor="middle" class="t t-m" style="font-size:12px">Bajada en línea continua y subida punteada. Todos los mensajes viajan por el canal de control PLOAM. Simplificado.</text>
+</svg></div><figcaption><b>El ranging de una ONT nueva, mensaje por mensaje.</b> Tres participantes: la OLT, las ONT que ya están funcionando y la ONT nueva de la casa 512; el tiempo corre hacia abajo. ① La OLT abre una ventana de silencio: las ONT en servicio no reciben turno. ② Publica un turno abierto para equipos nuevos. ③ La ONT nueva responde con su número de serie tras una demora al azar. ④ La OLT le asigna el número 37 en el puerto. ⑤ Abre otra ventana de silencio y le pide respuesta por su número. ⑥ La ONT responde y la OLT mide 46 µs de ida y vuelta. ⑦ La OLT le envía su retardo de ecualización: 154 µs. ⑧ La ONT entra en servicio y aparece en el mapa de turnos con las demás. A la derecha, las fases: buscar, numerar, medir y corregir. Todos los mensajes son del canal de control PLOAM.</figcaption></figure><div class="prose"><p>La ventana de silencio tiene un costo que conviene ver: mientras está abierta, <b>nadie más del puerto sube nada</b>. Por eso la OLT no la abre todo el tiempo, sino cada cierto intervalo, cuando busca equipos nuevos, y por eso su tamaño importa. De ese tamaño se trata la sección siguiente.</p><p>Ahora mide tú. Mueve las casas y mira cómo cambia la espera de cada una.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simulador de ranging</h3></div><p class="hint">Tres ONT del mismo puerto. Mueve la distancia de cada una entre 1 y 20 km y apaga o enciende el ranging. Arriba, el turno que la OLT les asignó; en el medio, cuándo llega cada ráfaga a la OLT; abajo, la espera que la OLT le asigna a cada casa. Empieza con el ranging apagado y las tres a distancias distintas; después enciéndelo y mira cómo las tres ráfagas caen en su lugar.</p><style>
+[id="09-lab-1"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-1"] svg .gp9a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="09-lab-1"] svg .gp9a-s{fill:var(--muted);font-size:12px}
+[id="09-lab-1"] svg .gp9a-n{fill:var(--ink);font-size:12px;font-weight:700}
+[id="09-lab-1"] svg .gp9a-eje{stroke:var(--line);stroke-width:1}
+[id="09-lab-1"] svg .gp9a-hueco{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+[id="09-lab-1"] svg .gp9a-ok{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4}
+[id="09-lab-1"] svg .gp9a-mal{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4}
+[id="09-lab-1"] svg .gp9a-choque{fill:var(--warm)}
+[id="09-lab-1"] svg .gp9a-viaje{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1}
+[id="09-lab-1"] svg .gp9a-espera{fill:var(--grid);stroke:var(--line);stroke-width:1}
+[id="09-lab-1"] svg .gp9a-meta{stroke:var(--warm);stroke-width:1.6;stroke-dasharray:5 4}
+</style>
+<div class="btns" role="group" aria-label="Ranging">
+  <button type="button" id="gp9a-off" aria-pressed="true">Ranging apagado</button>
+  <button type="button" id="gp9a-on" aria-pressed="false">Ranging encendido</button>
+</div>
+<div class="ctls">
+  <label class="ctl">ONT A <output id="gp9a-v0">3,2 km</output><input type="range" id="gp9a-d0" min="1" max="20" step="0.2" value="3.2" aria-label="Distancia de la ONT A en kilómetros"></label>
+  <label class="ctl">ONT B <output id="gp9a-v1">10 km</output><input type="range" id="gp9a-d1" min="1" max="20" step="0.2" value="10" aria-label="Distancia de la ONT B en kilómetros"></label>
+  <label class="ctl">ONT C <output id="gp9a-v2">18 km</output><input type="range" id="gp9a-d2" min="1" max="20" step="0.2" value="18" aria-label="Distancia de la ONT C en kilómetros"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp9a-svg" viewBox="0 0 640 300" role="img" aria-label="Línea de tiempo: los turnos que espera la OLT, cuándo llega cada ráfaga y, debajo, la espera y el viaje de cada ONT"></svg></div>
+<div class="readout texto" id="gp9a-out" aria-live="polite"></div>
+<p class="hint">La luz tarda 5 µs por kilómetro (10 µs de ida y vuelta). El tiempo objetivo del puerto es de 200 µs, el ida y vuelta de una casa a 20 km. Cada turno dura 40 µs para que se vea; uno de verdad suele ser mucho más corto.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide un ida y vuelta de verdad y conviértelo en kilómetros</h3></div><p>El comando <code>ping</code> hace lo mismo que la OLT con una ONT nueva: manda un mensaje corto, espera la respuesta y mide cuánto tardó el ida y vuelta. Vas a medirlo hasta un servidor público y a convertir el resultado en kilómetros de fibra. Solo se mandan cuatro mensajes pequeños.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>ping -n 4 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>ping -c 4 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota el tiempo promedio (en Windows, «Media»; en macOS y Linux, el segundo número de la línea <code>min/avg/max</code>), en milisegundos.</span></li><li><span>Conviértelo en distancia máxima: divide el promedio entre 2 (solo ida) y multiplica por 204, los kilómetros que la luz recorre en fibra en un milisegundo. Por ejemplo, 20 ms dan como mucho 2.040 km de fibra.</span></li><li><span>Ahora haz la cuenta al revés para Las Acacias: los 4,6 km de la casa más lejana son 0,046 ms de ida y vuelta.</span></li></ol><p><b>Qué observar:</b> el ida y vuelta de <code>ping</code> se mide en milisegundos, y el de una PON, en microsegundos: mil veces menos. Lo que mide <code>ping</code> incluye la PON, pero también el router de tu casa, los equipos del operador, la distancia hasta el servidor y el tiempo que cada equipo tarda en procesar el mensaje; por eso la distancia que calculas es un máximo, no la real. La OLT, en cambio, mide solo la fibra hasta cada casa, con precisión de centímetros. El servidor <code>1.1.1.1</code> suele estar en una ciudad cercana a ti, así que el resultado cambia según dónde estés; si tu red bloquea <code>ping</code>, verás «tiempo de espera agotado» y la práctica no sirve desde esa red.</p></div></section>
+<section><h2>Distancia máxima y distancia diferencial: la casa más cerca y la más lejos del mismo puerto</h2><div class="prose"><p>Dos números de la norma GPON aparecen en todas las hojas de datos y conviene no confundirlos.</p><p><b>La distancia máxima</b> (<i>maximum reach</i>) es hasta dónde puede estar la casa más lejana. La recomendación UIT-T G.984.1 define dos versiones de ella. Una es física: con las clases ópticas comunes y una división de 1:64, la luz alcanza hasta unos <b>20 km</b> de fibra, y eso lo decide el presupuesto óptico del capítulo 6. La otra es lógica: el protocolo, con sus contadores y sus retardos, admite casas hasta a <b>60 km</b>, una distancia que solo se aprovecha con equipos que amplifican la luz en el camino, como los extensores de alcance de la norma G.984.6.</p><p><b>La distancia diferencial</b> (<i>differential reach</i>) es la diferencia entre la casa más cercana y la más lejana <b>del mismo puerto</b>. En GPON es de <b>20 km</b> como máximo. Ese límite no sale de la luz sino del ranging, por la ventana de silencio.</p><h3>Por qué la ventana de silencio pone el límite</h3><p>Cuando la OLT busca una ONT nueva, no sabe a qué distancia está. Su respuesta puede llegar en cualquier momento entre el ida y vuelta de la casa más cercana posible y el de la más lejana posible, más la demora al azar. La ventana de silencio tiene que cubrir todo ese rango; si no, la respuesta podría caer fuera de la ventana, encima del tráfico de otra casa, y perderse.</p><p>Con 20 km de diferencia, el rango de ida y vuelta es de unos 200 µs, y con la demora al azar la ventana ronda las dos tramas de subida. Cada vez que la OLT busca equipos nuevos, el puerto entero pierde ese tiempo de subida. Si se permitieran 40 km de diferencia, la ventana se duplicaría. La norma fijó 20 km como el equilibrio entre la libertad de diseño y la capacidad que se pierde en cada búsqueda.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:760px" role="img" aria-label="La ventana de silencio y la distancia diferencial. Una regla de 0 a 40 kilómetros con la OLT a la izquierda. Arriba, un puerto configurado para casas entre 0 y 20 kilómetros: la ventana de silencio cubre los ida y vuelta de 0 a 200 microsegundos más la demora al azar; las casas de Las Acacias, entre 3,2 y 4,6 kilómetros, caen dentro; la granja a 24 kilómetros cae afuera y la OLT no la reconoce. Abajo, el mismo puerto configurado entre 10 y 30 kilómetros: la granja entra pero las casas del barrio quedan afuera">
+<text x="20" y="26" class="t t-b">La ventana de silencio cubre 20 km de diferencia, no más</text>
+<text x="20" y="56" class="t t-b" style="font-size:13px">Puerto configurado de 0 a 20 km</text>
+<rect x="20" y="70" width="90" height="56" rx="8" class="d-oper"/><text x="65" y="103" text-anchor="middle" class="t t-b">OLT</text>
+<line x1="110" y1="98" x2="930" y2="98" class="ln s-fis" style="stroke-width:3"/>
+<rect x="130" y="74" width="400" height="48" rx="6" class="caja" style="fill:var(--grid);opacity:.85"/>
+<rect x="530" y="74" width="48.0" height="48" rx="6" class="caja" style="fill:var(--grid);opacity:.45;stroke-dasharray:3 3"/>
+<text x="330.0" y="90" text-anchor="middle" class="t t-b" style="font-size:12px">ventana de silencio: casas de 0 a 20 km</text>
+<text x="554.0" y="140" text-anchor="middle" class="t t-m" style="font-size:12px">+ demora al azar</text>
+<circle cx="194.0" cy="108" r="5" style="fill:var(--good)"/>
+<circle cx="202.0" cy="108" r="5" style="fill:var(--good)"/>
+<circle cx="210.0" cy="108" r="5" style="fill:var(--good)"/>
+<circle cx="216.0" cy="108" r="5" style="fill:var(--good)"/>
+<circle cx="222.0" cy="108" r="5" style="fill:var(--good)"/>
+<text x="208.0" y="140" text-anchor="middle" class="t k-enl t-b" style="font-size:12px">Las Acacias entra</text>
+<circle cx="610" cy="108" r="7" style="fill:var(--warm)"/>
+<text x="610" y="160" text-anchor="middle" class="t k-warm t-b" style="font-size:12px">granja a 24 km: su respuesta llega tarde</text>
+<text x="20" y="206" class="t t-b" style="font-size:13px">El mismo puerto configurado de 10 a 30 km</text>
+<rect x="20" y="220" width="90" height="56" rx="8" class="d-oper"/><text x="65" y="253" text-anchor="middle" class="t t-b">OLT</text>
+<line x1="110" y1="248" x2="930" y2="248" class="ln s-fis" style="stroke-width:3"/>
+<rect x="330" y="224" width="400" height="48" rx="6" class="caja" style="fill:var(--grid);opacity:.85"/>
+<rect x="730" y="224" width="48.0" height="48" rx="6" class="caja" style="fill:var(--grid);opacity:.45;stroke-dasharray:3 3"/>
+<text x="530.0" y="240" text-anchor="middle" class="t t-b" style="font-size:12px">ventana de silencio: casas de 10 a 30 km</text>
+<text x="754.0" y="290" text-anchor="middle" class="t t-m" style="font-size:12px">+ demora al azar</text>
+<circle cx="194.0" cy="258" r="5" style="fill:var(--warm)"/>
+<circle cx="202.0" cy="258" r="5" style="fill:var(--warm)"/>
+<circle cx="210.0" cy="258" r="5" style="fill:var(--warm)"/>
+<circle cx="216.0" cy="258" r="5" style="fill:var(--warm)"/>
+<circle cx="222.0" cy="258" r="5" style="fill:var(--warm)"/>
+<text x="208.0" y="290" text-anchor="middle" class="t k-warm t-b" style="font-size:12px">Las Acacias queda afuera</text>
+<circle cx="610" cy="258" r="7" style="fill:var(--good)"/>
+<text x="610" y="310" text-anchor="middle" class="t k-enl t-b" style="font-size:12px">granja a 24 km: entra</text>
+<line x1="130" y1="350" x2="930" y2="350" class="ln" style="stroke-width:1"/>
+<line x1="130" y1="346" x2="130" y2="354" class="ln" style="stroke-width:1"/><text x="130" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">0 km</text>
+<line x1="230" y1="346" x2="230" y2="354" class="ln" style="stroke-width:1"/><text x="230" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">5 km</text>
+<line x1="330" y1="346" x2="330" y2="354" class="ln" style="stroke-width:1"/><text x="330" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">10 km</text>
+<line x1="430" y1="346" x2="430" y2="354" class="ln" style="stroke-width:1"/><text x="430" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">15 km</text>
+<line x1="530" y1="346" x2="530" y2="354" class="ln" style="stroke-width:1"/><text x="530" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">20 km</text>
+<line x1="630" y1="346" x2="630" y2="354" class="ln" style="stroke-width:1"/><text x="630" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">25 km</text>
+<line x1="730" y1="346" x2="730" y2="354" class="ln" style="stroke-width:1"/><text x="730" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">30 km</text>
+<line x1="830" y1="346" x2="830" y2="354" class="ln" style="stroke-width:1"/><text x="830" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">35 km</text>
+<line x1="930" y1="346" x2="930" y2="354" class="ln" style="stroke-width:1"/><text x="930" y="368" text-anchor="middle" class="t t-mono t-m" style="font-size:12px">40 km</text>
+<text x="130" y="390" class="t t-m" style="font-size:12px">20 km de diferencia son unos 200 µs de ida y vuelta: con la demora al azar, cerca de dos tramas sin subida para nadie.</text>
+</svg></div><figcaption><b>La ventana de silencio y la distancia diferencial.</b> Una regla de distancias de 0 a 40 km, con la OLT a la izquierda. El puerto está configurado para casas entre 0 y 20 km: la ventana de silencio, en gris, cubre los ida y vuelta de 0 a 200 µs más la demora al azar. Las casas de Las Acacias, entre 3,2 y 4,6 km, caen dentro de la ventana con mucho espacio. La granja a 24 km cae afuera: su respuesta llega cuando la ventana ya se cerró, encima de las ráfagas de otras casas, y la OLT no la reconoce. Debajo, la misma regla con un puerto configurado para casas entre 10 y 30 km: la granja entra, pero ahora quedan afuera las casas del barrio.</figcaption></figure><div class="prose"><h3>La granja a 24 km</h3><p>Volvamos a la pregunta de ventas. La granja está a 24 km de fibra; la casa más cercana del puerto de Las Acacias, a 3,2 km. La diferencia es de 20,8 km: <b>más que la distancia diferencial</b>. Con el puerto configurado de 0 a 20 km, la respuesta de la granja llegaría después de cerrada la ventana de silencio, y su ONT se quedaría para siempre intentando presentarse.</p><p>Las OLT permiten correr la ventana: configurar un puerto para casas entre, por ejemplo, 10 y 30 km. Pero en ese puerto ya no entrarían las casas del barrio, que están a menos de 10 km. Y aunque la granja tuviera un puerto propio, hay que pasar la otra prueba: con 24 km de fibra y la división de Las Acacias, la luz no alcanza en la clase B+ (el capítulo 6 hace la cuenta). La respuesta de ingeniería fue un puerto aparte, con una división menor y un módulo de clase más alta, configurado para la distancia de la granja.</p><p>La configuración del rango de distancias de cada puerto, junto con el resto de los parámetros del puerto, se hace en la OLT; sus comandos están en el curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>. Lo que este curso aporta es la razón física: <b>una PON puede tener casas lejanas, pero no casas demasiado lejos unas de otras en el mismo puerto</b>.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fuera de alcance</h3></div><p class="hint">La OLT busca una ONT nueva con una ventana de silencio. Elige para qué rango de distancias está configurado el puerto y mueve la ONT nueva entre 0 y 40 km. Mira en la línea de tiempo dónde cae su respuesta: dentro de la ventana, la OLT la mide y la ONT entra; fuera, cae sobre el tráfico de las otras casas y la ONT sigue intentando. Empieza con la ONT a 4 km, llévala a 24 km y después prueba el rango de 10 a 30 km.</p><style>
+[id="09-lab-2"] svg{min-width:540px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-2"] svg .gp9b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="09-lab-2"] svg .gp9b-s{fill:var(--muted);font-size:12px}
+[id="09-lab-2"] svg .gp9b-eje{stroke:var(--line);stroke-width:1}
+[id="09-lab-2"] svg .gp9b-trafico{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1}
+[id="09-lab-2"] svg .gp9b-ventana{fill:var(--grid);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+[id="09-lab-2"] svg .gp9b-ok{fill:var(--good)}
+[id="09-lab-2"] svg .gp9b-mal{fill:var(--warm)}
+[id="09-lab-2"] svg .gp9b-reg{fill:var(--c-fis)}
+[id="09-lab-2"] svg .gp9b-casa{fill:var(--d-casa-s);stroke:var(--d-casa);stroke-width:1.4}
+[id="09-lab-2"] svg .gp9b-fibra{stroke:var(--c-fis);stroke-width:3}
+</style>
+<div class="opciones">
+  <label>Rango de distancias del puerto
+    <select id="gp9b-r">
+      <option value="0" selected>De 0 a 20 km (el habitual)</option>
+      <option value="10">De 10 a 30 km</option>
+      <option value="20">De 20 a 40 km</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Distancia de la ONT nueva <output id="gp9b-dv">4 km</output><input type="range" id="gp9b-d" min="0.5" max="40" step="0.5" value="4" aria-label="Distancia de la ONT nueva en kilómetros"></label>
+</div>
+<div class="btns"><button type="button" id="gp9b-azar">Otra demora al azar</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp9b-svg" viewBox="0 0 640 250" role="img" aria-label="Arriba, la regla de distancias con la ONT nueva; abajo, la línea de tiempo de la subida con el tráfico de las otras casas, la ventana de silencio y la respuesta de la ONT nueva"></svg></div>
+<div class="readout texto" id="gp9b-out" aria-live="polite"></div>
+<p class="hint">Simplificado: la luz tarda 10 µs por kilómetro de ida y vuelta, la demora al azar va de 0 a 48 µs y la respuesta de la ONT dura unos 10 µs. Aquí solo se mira el tiempo; si la luz alcanza a esa distancia es otra prueba, la del presupuesto óptico (capítulo 6).</p></div></section>
+<section><h2>Cuándo se repite la medición y qué pasa si cambia</h2><div class="prose"><h3>Al encenderse, siempre</h3><p>El ranging completo se hace <b>cada vez que una ONT entra al puerto</b>: la primera instalación, pero también cada vez que se enciende después de un corte de energía, cuando se reinicia, cuando vuelve la luz después de un corte de fibra o cuando alguien la desconecta y la vuelve a conectar. La OLT no confía en la medición anterior: la fibra pudo cambiar. Después de un corte reparado con un empalme nuevo, por ejemplo, la fibra puede tener unos metros más o menos que antes.</p><p>Por eso, cuando se corta una fibra troncal y se repara, las 64 casas del puerto vuelven a entrar casi a la vez, y la OLT tiene que medirlas una por una. El servicio vuelve en minutos, no en un instante, y no es una falla: es el ranging de todas.</p><h3>En servicio, vigilando la deriva</h3><p>Una vez en servicio, la ONT no se vuelve a medir con ventanas de silencio, pero la OLT la sigue mirando. Sabe en qué byte exacto debería empezar cada ráfaga; si la ve llegar un poco antes o un poco después, la distancia cambió. A ese corrimiento lento se le llama <b>deriva</b> (<i>drift</i>).</p><p>La causa más común es la <b>temperatura</b>. El vidrio se dilata con el calor y su índice de refracción cambia un poco, así que la luz tarda algo más en una fibra caliente. En un tramo aéreo, colgado de los postes al sol, la diferencia entre el mediodía y la madrugada puede ser de varios nanosegundos: varios bits de la subida. No es mucho, pero si se acumula, la ráfaga empieza a comerse el tiempo de guarda.</p><p>La OLT corrige la deriva sobre la marcha: cuando el corrimiento pasa de un umbral, le manda a la ONT un retardo de ecualización nuevo, sin cortar el servicio. Si el corrimiento es tan grande que la ráfaga ya pisa a una vecina, la OLT levanta una alarma, saca a esa ONT del servicio y la vuelve a medir desde cero.</p></div><div class="ml"><b>En la práctica</b><p>El ranging deja un dato que vale oro en la operación: <b>la OLT sabe a cuántos metros de fibra está cada ONT</b>. Muchas OLT lo muestran en su gestor como «distancia de la ONT». Sirve para tres cosas. Para la planta, porque si la OLT dice 4.612 m y el plano dice que esa casa está a 3,2 km, el plano está mal o la casa está en otro puerto. Para el diagnóstico, porque si una ONT que siempre estuvo a 4,6 km aparece de golpe a 4,8, alguien rehízo un empalme con una reserva de fibra distinta. Y para el fraude, porque una ONT que «se mudó» a otra casa del mismo puerto aparece a otra distancia aunque tenga el mismo número de serie.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región tenía en un pueblo un puerto que funcionaba bien de día y por la noche perdía unas pocas ONT, siempre las mismas, que volvían a entrar solas al rato. La potencia de luz era buena. El gestor de la OLT mostró la pista: esas ONT eran las más lejanas del puerto y colgaban de un tramo aéreo largo, y la alarma de deriva aparecía al caer la tarde. El problema estaba en la configuración: el puerto tenía un rango de distancias muy ajustado, y la deriva de la fibra al enfriarse empujaba esas ONT al borde. Ampliar el rango del puerto resolvió el síntoma; el operador, además, agregó la distancia medida de cada ONT a sus reportes de planta, y así encontró otras casas cuyo plano no coincidía con la fibra real.</p></div></section>
+<section><h2>El ranging dentro de la activación de la ONT</h2><div class="prose"><p>El ranging no ocurre solo: es un paso de una secuencia más larga, la <b>activación</b> (<i>activation</i>) de la ONT, que va desde que la caja se enciende hasta que el cliente navega. La norma describe esa secuencia como una serie de <b>estados</b> de la ONT: esperando la señal, presentando su número de serie, midiendo su distancia, en servicio, y algunos estados de emergencia. El ranging es uno de esos estados, justo entre «me presento» y «estoy en servicio».</p><p>Lo que pasa antes y después del ranging es del curso <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a>: cómo la ONT encuentra la señal de bajada, cómo la OLT la autoriza por su número de serie o por un identificador lógico que el técnico carga, el <b>LOID</b> (<i>Logical ONU Identifier</i>, identificador lógico de la ONU), y cómo recibe su configuración. Del lado de la OLT, cómo se dan de alta esas autorizaciones es del capítulo 9 del curso <a href="https://aaramirez.github.io/olt/09-aprovisionamiento.html" target="_blank" rel="noopener">OLT</a>. Este capítulo se quedó con la parte que pertenece a la fibra: medir el tiempo de la luz.</p><p>La idea con la que cierra este capítulo es la que hace posible toda la subida: <b>la OLT compensa la distancia de cada casa para que todas lleguen a tiempo, como si estuvieran a la misma distancia.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuánto tarda la luz en recorrer un kilómetro de fibra, y por qué es más lenta que en el vacío?</summary><p>Unos 5 microsegundos (4,9 para ser exactos), porque el vidrio la frena: su índice de refracción es de alrededor de 1,47.</p></details><details><summary>¿Qué es el retardo de ecualización y cómo se calcula?</summary><p>Es la espera que la OLT le asigna a cada ONT antes de hablar; se calcula como un tiempo objetivo igual para todas menos el ida y vuelta de esa ONT. Así, espera más ida y vuelta da lo mismo para todas las casas.</p></details><details><summary>Con un objetivo de 200 µs, ¿qué retardo de ecualización le toca a una casa a 10 km?</summary><p>Su ida y vuelta es de unos 100 µs, así que le tocan unos 100 µs de espera.</p></details><details><summary>¿Por qué la OLT abre una ventana de silencio para medir una ONT nueva?</summary><p>Porque todavía no sabe a qué distancia está ni cuándo llegará su respuesta; si no silenciara a las demás, la respuesta podría caer encima del tráfico de otra casa.</p></details><details><summary>¿Qué diferencia hay entre la distancia máxima y la distancia diferencial?</summary><p>La máxima es hasta dónde puede estar la casa más lejana (unos 20 km por la luz, hasta 60 km para el protocolo); la diferencial es la diferencia entre la casa más cercana y la más lejana del mismo puerto, 20 km como máximo en GPON, por el tamaño de la ventana de silencio.</p></details><details><summary>Después de reparar un corte de fibra troncal, el servicio de las 64 casas vuelve en unos minutos y no al instante. ¿Por qué?</summary><p>Porque cada ONT que vuelve a ver la luz tiene que pasar de nuevo por el ranging, y la OLT las mide una por una.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el índice de refracción y por qué cambia con la temperatura y con el color de la luz?<small>Pista: busca «índice de grupo fibra óptica dispersión cromática».</small></li><li>¿Cómo hace un receptor GPS para calcular su posición midiendo tiempos de llegada de señales, y qué tiene en común con el ranging?<small>Pista: busca «GPS trilateración tiempo de vuelo».</small></li><li>¿Cómo funciona un extensor de alcance de PON y qué agrega en el camino?<small>Pista: busca «ITU-T G.984.6 reach extender OEO».</small></li><li>¿Cómo sincronizan su reloj las antenas móviles a través de la fibra, y por qué les importa que la ida y la vuelta tarden lo mismo?<small>Pista: busca «PTP IEEE 1588 asimetría de la fibra».</small></li><li>¿Cómo se mide la distancia en una red de cable coaxial o en una red móvil, donde también hay equipos a distancias distintas que hablan por turnos?<small>Pista: busca «timing advance LTE» y «DOCSIS ranging».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro, capítulo 18 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.1" target="_blank" rel="noopener">Recomendación UIT-T G.984.1: GPON, características generales, con el alcance y la distancia diferencial <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.3" target="_blank" rel="noopener">Recomendación UIT-T G.984.3: la capa de convergencia de transmisión de GPON, con el ranging <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.6" target="_blank" rel="noopener">Recomendación UIT-T G.984.6: extensión del alcance de GPON <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Velocity_factor" target="_blank" rel="noopener">Factor de velocidad: qué tan rápido viaja una señal en un medio (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const X0=74, K=1.35, T=200, L=40, NOM=['A','B','C'];
+  let rng=false;
+  const f=(v,d)=>v.toLocaleString('es',{maximumFractionDigits:d||0});
+  const x=t=>X0+t*K;
+  function calc(){
+    const d=[0,1,2].map(i=>+$('#gp9a-d'+i).value);
+    d.forEach((v,i)=>$('#gp9a-v'+i).textContent=f(v,1)+' km');
+    const rtd=d.map(v=>10*v), eq=rtd.map(r=>rng?T-r:0);
+    const lleg=[0,1,2].map(i=>i*L+eq[i]+rtd[i]);
+    const esp=[0,1,2].map(i=>T+i*L);
+    let h='<text x="'+X0+'" y="16" class="gp9a-s">tiempo en la OLT desde que publica el mapa (µs)</text>';
+    // ejes
+    for(let t=0;t<=400;t+=100)h+='<line x1="'+x(t)+'" y1="24" x2="'+x(t)+'" y2="282" class="gp9a-eje" style="stroke-dasharray:2 4"/><text x="'+x(t)+'" y="296" text-anchor="middle" class="gp9a-s">'+t+'</text>';
+    h+='<line x1="'+x(T)+'" y1="24" x2="'+x(T)+'" y2="282" class="gp9a-meta"/>';
+    // fila OLT espera
+    h+='<text x="6" y="46" class="gp9a-t">OLT espera</text>';
+    esp.forEach((e,i)=>{h+='<rect x="'+x(e)+'" y="30" width="'+L*K+'" height="24" rx="3" class="gp9a-hueco"/><text x="'+x(e+L/2)+'" y="47" text-anchor="middle" class="gp9a-s">'+NOM[i]+'</text>';});
+    // fila llega
+    h+='<text x="6" y="88" class="gp9a-t">Llega</text>';
+    lleg.forEach((a,i)=>{const ok=Math.abs(a-esp[i])<0.5;h+='<rect x="'+x(a)+'" y="70" width="'+L*K+'" height="26" rx="3" class="'+(ok?'gp9a-ok':'gp9a-mal')+'"/><text x="'+x(a+L/2)+'" y="88" text-anchor="middle" class="gp9a-n">'+NOM[i]+'</text>';});
+    // choques entre ráfagas
+    let choques=[];
+    for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const a=Math.max(lleg[i],lleg[j]),b=Math.min(lleg[i],lleg[j])+L;if(b>a){choques.push(NOM[i]+' y '+NOM[j]);h+='<rect x="'+x(a)+'" y="100" width="'+(b-a)*K+'" height="6" class="gp9a-choque"/>';}}
+    // filas por ONT
+    [0,1,2].forEach(i=>{
+      const y=126+i*52, g=i*L;
+      h+='<text x="6" y="'+(y+16)+'" class="gp9a-t">ONT '+NOM[i]+'</text><text x="6" y="'+(y+32)+'" class="gp9a-s">'+f(d[i],1)+' km</text>';
+      h+='<rect x="'+x(0)+'" y="'+(y+3)+'" width="'+g*K+'" height="14" rx="2" style="fill:none"/>';
+      if(eq[i]>0)h+='<rect x="'+x(g)+'" y="'+y+'" width="'+eq[i]*K+'" height="20" rx="3" class="gp9a-espera"/>';
+      h+='<rect x="'+x(g+eq[i])+'" y="'+y+'" width="'+rtd[i]*K+'" height="20" rx="3" class="gp9a-viaje"/>';
+      h+='<text x="'+x(g)+'" y="'+(y+36)+'" class="gp9a-s">turno a los '+g+' µs'+(rng?' · espera '+f(eq[i])+' µs':'')+' · viaje '+f(rtd[i])+' µs</text>';
+    });
+    $('#gp9a-svg').innerHTML=h;
+    const bien=lleg.filter((a,i)=>Math.abs(a-esp[i])<0.5).length;
+    let t='';
+    if(rng){
+      t+='<span class="ok">Las tres ráfagas llegan en fila, en el lugar exacto que marcaba el mapa: espera más viaje da 200 µs para todas.</span>';
+      [0,1,2].forEach(i=>{t+='<span>ONT '+NOM[i]+' a '+f(d[i],1)+' km: ida y vuelta de '+f(rtd[i])+' µs, retardo de ecualización de '+f(eq[i])+' µs (unos '+f(eq[i]*1244.16)+' bits de subida).</span>';});
+      t+='<span>Mueve una ONT: la OLT recalcula su espera y la ráfaga sigue en su lugar.</span>';
+    }else{
+      t+='<span class="warn">'+(bien?bien+' de 3':'Ninguna')+' ráfaga'+(bien===1?'':'s')+' en su lugar. Cada una llega corrida exactamente lo que tarda su luz en ir y volver.</span>';
+      if(choques.length)t+='<span class="warn">Además se pisan entre ellas: '+choques.join(', ')+' (franja roja). Esas ráfagas se pierden.</span>';
+      t+='<span>Sin medir la distancia, la OLT no sabe dónde caerá cada ráfaga. Enciende el ranging.</span>';
+    }
+    $('#gp9a-out').innerHTML=t;
+  }
+  function modo(on){rng=on;$('#gp9a-on').setAttribute('aria-pressed',on);$('#gp9a-off').setAttribute('aria-pressed',!on);calc();}
+  $('#gp9a-on').addEventListener('click',()=>modo(true));
+  $('#gp9a-off').addEventListener('click',()=>modo(false));
+  [0,1,2].forEach(i=>$('#gp9a-d'+i).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=(v,d)=>v.toLocaleString('es',{maximumFractionDigits:d||0});
+  const X0=60, K=1.1, RESP=10, AZ=48;
+  let azar=17;
+  const x=t=>X0+t*K;
+  function calc(){
+    const a=+$('#gp9b-r').value, b=a+20, d=+$('#gp9b-d').value;
+    $('#gp9b-dv').textContent=f(d,1)+' km';
+    const w0=10*a, w1=10*b+AZ+RESP, llega=10*d+azar, fin=llega+RESP;
+    const oida=llega>=w0&&fin<=w1, dentro=oida&&d>=a&&d<=b;
+    let h='';
+    // regla de distancias
+    const kx=km=>X0+km*13.5;
+    h+='<text x="6" y="22" class="gp9b-t">Fibra</text><line x1="'+kx(0)+'" y1="30" x2="'+kx(40)+'" y2="30" class="gp9b-fibra"/>';
+    h+='<rect x="'+kx(a)+'" y="20" width="'+20*13.5+'" height="20" rx="4" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>';
+    h+='<text x="'+kx(a+10)+'" y="56" text-anchor="middle" class="gp9b-s">rango del puerto: '+a+' a '+b+' km</text>';
+    [0,10,20,30,40].forEach(k=>{h+='<text x="'+kx(k)+'" y="14" text-anchor="middle" class="gp9b-s">'+k+' km</text>';});
+    h+='<circle cx="'+kx(d)+'" cy="30" r="8" class="'+(dentro?'gp9b-ok':'gp9b-mal')+'"/>';
+    // línea de tiempo
+    const y=90;
+    h+='<text x="6" y="'+(y-8)+'" class="gp9b-t">Lo que oye la OLT en la subida (µs desde la pregunta)</text>';
+    for(let t=0;t<=500;t+=100)h+='<line x1="'+x(t)+'" y1="'+y+'" x2="'+x(t)+'" y2="'+(y+120)+'" class="gp9b-eje" style="stroke-dasharray:2 4"/><text x="'+x(t)+'" y="'+(y+136)+'" text-anchor="middle" class="gp9b-s">'+t+'</text>';
+    // tráfico normal fuera de la ventana
+    for(let t=0;t<520;t+=26){const s=t,e=t+22;if(e<=w0||s>=w1){h+='<rect x="'+x(s)+'" y="'+(y+10)+'" width="'+22*K+'" height="30" rx="2" class="gp9b-trafico"/>';}}
+    h+='<rect x="'+x(w0)+'" y="'+(y+6)+'" width="'+(w1-w0)*K+'" height="38" rx="4" class="gp9b-ventana"/>';
+    h+='<text x="'+x((w0+w1)/2)+'" y="'+(y+30)+'" text-anchor="middle" class="gp9b-t" style="font-size:12px">ventana de silencio</text>';
+    h+='<text x="6" y="'+(y+30)+'" class="gp9b-s">otras</text>';
+    h+='<text x="6" y="'+(y+78)+'" class="gp9b-s">nueva</text>';
+    const fx=Math.min(fin,540);
+    h+='<rect x="'+x(Math.min(llega,530))+'" y="'+(y+62)+'" width="'+Math.max(6,(fx-Math.min(llega,530))*K)+'" height="26" rx="3" class="'+(dentro?'gp9b-ok':'gp9b-mal')+'"/>';
+    h+='<text x="'+x(Math.min(llega,450))+'" y="'+(y+106)+'" class="gp9b-s">respuesta: '+f(10*d)+' µs de viaje + '+azar+' µs al azar</text>';
+    $('#gp9b-svg').innerHTML=h;
+    let t='';
+    if(dentro){
+      const eq=10*b-10*d;
+      t='<span class="ok">La respuesta cae dentro de la ventana: la OLT la oye limpia, le asigna un número y mide su ida y vuelta.</span><span>Ida y vuelta: '+f(10*d)+' µs. Con un objetivo de '+(10*b)+' µs, su retardo de ecualización será de '+f(eq)+' µs. La ONT entra en servicio.</span>';
+    }else if(oida&&d<a){
+      t='<span class="warn">La respuesta entró en la ventana solo porque la demora al azar fue larga. La ONT está a '+f(d,1)+' km, más cerca que el mínimo de '+a+' km del puerto: con otra demora caerá antes de que se abra la ventana, encima del tráfico de otras casas.</span><span>La OLT no puede contar con ella. Prueba «Otra demora al azar».</span>';
+    }else if(oida){
+      t='<span class="warn">Esta vez la respuesta cayó dentro de la ventana gracias a una demora al azar corta, y la OLT la oye. Pero mide '+f(10*d)+' µs de ida y vuelta, más que el objetivo de '+(10*b)+' µs del puerto: tendría que pedirle una espera negativa, y eso no existe.</span><span>La OLT no la acepta. Prueba «Otra demora al azar»: casi siempre la respuesta cae fuera.</span>';
+    }else if(llega<w0){
+      t='<span class="warn">La respuesta llega antes de que se abra la ventana: cae encima del tráfico de otras casas y la OLT no entiende ni a una ni a otras.</span><span>La ONT está demasiado cerca para un puerto configurado de '+a+' a '+b+' km. Seguirá intentando presentarse sin éxito.</span>';
+    }else{
+      t='<span class="warn">La respuesta llega cuando la ventana ya se cerró: cae sobre el tráfico de las casas que volvieron a hablar y se pierde.</span><span>La ONT está a '+f(d,1)+' km y el puerto acepta hasta '+b+' km. Para la OLT esa casa no existe: la ONT se queda intentando presentarse una y otra vez.</span>';
+    }
+    t+='<span>La ventana dura unos '+f(w1-w0)+' µs, unas dos tramas de 125 µs en las que nadie del puerto sube datos. Por eso la diferencia entre la casa más cercana y la más lejana se limita a 20 km.</span>';
+    $('#gp9b-out').innerHTML=t;
+  }
+  $('#gp9b-r').addEventListener('change',calc);$('#gp9b-d').addEventListener('input',calc);
+  $('#gp9b-azar').addEventListener('click',()=>{azar=Math.floor(Math.random()*(AZ+1));calc();});
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los estándares · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="los-estandares">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 13</span><h1>GPON, XGS-PON y la familia PON: quién escribe las reglas</h1><p class="lede">«Somos GPON», «ya tenemos XGS-PON»: detrás de cada sigla hay una norma pública que fija la velocidad, los colores de luz y cuántas casas caben en un puerto. Este capítulo enseña a leerlas, y a no comprar una ONT que no sirve.</p></header>
+<section><div class="prose"><p>En Fibra Ejemplo hay una reunión para el barrio Las Acacias. Compras trae dos cotizaciones de <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo que el técnico instala en cada casa: una dice «GPON clase B+», la otra «XGS-PON N1», y la segunda es bastante más cara. Ventas quiere saber si con la barata se pueden vender planes de 500 Mbps. Finanzas pregunta si en cinco años habrá que tirar todo. Y alguien de atención cuenta que el mes pasado un cliente compró por su cuenta una ONT «de fibra» en una tienda en línea y no hubo forma de hacerla funcionar.</p><p>Las cuatro preguntas tienen la misma respuesta de fondo: <b>la PON</b> (<i>Passive Optical Network</i>, red óptica pasiva), la red que reparte una fibra entre muchas casas, <b>no es un invento de cada fabricante, sino una familia de normas públicas</b>. Cada sigla nombra una norma que fija la velocidad, los colores de luz, la distancia y la cantidad de casas por puerto. Quien sabe leerlas sabe qué está comprando, qué puede vender y qué va a poder sumar después sin abrir la calle.</p></div></section>
+<section><h2>La UIT-T y las recomendaciones G: por qué importa que la red siga un estándar</h2><div class="prose"><p>La mayoría de las normas PON las escribe la <b>UIT</b> (Unión Internacional de Telecomunicaciones, <i>International Telecommunication Union</i>, ITU), el organismo de las Naciones Unidas para las telecomunicaciones. Dentro de ella, el sector que escribe normas técnicas es la <b>UIT-T</b> (<i>ITU Telecommunication Standardization Sector</i>, sector de normalización de las telecomunicaciones). Sus normas se llaman <b>recomendaciones</b> (<i>Recommendations</i>): nadie está obligado por ley a cumplirlas, pero un equipo que no las sigue no se entiende con los demás, así que en la práctica son obligatorias.</p><p>Las recomendaciones se ordenan por series con una letra. La <b>serie G</b> trata de los sistemas y medios de transmisión, y ahí viven casi todas las normas de fibra: la fibra misma (G.652, G.657, capítulo 3), los componentes (G.671, que incluye los <b>splitters</b>, los divisores ópticos que reparten la luz) y todas las PON (G.984, G.987, G.9807, G.989, G.9804). Las escribe la <b>Comisión de Estudio 15</b> (<i>Study Group 15</i>), que se ocupa de las redes de transporte y de acceso, y dentro de ella un grupo dedicado a los sistemas ópticos de acceso.</p><p>Una norma PON no es un solo documento sino una familia de partes numeradas. GPON, por ejemplo, es la serie G.984:</p><ul><li><b>G.984.1</b>, las características generales: para qué sirve, velocidades, distancias y división.</li><li><b>G.984.2</b>, la <b>capa física</b> (<i>physical layer</i>), que la norma llama PMD (<i>Physical Media Dependent</i>, dependiente del medio físico): colores de luz, potencias, sensibilidad de los receptores y clases ópticas.</li><li><b>G.984.3</b>, la <b>capa de convergencia de transmisión</b> (<i>transmission convergence layer</i>, TC): cómo se arman las tramas, los turnos, la medición de distancia y el cifrado.</li><li>La gestión de la ONT desde la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica, el equipo de la central), que nació como G.984.4 y hoy vive en la <b>G.988</b>, una norma común para todas las PON de la UIT-T (es del curso <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a>).</li></ul><h3>Cómo nace una recomendación</h3><p>Las recomendaciones no las escribe un funcionario: las escriben, por consenso, los miembros de la UIT-T, que son gobiernos, operadores, fabricantes y universidades. Un operador con un problema (más velocidad, más alcance) lo lleva a la comisión, los fabricantes presentan propuestas técnicas, se discute en reuniones durante uno o varios años y, cuando hay acuerdo, el texto se aprueba y se publica. Después siguen las <b>enmiendas</b> (<i>amendments</i>) y correcciones: una norma instalada en millones de casas sigue viva y se va ajustando.</p></div><figure class="fig fig-flujo" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 570" style="min-width:640px" role="img" aria-label="Flujo de cómo nace una recomendación PON, con cinco participantes: operadores, fabricantes, el grupo de expertos de la Comisión de Estudio 15, la comisión en pleno y la secretaría de la UIT-T. Uno: los operadores piden una capacidad nueva. Dos: los fabricantes presentan propuestas técnicas. Tres: el grupo arma un borrador y lo circula. Cuatro: operadores y fabricantes lo corrigen, reunión tras reunión. Cinco: el grupo entrega el texto y la comisión da su acuerdo. Seis: la secretaría abre un período de comentarios. Siete: la recomendación se publica y se descarga gratis. Ocho: años después, los operadores piden enmiendas">
+  <defs>
+    <marker id="gp22-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="gp22-fl-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="gp22-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+  </defs>
+
+  
+  <rect x="15" y="14" width="140" height="52" rx="10" class="caja"/><text x="85" y="37" text-anchor="middle" class="t t-b">Operadores</text><text x="85" y="55" text-anchor="middle" class="t t-m" style="font-size:12px">tienen el problema</text>
+  <rect x="175" y="14" width="140" height="52" rx="10" class="caja"/><text x="245" y="37" text-anchor="middle" class="t t-b">Fabricantes</text><text x="245" y="55" text-anchor="middle" class="t t-m" style="font-size:12px">proponen soluciones</text>
+  <rect x="335" y="14" width="140" height="52" rx="10" class="c-fis"/><text x="405" y="37" text-anchor="middle" class="t t-b">Grupo de</text><text x="405" y="55" text-anchor="middle" class="t t-b">expertos</text>
+  <rect x="495" y="14" width="140" height="52" rx="10" class="d-oper"/><text x="565" y="37" text-anchor="middle" class="t t-b">Comisión 15</text><text x="565" y="55" text-anchor="middle" class="t" style="font-size:12px">en pleno</text>
+  <rect x="655" y="14" width="140" height="52" rx="10" class="d-oper"/><text x="725" y="37" text-anchor="middle" class="t t-b">Secretaría</text><text x="725" y="55" text-anchor="middle" class="t" style="font-size:12px">de la UIT-T</text>
+  <g class="vida"><line x1="85" y1="66" x2="85" y2="530"/><line x1="245" y1="66" x2="245" y2="530"/><line x1="405" y1="66" x2="405" y2="530"/><line x1="565" y1="66" x2="565" y2="530"/><line x1="725" y1="66" x2="725" y2="530"/></g>
+
+  
+  <line x1="85" y1="116" x2="401" y2="116" class="ln" style="stroke-width:2" marker-end="url(#gp22-fl)"/>
+  <text x="95" y="108" class="t">① «necesitamos 10 Gbps simétricos»</text>
+  <line x1="245" y1="162" x2="401" y2="162" class="ln" style="stroke-width:2" marker-end="url(#gp22-fl)"/>
+  <text x="255" y="154" class="t">② propuestas técnicas</text>
+
+  
+  <line x1="405" y1="222" x2="89" y2="222" class="ln s-fis" style="stroke-width:2" marker-end="url(#gp22-fl-fis)"/>
+  <circle cx="245" cy="222" r="4" class="c-fis"/>
+  <text x="395" y="214" text-anchor="end" class="t">③ borrador para comentar</text>
+  <line x1="85" y1="272" x2="401" y2="272" class="ln" style="stroke-width:2;stroke-dasharray:6 4" marker-end="url(#gp22-fl)"/>
+  <circle cx="245" cy="272" r="4" class="caja"/>
+  <text x="95" y="264" class="t">④ correcciones, reunión tras reunión</text>
+
+  
+  <line x1="405" y1="336" x2="561" y2="336" class="ln s-fis" style="stroke-width:2" marker-end="url(#gp22-fl-fis)"/>
+  <text x="415" y="328" class="t">⑤ texto listo</text>
+  <text x="575" y="354" class="t k-oper t-b" style="font-size:12px">acuerdo</text>
+  <line x1="565" y1="384" x2="721" y2="384" class="ln" style="stroke-width:2;stroke:var(--d-oper)" marker-end="url(#gp22-fl-oper)"/>
+  <text x="575" y="376" class="t">⑥ comentarios</text>
+  <text x="735" y="402" class="t t-m" style="font-size:12px">unas semanas</text>
+
+  
+  <line x1="725" y1="446" x2="89" y2="446" class="ln" style="stroke-width:2.6;stroke:var(--d-oper)" marker-end="url(#gp22-fl-oper)"/>
+  <text x="715" y="438" text-anchor="end" class="t t-b">⑦ publicada: descarga gratis en itu.int</text>
+
+  
+  <line x1="85" y1="506" x2="401" y2="506" class="ln" style="stroke-width:2;stroke-dasharray:6 4" marker-end="url(#gp22-fl)"/>
+  <text x="95" y="498" class="t">⑧ años después: «agreguen otra clase»</text>
+
+  
+  <g class="t t-b" style="font-size:12px">
+    <path d="M825 96v80" class="ln" style="stroke-width:3"/><text x="836" y="126">PROPUESTA</text><text x="836" y="142" class="t-m" style="font-weight:400">meses</text>
+    <path d="M825 200v86" class="ln s-fis" style="stroke-width:3"/><text x="836" y="234" class="k-fis">REDACCIÓN</text><text x="836" y="250" class="t-m" style="font-weight:400">1 a 3 años</text>
+    <path d="M825 314v90" class="ln" style="stroke-width:3;stroke:var(--d-oper)"/><text x="836" y="352" class="k-oper">APROBACIÓN</text><text x="836" y="368" class="t-m" style="font-weight:400">semanas</text><text x="836" y="384" class="t-m" style="font-weight:400">a meses</text>
+    <path d="M825 428v30" class="ln" style="stroke-width:3;stroke:var(--d-oper)"/><text x="836" y="448" class="k-oper">PUBLICACIÓN</text>
+    <path d="M825 486v32" class="ln" style="stroke-width:3;stroke-dasharray:6 4"/><text x="836" y="500">ENMIENDAS</text><text x="836" y="516" class="t-m" style="font-weight:400">sigue viva</text>
+  </g>
+  <text x="420" y="558" text-anchor="middle" class="t t-m" style="font-size:12px">Todo se decide por consenso entre los miembros; las flechas punteadas se repiten muchas veces.</text>
+</svg></div><figcaption><b>Cómo nace una recomendación PON.</b> Cinco participantes: los operadores, los fabricantes, el grupo de expertos de la Comisión de Estudio 15, la comisión en pleno y la secretaría de la UIT-T; el tiempo corre hacia abajo, a lo largo de años. En la propuesta (① y ②), los operadores piden una capacidad nueva y los fabricantes presentan soluciones técnicas. En la redacción (③ y ④), el grupo arma un borrador, lo discute reunión tras reunión y lo devuelve corregido. En la aprobación (⑤ y ⑥), la comisión da su acuerdo y la secretaría abre un período de comentarios. En la publicación (⑦), la recomendación queda disponible para descargar gratis; años después llegan las enmiendas (⑧). A la derecha, cuánto suele durar cada fase.</figcaption></figure><div class="prose"><p>¿Por qué le importa todo esto a un operador?</p><ul><li><b>Para comprar a más de un fabricante.</b> Si la OLT y la ONT siguen la misma norma, el operador puede comprar ONT de varias marcas y negociar precios. Sin norma, quedaría atado a un solo proveedor.</li><li><b>Para que la calle sirva décadas.</b> Las normas nuevas se escriben respetando la fibra y los splitters de las anteriores. Por eso XGS-PON y 50G-PON caben en la misma red que GPON (capítulo 10).</li><li><b>Para que todos hablen el mismo idioma.</b> Cuando un técnico dice «clase B+» o «1490 nm», cualquier fabricante del mundo entiende lo mismo.</li></ul></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Recorre la familia PON en el sitio de la UIT</h3></div><p>La UIT publica sus recomendaciones en línea y deja descargar gratis las que están en vigor. Abre la página de la <a href="https://www.itu.int/rec/T-REC-G.984.2" target="_blank" rel="noopener">G.984.2</a>, la capa física de GPON, y después la de la <a href="https://www.itu.int/rec/T-REC-G.9804.3" target="_blank" rel="noopener">G.9804.3</a>, la capa física de 50G-PON.</p><ol class="steps"><li><span>En cada página, mira la lista de versiones: cuáles están «en vigor» (<i>In force</i>) y cuáles quedaron «reemplazadas» (<i>Superseded</i>). La fecha va entre paréntesis como mes y año: (08/19) es agosto de 2019.</span></li><li><span>Cuenta cuántas enmiendas (<i>Amendment</i>) tiene cada una y anota la fecha de la primera versión.</span></li><li><span>Abre el resumen (<i>Summary</i>) de la versión en vigor de la G.9804.3 y busca las velocidades de bajada y de subida y los colores de luz.</span></li></ol><p><b>Qué observar:</b> la capa física de GPON nació en 2003 y siguió recibiendo enmiendas más de quince años después, porque los operadores le fueron pidiendo clases ópticas nuevas. En la G.9804.3 vas a encontrar números como los de este capítulo: unos 50 Gbps (gigabits por segundo) de bajada y una banda de bajada alrededor de 1342 nanómetros (nm), la unidad con que se nombran los colores de luz. Si la página de la UIT cambió de diseño, busca el número de la recomendación en su buscador: los números no cambian.</p></div></section>
+<section><h2>GPON (G.984): 2,5 Gbps de bajada y 1,25 de subida compartidos</h2><div class="prose"><p><b>GPON</b> (<i>Gigabit-capable Passive Optical Network</i>, red óptica pasiva con capacidad de gigabits) es la norma G.984 de la UIT-T. Su primera parte se aprobó en 2003, y en la década siguiente se volvió la PON más instalada de América Latina y Europa. Es la que Fibra Ejemplo tiene en casi toda su red. Sus números clave:</p><ul><li><b>Velocidad</b>: 2,48832 Gbps de bajada y 1,24416 Gbps de subida. Se redondean a 2,5 y 1,25. Esa capacidad es <b>por puerto</b>, compartida por todas las casas que cuelgan de él, y de ella hay que restar lo que ocupan los encabezados y los turnos: lo útil queda cerca de 2,3 Gbps de bajada.</li><li><b>Colores</b>: bajada con luz de <b>1490 nm</b> (de 1480 a 1500) y subida con luz de <b>1310 nm</b> (dentro de una banda que va de 1260 a 1360). El capítulo 3 explica por qué esos.</li><li><b>División</b>: hasta <b>1:64</b> con los equipos comunes; el protocolo admite hasta 1:128 casas por puerto, pero la luz casi nunca alcanza para tanto.</li><li><b>Alcance</b>: <b>20 km</b> de fibra entre la OLT y la ONT más lejana, con clases ópticas comunes, y como mucho 20 km de diferencia entre la casa más cercana y la más lejana del mismo puerto (capítulo 9).</li><li><b>Clases ópticas</b>: la norma define «clases» que dicen cuánta pérdida de luz tolera el enlace. Las dos más usadas son la <b>B+</b>, de 13 a 28 dB, y la <b>C+</b>, de 17 a 32 dB. El capítulo 6 las usa para el cálculo; aquí basta con saber que C+ alcanza más lejos o más división, a cambio de ópticas más caras.</li></ul><p>Que la bajada sea el doble de la subida no es un descuido: cuando se escribió, los hogares descargaban mucho más de lo que subían. Para los planes de 200 y 500 Mbps de Fibra Ejemplo, GPON alcanza con holgura. Para los planes de 1 Gbps y más, y para quien sube mucho (teletrabajo con video, cámaras, juegos), se queda corto. Ahí entra la generación siguiente.</p></div></section>
+<section><h2>XG-PON (G.987) y XGS-PON (G.9807): 10 Gbps, y simétrico</h2><div class="prose"><p>La UIT-T escribió el sucesor de GPON en dos pasos.</p><p><b>XG-PON</b> (<i>10-Gigabit-capable PON</i>, PON con capacidad de 10 gigabits), norma G.987, aprobada en 2010. Cuadruplicó la bajada a 9,95328 Gbps (unos <b>10 Gbps</b>) y duplicó la subida a 2,48832 Gbps (unos <b>2,5 Gbps</b>). Seguía siendo asimétrica y se instaló poco: los láseres de 10 Gbps eran caros y los clientes todavía no pedían tanto.</p><p><b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica con capacidad de 10 gigabits), norma G.9807.1, aprobada en 2016. La «S» es de <b>simétrica</b>: <b>10 Gbps de bajada y 10 de subida</b>. Llegó cuando los componentes ya se habían abaratado y los clientes empezaban a subir video, y se convirtió en la segunda generación de verdad. Es la que se oye en las campañas de «10 gigas» y la que Fibra Ejemplo evalúa para Las Acacias.</p><p>Las dos comparten colores: bajada en <b>1577 nm</b> (de 1575 a 1581) y subida en <b>1270 nm</b> (de 1260 a 1280). Como esos colores son distintos de los de GPON, las dos generaciones pueden viajar por la misma fibra y los mismos splitters al mismo tiempo; el capítulo 10 cuenta cómo. Y como XG-PON y XGS-PON usan los mismos colores, muchos puertos XGS-PON atienden también ONT XG-PON, turnándolas en la subida a su velocidad.</p><p>Sus clases ópticas tienen otros nombres, <b>N1, N2, E1 y E2</b>, con márgenes de luz parecidos a los de GPON. La división sigue siendo de 1:64 en la práctica (el protocolo admite hasta 1:256) y el alcance típico, 20 km.</p></div><div class="ml"><b>En la práctica</b><p>«Somos XGS-PON» quiere decir que el puerto de esa zona tiene 10 Gbps simétricos para compartir, cuatro veces más que GPON en bajada y ocho veces más en subida. No quiere decir que cada cliente navegue a 10 Gbps: un puerto XGS-PON también se comparte entre decenas de casas. La ventaja real es que un puerto aguanta muchos más planes altos antes de llenarse, y que el cliente puede subir tan rápido como baja.</p></div></section>
+<section><h2>NG-PON2, 25G-PON y 50G-PON (G.9804): lo que viene</h2><div class="prose"><p>Cada generación PON multiplica la velocidad por cuatro o cinco, más o menos cada diez años. Las siguientes ya están escritas:</p><ul><li><b>NG-PON2</b> (<i>Next-Generation PON 2</i>, PON de nueva generación 2), norma G.989, completa en 2015. Cambió la idea: en vez de un color para bajar y otro para subir, usa <b>de 4 a 8 pares de colores</b> en la misma fibra, cada par con hasta 10 Gbps. A esa mezcla de turnos y colores se le llama <b>TWDM</b> (<i>Time and Wavelength Division Multiplexing</i>, multiplexación por división de tiempo y de longitud de onda). La ONT tiene un <b>láser sintonizable</b> (<i>tunable laser</i>), capaz de cambiar de color para mudarse de un par a otro. Esos láseres la hicieron cara, y se usó sobre todo para empresas y antenas móviles.</li><li><b>25G-PON</b>: 25 Gbps de bajada y 10 o 25 de subida. No nació en la UIT-T sino en un <b>acuerdo de fabricantes y operadores</b> (<i>Multi-Source Agreement</i>, MSA), el 25GS-PON MSA, formado en 2020 para tener algo listo antes de que existiera la norma siguiente. Baja en 1358 nm y sube en 1270 o 1300 nm.</li><li><b>50G-PON</b>, norma <b>G.9804</b> de la UIT-T; su capa física (G.9804.3) se aprobó en 2021. Unos <b>50 Gbps de bajada</b> (49,7664) y 12,5, 25 o 50 de subida. Baja en una banda angosta alrededor de <b>1342 nm</b> (de 1340 a 1344) y sube en una de dos opciones: alrededor de <b>1270 nm</b>, para convivir con GPON, o alrededor de <b>1300 nm</b>, para convivir con XGS-PON.</li></ul><p>La regla que se repite en las tres es la que más le importa a un operador: <b>cada generación nueva respeta la planta de las anteriores</b> (la fibra G.652, los splitters de hasta 1:64, los 20 km de alcance) y busca colores que no choquen con los que ya están en uso. La calle de Las Acacias, construida hoy para GPON, podrá llevar 50G-PON en quince años sin abrir una zanja.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:640px" role="img" aria-label="Línea de tiempo de la familia PON de 1997 a 2022 en dos carriles. Arriba, las normas de la UIT-T: BPON en 1998 con 622 Mbps, GPON en 2003 con 2,5 Gbps, XG-PON en 2010 con 10 Gbps, NG-PON2 en 2015 con 4 a 8 veces 10 Gbps, XGS-PON en 2016 con 10 Gbps simétricos y 50G-PON en 2021 con 50 Gbps. En el medio, el acuerdo de la industria 25GS-PON en 2020 con 25 Gbps. Abajo, las normas del IEEE: EPON en 2004 con 1 Gbps, 10G-EPON en 2009 con 10 Gbps y 25G y 50G-EPON en 2020. Las cajas crecen con la velocidad de bajada">
+  
+  <rect x="10" y="20" width="940" height="160" rx="10" class="d-oper" style="fill-opacity:.35"/>
+  <text x="24" y="44" class="t t-b k-oper">UIT-T</text>
+  <text x="24" y="62" class="t t-m" style="font-size:12px">serie G</text>
+  <rect x="10" y="190" width="940" height="44" rx="10" class="caja"/>
+  <text x="24" y="217" class="t t-b t-m">Industria</text>
+  <rect x="10" y="244" width="940" height="96" rx="10" class="c-enl" style="fill-opacity:.45"/>
+  <text x="24" y="268" class="t t-b k-enl">IEEE</text>
+  <text x="24" y="286" class="t t-m" style="font-size:12px">serie 802.3</text>
+
+  
+  <line x1="100" y1="360" x2="930" y2="360" class="ln"/>
+  <g class="t t-m" style="font-size:12px" text-anchor="middle">
+    <line x1="113" y1="355" x2="113" y2="365" class="ln"/><text x="113" y="382">1998</text>
+    <line x1="278" y1="355" x2="278" y2="365" class="ln"/><text x="278" y="382">2003</text>
+    <line x1="443" y1="355" x2="443" y2="365" class="ln"/><text x="443" y="382">2008</text>
+    <line x1="608" y1="355" x2="608" y2="365" class="ln"/><text x="608" y="382">2013</text>
+    <line x1="773" y1="355" x2="773" y2="365" class="ln"/><text x="773" y="382">2018</text>
+    <line x1="905" y1="355" x2="905" y2="365" class="ln"/><text x="905" y="382">2022</text>
+  </g>
+
+  
+  <g class="vida">
+    <line x1="113" y1="126" x2="113" y2="180"/>
+    <line x1="278" y1="134" x2="278" y2="180"/>
+    <line x1="509" y1="138" x2="509" y2="180"/>
+    <line x1="674" y1="96" x2="674" y2="110"/>
+    <line x1="707" y1="168" x2="707" y2="180"/>
+    <line x1="872" y1="146" x2="872" y2="190"/>
+  </g>
+
+  
+  <rect x="76" y="96" width="74" height="30" rx="6" class="c-fis"/>
+  <text x="113" y="116" text-anchor="middle" class="t t-b">BPON</text>
+  <text x="113" y="88" text-anchor="middle" class="t t-m" style="font-size:12px">1998 · 622 Mbps</text>
+
+  <rect x="226" y="92" width="104" height="42" rx="7" class="c-fis"/>
+  <text x="278" y="112" text-anchor="middle" class="t t-b">GPON</text>
+  <text x="278" y="127" text-anchor="middle" class="t" style="font-size:12px">2003 · 2,5 Gbps</text>
+
+  <rect x="452" y="84" width="114" height="54" rx="8" class="c-fis"/>
+  <text x="509" y="106" text-anchor="middle" class="t t-b">XG-PON</text>
+  <text x="509" y="124" text-anchor="middle" class="t" style="font-size:12px">2010 · 10 Gbps</text>
+
+  <rect x="604" y="30" width="140" height="66" rx="8" class="c-fis"/>
+  <text x="674" y="54" text-anchor="middle" class="t t-b">NG-PON2</text>
+  <text x="674" y="72" text-anchor="middle" class="t" style="font-size:12px">2015 · 4 a 8 × 10 Gbps</text>
+  <text x="674" y="88" text-anchor="middle" class="t t-m" style="font-size:12px">varios colores</text>
+
+  <rect x="640" y="112" width="134" height="56" rx="8" class="c-fis" style="stroke-width:2.4"/>
+  <text x="707" y="134" text-anchor="middle" class="t t-b">XGS-PON</text>
+  <text x="707" y="152" text-anchor="middle" class="t" style="font-size:12px">2016 · 10 / 10 Gbps</text>
+
+  <rect x="806" y="78" width="132" height="68" rx="9" class="c-fis"/>
+  <text x="872" y="104" text-anchor="middle" class="t t-b">50G-PON</text>
+  <text x="872" y="122" text-anchor="middle" class="t" style="font-size:12px">2021 · 50 Gbps</text>
+  <text x="872" y="138" text-anchor="middle" class="t t-m" style="font-size:12px">G.9804</text>
+
+  
+  <rect x="800" y="196" width="144" height="32" rx="6" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="872" y="217" text-anchor="middle" class="t t-b" style="font-size:12px">25GS-PON MSA · 2020</text>
+
+  
+  <rect x="262" y="276" width="98" height="34" rx="6" class="c-enl"/>
+  <text x="311" y="298" text-anchor="middle" class="t t-b">EPON</text>
+  <text x="311" y="328" text-anchor="middle" class="t t-m" style="font-size:12px">2004 · 1 Gbps</text>
+  <g class="vida"><line x1="311" y1="333" x2="311" y2="356"/><line x1="476" y1="314" x2="476" y2="356"/><line x1="839" y1="320" x2="839" y2="356"/></g>
+
+  <rect x="418" y="266" width="116" height="48" rx="7" class="c-enl"/>
+  <text x="476" y="288" text-anchor="middle" class="t t-b">10G-EPON</text>
+  <text x="476" y="305" text-anchor="middle" class="t" style="font-size:12px">2009 · 10 Gbps</text>
+
+  <rect x="772" y="258" width="150" height="62" rx="8" class="c-enl"/>
+  <text x="847" y="282" text-anchor="middle" class="t t-b">25G/50G-EPON</text>
+  <text x="847" y="300" text-anchor="middle" class="t" style="font-size:12px">2020 · 25 y 50 Gbps</text>
+
+  <text x="620" y="290" text-anchor="middle" class="t t-m" style="font-size:12px">el tamaño de cada caja</text>
+  <text x="620" y="306" text-anchor="middle" class="t t-m" style="font-size:12px">crece con su bajada</text>
+</svg></div><figcaption><b>La familia PON en el tiempo.</b> Dos carriles horizontales, con los años de 1998 a 2022 abajo. En el de arriba, la familia de la UIT-T: BPON (1998), GPON (2003), XG-PON (2010), NG-PON2 (2015), XGS-PON (2016) y 50G-PON (2021). En el de abajo, la familia del IEEE: EPON (2004), 10G-EPON (2009) y 25G/50G-EPON (2020). Entre los dos, el acuerdo de la industria 25GS-PON (2020). El tamaño de cada caja crece con su velocidad de bajada. Las fechas son las de aprobación de la primera versión de cada norma; en la red, cada una llega años después.</figcaption></figure></section>
+<section><h2>EPON y 10G-EPON, la familia del IEEE, en una línea</h2><div class="prose"><p>La otra familia la escribe el <b>IEEE</b> (<i>Institute of Electrical and Electronics Engineers</i>, Instituto de Ingenieros Eléctricos y Electrónicos), el mismo que escribe <b>Ethernet</b>: <b>EPON</b> (<i>Ethernet PON</i>, PON Ethernet; IEEE 802.3ah, 2004, 1 Gbps simétrico, muy popular en Asia), <b>10G-EPON</b> (IEEE 802.3av, 2009) y <b>25G/50G-EPON</b> (IEEE 802.3ca, 2020) llevan tramas Ethernet de punta a punta y <b>no son compatibles con la familia de la UIT-T</b>: una ONT EPON no funciona en un puerto GPON, aunque los dos usen 1490 y 1310 nm, porque arman las tramas y reparten los turnos de otra manera. Este curso sigue la familia de la UIT-T, que es la que domina en la región.</p></div></section>
+<section><h2>Cada variante con su par de longitudes de onda</h2><div class="prose"><p>Si hay que retener una sola tabla de este capítulo, es esta. Cada variante tiene su par de colores: uno para bajar y otro para subir. Los números son los centros de cada banda, en nanómetros:</p><div class="tbl"><table><thead><tr><th>Variante</th><th>Norma</th><th>Año</th><th>Bajada (Gbps)</th><th>Subida (Gbps)</th><th>Color de bajada</th><th>Color de subida</th></tr></thead><tbody><tr><td>EPON</td><td>IEEE 802.3ah</td><td>2004</td><td>1</td><td>1</td><td>1490</td><td>1310</td></tr><tr><td>GPON</td><td>UIT-T G.984</td><td>2003</td><td>2,5</td><td>1,25</td><td>1490</td><td>1310</td></tr><tr><td>10G-EPON</td><td>IEEE 802.3av</td><td>2009</td><td>10</td><td>10 o 1</td><td>1577</td><td>1270 (o 1310)</td></tr><tr><td>XG-PON</td><td>UIT-T G.987</td><td>2010</td><td>10</td><td>2,5</td><td>1577</td><td>1270</td></tr><tr><td>XGS-PON</td><td>UIT-T G.9807.1</td><td>2016</td><td>10</td><td>10</td><td>1577</td><td>1270</td></tr><tr><td>NG-PON2</td><td>UIT-T G.989</td><td>2015</td><td>4 a 8 × 10</td><td>4 a 8 × 10</td><td>1596 a 1603</td><td>1524 a 1544</td></tr><tr><td>25GS-PON</td><td>acuerdo MSA</td><td>2020</td><td>25</td><td>10 o 25</td><td>1358</td><td>1270 o 1300</td></tr><tr><td>50G-PON</td><td>UIT-T G.9804</td><td>2021</td><td>50</td><td>12,5, 25 o 50</td><td>1342</td><td>1270 o 1300</td></tr></tbody></table></div><p>Dos lecturas rápidas. La primera: <b>las variantes que comparten colores no pueden viajar juntas por la misma fibra</b>, salvo que la norma las haya pensado para turnarse (XG-PON y XGS-PON). GPON y EPON usan los mismos colores, así que no conviven. La segunda: <b>las variantes con colores distintos sí pueden convivir</b>, separadas por filtros. Por eso GPON (1490/1310) y XGS-PON (1577/1270) son la pareja más común en los operadores que están migrando.</p><p>Para que la convivencia sea posible desde el primer día, la UIT-T reservó en la norma <b>G.984.5</b> unas bandas «de mejora» (<i>enhancement bands</i>) para generaciones futuras, y pide que las ONT GPON lleven un filtro que bloquee los colores que no son suyos. También angostó la subida de GPON: además de la banda original de 1260 a 1360 nm, definió una <b>banda reducida</b> de 1290 a 1330 nm, que deja libre el tramo de 1260 a 1280 para la subida de XGS-PON. La mayoría de las ONT GPON actuales ya suben en esa banda reducida. Una de esas bandas, alrededor de 1550 nm, la usan algunos operadores para llevar televisión en la misma fibra.</p></div><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:640px" role="img" aria-label="Regla de longitudes de onda de 1260 a 1620 nanómetros con las bandas O, E, S, C y L. GPON baja en 1480 a 1500 nm y sube en 1290 a 1330 nm, la banda reducida, dentro de su banda original de 1260 a 1360. XGS-PON baja en 1575 a 1581 y sube en 1260 a 1280. 50G-PON baja en 1340 a 1344 y sube en 1260 a 1280 o en 1290 a 1310. NG-PON2 baja en 1596 a 1603 y sube en 1524 a 1544. La televisión por la fibra usa 1550 a 1560. Las bandas de bajada van en naranja y las de subida en verde">
+<rect x="130" y="20" width="220" height="26" class="caja"/><text x="240" y="38" text-anchor="middle" class="t t-b t-m">O</text>
+<rect x="350" y="20" width="220" height="26" class="caja" style="fill:var(--grid)"/><text x="460" y="38" text-anchor="middle" class="t t-b t-m">E</text>
+<rect x="570" y="20" width="154" height="26" class="caja"/><text x="647" y="38" text-anchor="middle" class="t t-b t-m">S</text>
+<rect x="724" y="20" width="77" height="26" class="caja" style="fill:var(--grid)"/><text x="762.5" y="38" text-anchor="middle" class="t t-b t-m">C</text>
+<rect x="801" y="20" width="121" height="26" class="caja"/><text x="861.5" y="38" text-anchor="middle" class="t t-b t-m">L</text>
+<text x="20" y="38" class="t t-m">banda</text>
+<line x1="130" y1="54" x2="130" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="218" y1="54" x2="218" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="306" y1="54" x2="306" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="394" y1="54" x2="394" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="482" y1="54" x2="482" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="570" y1="54" x2="570" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="658" y1="54" x2="658" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="746" y1="54" x2="746" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="834" y1="54" x2="834" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="922" y1="54" x2="922" y2="400" class="vida" style="stroke-opacity:.6"/>
+<line x1="130" y1="404" x2="130" y2="414" class="ln"/><text x="130" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1260</text>
+<line x1="218" y1="404" x2="218" y2="414" class="ln"/><text x="218" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1300</text>
+<line x1="306" y1="404" x2="306" y2="414" class="ln"/><text x="306" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1340</text>
+<line x1="394" y1="404" x2="394" y2="414" class="ln"/><text x="394" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1380</text>
+<line x1="482" y1="404" x2="482" y2="414" class="ln"/><text x="482" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1420</text>
+<line x1="570" y1="404" x2="570" y2="414" class="ln"/><text x="570" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1460</text>
+<line x1="658" y1="404" x2="658" y2="414" class="ln"/><text x="658" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1500</text>
+<line x1="746" y1="404" x2="746" y2="414" class="ln"/><text x="746" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1540</text>
+<line x1="834" y1="404" x2="834" y2="414" class="ln"/><text x="834" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1580</text>
+<line x1="922" y1="404" x2="922" y2="414" class="ln"/><text x="922" y="432" text-anchor="middle" class="t t-m" style="font-size:12px">1620</text>
+<line x1="130" y1="404" x2="922" y2="404" class="ln"/>
+<text x="526" y="456" text-anchor="middle" class="t t-m" style="font-size:12px">longitud de onda (nm) · a la izquierda, casi todos los colores de subida; a la derecha, los de bajada</text>
+<text x="20" y="102" class="t t-b">GPON</text>
+<text x="20" y="172" class="t t-b">XGS-PON</text>
+<text x="20" y="242" class="t t-b">50G-PON</text>
+<text x="20" y="312" class="t t-b">NG-PON2</text>
+<text x="20" y="382" class="t t-b">TV</text>
+<rect x="130" y="86" width="220" height="22" rx="3" class="c-enl" style="stroke-dasharray:4 3;fill-opacity:.25"/>
+<rect x="196" y="86" width="88" height="22" rx="3" class="c-enl"/><text x="240" y="80" text-anchor="middle" class="t t-b" style="font-size:12px">1310 (reducida)</text>
+<text x="240" y="126" text-anchor="middle" class="t t-m" style="font-size:12px">banda original 1260–1360</text>
+<rect x="614" y="86" width="44" height="22" rx="3" class="c-fis"/><text x="636" y="80" text-anchor="middle" class="t t-b" style="font-size:12px">1490</text>
+<rect x="130" y="156" width="44" height="22" rx="3" class="c-enl"/><text x="130" y="150" text-anchor="start" class="t t-b" style="font-size:12px">1270</text>
+<rect x="823" y="156" width="13.2" height="22" rx="3" class="c-fis"/><text x="829.6" y="150" text-anchor="middle" class="t t-b" style="font-size:12px">1577</text>
+<rect x="130" y="226" width="44" height="22" rx="3" class="c-enl" style="stroke-dasharray:4 3;fill-opacity:.25"/><text x="130" y="220" text-anchor="start" class="t t-b" style="font-size:12px">1270</text>
+<rect x="196" y="226" width="44" height="22" rx="3" class="c-enl" style="stroke-dasharray:4 3;fill-opacity:.25"/><text x="200" y="220" text-anchor="start" class="t t-b" style="font-size:12px">o 1300</text>
+<rect x="306" y="226" width="8.8" height="22" rx="3" class="c-fis"/><text x="310.4" y="220" text-anchor="middle" class="t t-b" style="font-size:12px">1342</text>
+<rect x="710.8" y="296" width="44" height="22" rx="3" class="c-enl"/><text x="732.8" y="290" text-anchor="middle" class="t t-b" style="font-size:12px">1524–1544</text>
+<rect x="869.2" y="296" width="15.4" height="22" rx="3" class="c-fis"/><text x="876.9" y="290" text-anchor="middle" class="t t-b" style="font-size:12px">1596–1603</text>
+<rect x="768" y="366" width="22" height="22" rx="3" class="c-fis"/><text x="779" y="360" text-anchor="middle" class="t t-b" style="font-size:12px">1550–1560 (video)</text>
+<rect x="660" y="80" width="14" height="14" rx="2" class="c-fis"/><text x="680" y="92" class="t" style="font-size:12px">bajada</text>
+<rect x="750" y="80" width="14" height="14" rx="2" class="c-enl"/><text x="770" y="92" class="t" style="font-size:12px">subida</text>
+<rect x="660" y="104" width="14" height="14" rx="2" class="c-enl" style="stroke-dasharray:4 3;fill-opacity:.25"/><text x="680" y="116" class="t" style="font-size:12px">opción, o banda amplia</text>
+</svg></div><figcaption><b>Los colores de la familia PON.</b> Una regla de longitudes de onda de 1260 a 1620 nm, de izquierda a derecha. Cada variante ocupa sus bandas: en naranja, las de bajada; en verde, las de subida. Arriba, GPON (1490 y 1310, con su subida en la banda reducida y, punteada, la banda original) y XGS-PON (1577 y 1270), la pareja más común. En el medio, 50G-PON (1342, con subida en 1270 o 1300) y NG-PON2 (1596 a 1603 y 1524 a 1544). Abajo, la banda de 1550 nm que algunos usan para televisión. Donde dos bandas se superponen, esas variantes no pueden compartir la fibra.</figcaption></figure><div class="prose"><p>Ahora compáralas tú. Fíjate en qué pares de colores se pisan.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Comparador de variantes</h3></div><p class="hint">Elige dos variantes y míralas lado a lado: velocidad de bajada y de subida, colores de luz, división máxima, alcance y año. En la regla de colores verás si sus bandas se pisan o si pueden viajar juntas por la misma fibra.</p><style>
+[id="02-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-1"] svg .gp2a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="02-lab-1"] svg .gp2a-s{fill:var(--muted);font-size:12px}
+[id="02-lab-1"] svg .gp2a-eje{stroke:var(--line);stroke-width:1}
+[id="02-lab-1"] svg .gp2a-baj{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4}
+[id="02-lab-1"] svg .gp2a-sub{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4}
+[id="02-lab-1"] svg .gp2a-amp{fill:none;stroke:var(--c-enl);stroke-width:1.2;stroke-dasharray:4 3}
+[id="02-lab-1"] svg .gp2a-choque{fill:var(--warm);opacity:.55}
+[id="02-lab-1"] .gp2a-tabla{overflow-x:auto}
+[id="02-lab-1"] .gp2a-tabla table{font-size:.9rem}
+[id="02-lab-1"] .gp2a-tabla td:first-child{color:var(--muted);font-family:var(--f-display);font-size:.84rem;white-space:nowrap}
+[id="02-lab-1"] .gp2a-tabla td.gp2a-dif{font-weight:700;color:var(--accent)}
+</style>
+<div class="opciones">
+  <label>Variante A
+    <select id="gp2a-a" aria-label="Primera variante"></select></label>
+  <label>Variante B
+    <select id="gp2a-b" aria-label="Segunda variante"></select></label>
+</div>
+<div class="gp2a-tabla"><table id="gp2a-tab"></table></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp2a-svg" viewBox="0 0 640 210" role="img" aria-label="Regla de colores de 1260 a 1620 nanómetros con las bandas de bajada y de subida de las dos variantes elegidas; en rojo, las zonas donde se pisan"></svg></div>
+<div class="readout texto" id="gp2a-out" aria-live="polite"></div>
+<p class="hint">Colores en nanómetros (nm), como bandas. La división y el alcance son los habituales en la red; entre paréntesis, lo que admite el protocolo. Los valores salen de las normas públicas de la UIT-T, del IEEE y del acuerdo 25GS-PON.</p></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:640px" role="img" aria-label="Barras horizontales con la capacidad de un puerto de cada variante, en gigabits por segundo. GPON: 2,5 de bajada y 1,25 de subida. XG-PON: 10 y 2,5. XGS-PON: 10 y 10. 25GS-PON: 25 y 25. 50G-PON: 50 de bajada y hasta 50 de subida. A la derecha, la bajada repartida entre 64 casas si todas descargan a la vez: 39 Mbps en GPON, 156 en XG-PON y XGS-PON, 390 en 25GS-PON y 780 en 50G-PON">
+<rect x="170" y="20" width="14" height="14" rx="2" class="c-fis"/><text x="190" y="32" class="t">bajada</text>
+<rect x="260" y="20" width="14" height="14" rx="2" class="c-enl"/><text x="280" y="32" class="t">subida</text>
+<text x="840" y="32" text-anchor="middle" class="t t-b">Mbps por casa</text><text x="840" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">64 casas a la vez</text>
+<line x1="170" y1="62" x2="170" y2="410" class="vida"/><text x="170" y="430" text-anchor="middle" class="t t-m" style="font-size:12px">0</text>
+<line x1="282" y1="62" x2="282" y2="410" class="vida"/><text x="282" y="430" text-anchor="middle" class="t t-m" style="font-size:12px">10</text>
+<line x1="394" y1="62" x2="394" y2="410" class="vida"/><text x="394" y="430" text-anchor="middle" class="t t-m" style="font-size:12px">20</text>
+<line x1="506" y1="62" x2="506" y2="410" class="vida"/><text x="506" y="430" text-anchor="middle" class="t t-m" style="font-size:12px">30</text>
+<line x1="618" y1="62" x2="618" y2="410" class="vida"/><text x="618" y="430" text-anchor="middle" class="t t-m" style="font-size:12px">40</text>
+<line x1="730" y1="62" x2="730" y2="410" class="vida"/><text x="730" y="430" text-anchor="middle" class="t t-m" style="font-size:12px">50</text>
+<text x="450" y="452" text-anchor="middle" class="t t-m" style="font-size:12px">Gbps por puerto, compartidos por todas sus casas</text>
+<text x="20" y="98" class="t t-b">GPON</text>
+<rect x="170" y="76" width="28" height="18" rx="3" class="c-fis"/>
+<rect x="170" y="100" width="14" height="18" rx="3" class="c-enl"/>
+<text x="206" y="90" class="t t-b">2,5</text>
+<text x="192" y="114" class="t">1,25</text>
+<text x="840" y="104" text-anchor="middle" class="t t-b t-mono k-fis" style="font-size:16px">39</text>
+<text x="20" y="166" class="t t-b">XG-PON</text>
+<rect x="170" y="144" width="112" height="18" rx="3" class="c-fis"/>
+<rect x="170" y="168" width="28" height="18" rx="3" class="c-enl"/>
+<text x="290" y="158" class="t t-b">10</text>
+<text x="206" y="182" class="t">2,5</text>
+<text x="840" y="172" text-anchor="middle" class="t t-b t-mono k-fis" style="font-size:16px">156</text>
+<text x="20" y="234" class="t t-b">XGS-PON</text>
+<rect x="170" y="212" width="112" height="18" rx="3" class="c-fis"/>
+<rect x="170" y="236" width="112" height="18" rx="3" class="c-enl"/>
+<text x="290" y="226" class="t t-b">10</text>
+<text x="290" y="250" class="t">10</text>
+<text x="840" y="240" text-anchor="middle" class="t t-b t-mono k-fis" style="font-size:16px">156</text>
+<text x="20" y="302" class="t t-b">25GS-PON</text>
+<rect x="170" y="280" width="280" height="18" rx="3" class="c-fis"/>
+<rect x="170" y="304" width="280" height="18" rx="3" class="c-enl"/>
+<text x="458" y="294" class="t t-b">25</text>
+<text x="458" y="318" class="t">25 (o 10)</text>
+<text x="840" y="308" text-anchor="middle" class="t t-b t-mono k-fis" style="font-size:16px">390</text>
+<text x="20" y="370" class="t t-b">50G-PON</text>
+<rect x="170" y="348" width="560" height="18" rx="3" class="c-fis"/>
+<rect x="170" y="372" width="560" height="18" rx="3" class="c-enl"/>
+<text x="722" y="362" text-anchor="end" class="t t-b">50</text>
+<text x="722" y="386" text-anchor="end" class="t t-b">50 (o 12,5 y 25)</text>
+<text x="840" y="376" text-anchor="middle" class="t t-b t-mono k-fis" style="font-size:16px">780</text>
+<line x1="770" y1="62" x2="770" y2="410" class="ln"/>
+</svg></div><figcaption><b>Cuánta capacidad tiene un puerto de cada variante.</b> Barras horizontales, una pareja por variante: la de arriba es la bajada y la de abajo, la subida, en Gbps. De GPON a 50G-PON la bajada crece veinte veces; la subida, todavía más, porque las generaciones nuevas son simétricas. Debajo, la misma capacidad repartida entre las 64 casas de un puerto si todas descargaran a la vez: unos 39 Mbps en GPON, unos 156 en XGS-PON y unos 780 en 50G-PON.</figcaption></figure></section>
+<section><h2>Leer una hoja de datos sin perderse: velocidad, clase óptica y división</h2><div class="prose"><p>Compras recibe hojas de datos (<i>datasheets</i>) de OLT, de ONT y de los pequeños <b>módulos ópticos</b> (<i>optical transceivers</i>) que se enchufan en cada puerto de la OLT, del tamaño de un encendedor y con el láser y el receptor adentro, en un formato llamado <b>SFP</b> (<i>Small Form-factor Pluggable</i>, enchufable de formato pequeño). Están en inglés y llenas de números, pero para decidir casi siempre bastan seis renglones:</p><ol class="steps"><li><span><b>La norma</b> (<i>compliant with</i>): «ITU-T G.984.2» dice que es GPON; «G.9807.1», XGS-PON. Es lo primero que se mira, porque decide con qué se entiende.</span></li><li><span><b>Las velocidades</b> (<i>bit rate</i>): en un módulo de OLT GPON, 2,488 Gbps de transmisión y 1,244 de recepción. En el de una ONT, al revés.</span></li><li><span><b>Los colores</b> (<i>wavelength</i>): el transmisor de la OLT GPON en 1490 nm y su receptor en 1310 nm; el de la ONT, al revés.</span></li><li><span><b>La potencia de salida</b> (<i>launched power</i>, potencia emitida): cuánta luz pone el láser en la fibra, en <b>dBm</b>, una unidad de potencia que el capítulo 3 explica. Por ejemplo, de +1,5 a +5 dBm.</span></li><li><span><b>La sensibilidad y la sobrecarga</b> (<i>sensitivity</i>, <i>overload</i>): la luz mínima y la máxima con que el receptor funciona bien. Para una ONT GPON clase B+, de −27 a −8 dBm.</span></li><li><span><b>La clase óptica</b> (<i>class</i>): B+, C+ o una superior. Resume los dos renglones anteriores en una sola etiqueta: cuánta pérdida tolera el enlace completo.</span></li></ol><p>La <b>división</b> casi nunca aparece en la hoja de un módulo: sale de la clase. Con más tolerancia a la pérdida (C+ en lugar de B+), el mismo puerto puede alimentar un splitter más grande o una casa más lejana. El capítulo 6 hace esa cuenta para Las Acacias.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:640px" role="img" aria-label="Hoja de datos inventada de un módulo GPON de OLT, con sus renglones en inglés, y seis notas que señalan qué mirar: uno, la norma que cumple, ITU-T G.984.2; dos, las velocidades, 2,488 Gbps de transmisión y 1,244 de recepción; tres, los colores, transmite en 1490 nm y recibe en 1310 nm; cuatro, la potencia emitida, de +1,5 a +5 dBm; cinco, la sensibilidad y la sobrecarga del receptor, −28 y −8 dBm; seis, la clase óptica B+. En gris, renglones que para comprar se pueden saltar: alimentación, consumo, temperatura y conector">
+  <defs>
+    <marker id="gp25-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker>
+  </defs>
+  
+  <rect x="30" y="16" width="470" height="468" rx="8" class="caja"/>
+  <rect x="30" y="16" width="470" height="56" rx="8" class="d-oper"/>
+  <text x="50" y="42" class="t t-b">GPON OLT SFP Transceiver</text>
+  <text x="50" y="60" class="t" style="font-size:12px">Model GP-1490-B+ · datasheet (ejemplo inventado)</text>
+
+  <g class="t t-mono" style="font-size:12px">
+    <rect x="44" y="88" width="442" height="30" rx="4" class="c-fis" style="fill-opacity:.5"/>
+    <text x="54" y="108">Compliant with: ITU-T G.984.2, Class B+</text>
+    <rect x="44" y="128" width="442" height="30" rx="4" class="c-fis" style="fill-opacity:.5"/>
+    <text x="54" y="148">Bit rate: TX 2.488 Gbps / RX 1.244 Gbps</text>
+    <rect x="44" y="168" width="442" height="30" rx="4" class="c-fis" style="fill-opacity:.5"/>
+    <text x="54" y="188">Wavelength: TX 1490 nm / RX 1310 nm</text>
+    <rect x="44" y="208" width="442" height="30" rx="4" class="c-fis" style="fill-opacity:.5"/>
+    <text x="54" y="228">Mean launched power: +1.5 to +5 dBm</text>
+    <rect x="44" y="248" width="442" height="50" rx="4" class="c-fis" style="fill-opacity:.5"/>
+    <text x="54" y="268">Receiver sensitivity: -28 dBm</text>
+    <text x="54" y="288">Receiver overload: -8 dBm</text>
+    <rect x="44" y="308" width="442" height="30" rx="4" class="c-fis" style="fill-opacity:.5"/>
+    <text x="54" y="328">Optical budget: 13 to 28 dB (Class B+)</text>
+  </g>
+  <g class="t t-mono t-m" style="font-size:12px">
+    <text x="54" y="372">Supply voltage: 3.3 V</text>
+    <text x="54" y="396">Power consumption: &lt; 1.5 W</text>
+    <text x="54" y="420">Operating temperature: -5 to 70 °C</text>
+    <text x="54" y="444">Connector: SC/UPC</text>
+    <text x="54" y="468">Form factor: SFP, hot pluggable</text>
+  </g>
+
+  
+  <g class="ln" style="stroke:var(--accent);stroke-width:1.4">
+    <path d="M590 103H490" marker-end="url(#gp25-fl)"/>
+    <path d="M590 143H490" marker-end="url(#gp25-fl)"/>
+    <path d="M590 183H490" marker-end="url(#gp25-fl)"/>
+    <path d="M590 223H490" marker-end="url(#gp25-fl)"/>
+    <path d="M590 273H490" marker-end="url(#gp25-fl)"/>
+    <path d="M590 323H490" marker-end="url(#gp25-fl)"/>
+  </g>
+  <g class="t">
+    <text x="600" y="100" class="t-b">① La norma: con qué se entiende</text>
+    <text x="600" y="116" class="t-m" style="font-size:12px">G.984 es GPON; G.9807.1 sería XGS-PON</text>
+    <text x="600" y="140" class="t-b">② Las velocidades</text>
+    <text x="600" y="156" class="t-m" style="font-size:12px">en la ONT, al revés: recibe 2,488</text>
+    <text x="600" y="180" class="t-b">③ Los colores</text>
+    <text x="600" y="196" class="t-m" style="font-size:12px">baja en 1490 y sube en 1310 nm</text>
+    <text x="600" y="220" class="t-b">④ La luz que pone el láser</text>
+    <text x="600" y="236" class="t-m" style="font-size:12px">en dBm (capítulo 3)</text>
+    <text x="600" y="268" class="t-b">⑤ Lo mínimo y lo máximo</text>
+    <text x="600" y="284" class="t-m" style="font-size:12px">que el receptor oye bien</text>
+    <text x="600" y="320" class="t-b">⑥ La clase óptica</text>
+    <text x="600" y="336" class="t-m" style="font-size:12px">cuánta pérdida aguanta el enlace</text>
+  </g>
+  <text x="600" y="410" class="t t-m">En gris: datos que importan</text>
+  <text x="600" y="428" class="t t-m">para instalar, no para elegir.</text>
+</svg></div><figcaption><b>Una hoja de datos, renglón por renglón.</b> A la izquierda, la hoja de datos de un módulo GPON de OLT de ejemplo, inventado, con sus renglones en inglés. A la derecha, seis notas que señalan lo que hay que mirar: la norma, las velocidades, los colores, la potencia de salida, la sensibilidad y la sobrecarga del receptor, y la clase óptica. En gris, renglones que para comprar se pueden saltar, como el consumo o la temperatura.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee una hoja de datos real</h3></div><p>Abre la <a href="https://img-en.fs.com//file/datasheet/gsfp-43-20b-datasheet.pdf" target="_blank" rel="noopener">hoja de datos pública de un módulo GPON de OLT</a> de un fabricante del mercado (FS, uno entre muchos; se usa solo como ejemplo público). Es un PDF en inglés que se abre en el navegador.</p><ol class="steps"><li><span>En la primera página, busca la línea <i>Compliant with</i>: ¿qué norma cumple y para qué clases?</span></li><li><span>En la tabla <i>Optical Characteristics</i>, anota la longitud de onda del transmisor (<i>TX Central Wavelength</i>) y la del receptor (<i>Receive Wavelength</i>).</span></li><li><span>Anota la potencia emitida (<i>Mean Launched Power</i>) para la clase B+ y para la C+, y la sensibilidad del receptor (<i>Sensitivity</i>) para las mismas clases.</span></li><li><span>Resta: potencia mínima emitida menos sensibilidad. Ese número es cuánta pérdida aguanta el enlace hacia ese receptor.</span></li></ol><p><b>Qué observar:</b> el transmisor está en 1490 nm y el receptor en 1310 nm, como dice la norma GPON para la OLT. La clase C+ emite más luz que la B+ (de +3 a +7 dBm contra +1,5 a +5) y su receptor oye luz más débil; por eso tolera más pérdida. La hoja de una ONT GPON tendría los colores al revés. Fíjate también en que el mismo módulo se ofrece para varias clases: la clase no es una tecnología distinta, sino una garantía de cuánta luz pone y cuánta necesita.</p></div><div class="prose"><h3>¿Funciona esta ONT aquí?</h3><p>Volvamos al cliente que compró su propia ONT «de fibra» en una tienda en línea. La OLT de su zona tiene puertos GPON; la ONT que compró era EPON. Por fuera se ven iguales: la misma caja, el mismo conector verde, incluso los mismos colores de luz. Por dentro hablan idiomas distintos, y la OLT nunca la va a reconocer.</p><p>La compatibilidad tiene dos niveles:</p><ol class="steps"><li><span><b>La luz y las tramas.</b> La ONT tiene que transmitir y recibir en los colores del puerto y armar las tramas con la misma norma. Una ONT GPON no funciona en un puerto XGS-PON, ni al revés: otro color, otra velocidad, otra norma. Una ONT EPON no funciona en un puerto GPON aunque use los mismos colores.</span></li><li><span><b>La configuración.</b> Aunque la luz y las tramas coincidan, la OLT tiene que poder configurar la ONT. Con equipos de marcas distintas, eso a veces queda a medias. Es un tema del curso <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a>, donde se explica la interfaz de gestión que usan.</span></li></ol><p>Hay una excepción útil: los <b>puertos combo</b> (<i>combo PON</i>), que traen en el mismo módulo un láser GPON y uno XGS-PON con su combinador. A un puerto combo se le pueden conectar ONT de las dos generaciones a la vez. Cómo se configuran es del curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>; por qué funcionan, del capítulo 10.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Funciona esta ONT aquí?</h3></div><p class="hint">Elige una ONT y un puerto de OLT de distintas variantes y mira si se entienden: si coinciden los colores, si coincide la norma y qué pasaría en la instalación. Marca «ONT de otra marca que la OLT» para ver el segundo nivel de compatibilidad. La tabla de abajo resume todas las combinaciones.</p><style>
+[id="02-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-2"] svg .gp2b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="02-lab-2"] svg .gp2b-s{fill:var(--muted);font-size:12px}
+[id="02-lab-2"] svg .gp2b-olt{fill:var(--d-oper-s);stroke:var(--d-oper);stroke-width:1.5}
+[id="02-lab-2"] svg .gp2b-ont{fill:var(--d-casa-s);stroke:var(--d-casa);stroke-width:1.5}
+[id="02-lab-2"] svg .gp2b-baj{stroke:var(--c-fis);stroke-width:3;fill:none}
+[id="02-lab-2"] svg .gp2b-sub{stroke:var(--c-enl);stroke-width:3;fill:none;stroke-dasharray:7 4}
+[id="02-lab-2"] svg .gp2b-kb{fill:var(--c-fis);font-size:12px;font-weight:700}
+[id="02-lab-2"] svg .gp2b-ks{fill:var(--c-enl);font-size:12px;font-weight:700}
+[id="02-lab-2"] svg .gp2b-ok{fill:var(--good);font-size:13px;font-weight:700}
+[id="02-lab-2"] svg .gp2b-no{fill:var(--warm);font-size:13px;font-weight:700}
+[id="02-lab-2"] svg .gp2b-cruz{stroke:var(--warm);stroke-width:3}
+[id="02-lab-2"] .gp2b-mat{overflow-x:auto}
+[id="02-lab-2"] .gp2b-mat table{font-size:.84rem;min-width:520px}
+[id="02-lab-2"] .gp2b-mat td,[id="02-lab-2"] .gp2b-mat th{text-align:center;padding:6px}
+[id="02-lab-2"] .gp2b-mat td:first-child{text-align:left;font-family:var(--f-display);font-weight:600}
+[id="02-lab-2"] .gp2b-mat td.gp2b-si{color:var(--good);font-weight:700}
+[id="02-lab-2"] .gp2b-mat td.gp2b-nn{color:var(--warm)}
+[id="02-lab-2"] .gp2b-mat td.gp2b-sel{outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft)}
+</style>
+<div class="opciones">
+  <label>ONT que llega a la casa
+    <select id="gp2b-ont" aria-label="Tipo de ONT"></select></label>
+  <label>Puerto de la OLT
+    <select id="gp2b-pto" aria-label="Tipo de puerto de la OLT"></select></label>
+  <label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="gp2b-marca"> ONT de otra marca que la OLT</label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp2b-svg" viewBox="0 0 640 220" role="img" aria-label="El puerto de la OLT a la izquierda y la ONT a la derecha, unidos por la fibra, con los colores de bajada y de subida que usa cada uno y si coinciden"></svg></div>
+<div class="readout texto" id="gp2b-out" aria-live="polite"></div>
+<div class="gp2b-mat"><table id="gp2b-tab" aria-label="Qué ONT funciona en qué puerto"></table></div>
+<p class="hint">La tabla resume todas las combinaciones con ONT y OLT de la misma marca: ✓ funciona, ✗ no. Un puerto combo lleva en el mismo módulo un láser GPON y uno XGS-PON con su combinador. Los puertos 10G-EPON suelen ser de doble velocidad y atienden también ONT EPON.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región compraba sus ONT por precio, y en una licitación ganó un modelo que la hoja de datos describía como «compatible con GPON». Llegaron los primeros miles, y en la central de pruebas funcionaban; en la calle, una parte no pasaba de «no autorizada». La hoja decía GPON, pero la ONT venía con una configuración que solo entendía bien la OLT de su misma marca. La solución fue doble: pedir al fabricante una versión de firmware certificada contra las OLT del operador y agregar a cada licitación una prueba de compatibilidad con los equipos reales antes de comprar. La lección: la norma garantiza que la luz y las tramas se entiendan; la configuración hay que probarla.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la regla que ordena todo lo que sigue: <b>el estándar fija la velocidad, los colores de luz y las reglas del turno; el fabricante solo puede elegir dentro de ellas</b>. Por eso una ONT de una variante no sirve en otra, y por eso la calle de hoy sirve para las generaciones de mañana.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué organismo escribe las normas GPON y XGS-PON, y en qué serie de recomendaciones están?</summary><p>La UIT-T, el sector de normalización de la Unión Internacional de Telecomunicaciones, en la serie G (G.984 para GPON, G.9807.1 para XGS-PON), a cargo de la Comisión de Estudio 15.</p></details><details><summary>¿Qué velocidades tiene un puerto GPON y uno XGS-PON?</summary><p>GPON, unos 2,5 Gbps de bajada y 1,25 de subida; XGS-PON, unos 10 Gbps en cada sentido. En los dos casos es capacidad compartida entre las casas del puerto.</p></details><details><summary>¿Por qué GPON y XGS-PON pueden viajar por la misma fibra y GPON y EPON no?</summary><p>Porque GPON (1490/1310 nm) y XGS-PON (1577/1270 nm) usan colores distintos que se separan con filtros, mientras que GPON y EPON usan los mismos colores.</p></details><details><summary>Una ONT XGS-PON llega a una casa conectada a un puerto GPON. ¿Funciona?</summary><p>No: transmite y recibe en otros colores y a otra velocidad. Hace falta un puerto XGS-PON o un puerto combo.</p></details><details><summary>En una hoja de datos de un módulo de OLT GPON, ¿en qué longitud de onda transmite y en cuál recibe?</summary><p>Transmite en 1490 nm (bajada) y recibe en 1310 nm (subida).</p></details><details><summary>¿Qué dice la clase óptica de un equipo?</summary><p>Cuánta pérdida de luz tolera el enlace completo, según la luz que pone el transmisor y la mínima que necesita el receptor. En GPON, B+ tolera hasta 28 dB y C+, hasta 32.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué la velocidad de GPON es 2,48832 Gbps y no un número redondo?<small>Pista: busca «STM-16 SDH 2488,32 Mbit/s».</small></li><li>¿Qué es un MSA en la industria de los componentes ópticos, y qué otros MSA conoces además del de 25GS-PON?<small>Pista: busca «multi-source agreement SFP».</small></li><li>¿Cómo vota un país en la UIT y quién representa al tuyo?<small>Pista: busca «miembros de la UIT-T» y el nombre del regulador de telecomunicaciones de tu país.</small></li><li>¿Cómo se sintoniza un láser para que cambie de color, como en las ONT de NG-PON2?<small>Pista: busca «tunable laser DBR thermal tuning».</small></li><li>¿Qué es el programa de certificación de interoperabilidad del Broadband Forum para ONT GPON y XGS-PON?<small>Pista: busca «Broadband Forum BBF.247».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro, capítulo 18 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.itu.int/en/ITU-T/studygroups/2017-2020/15/Documents/flyers/Flyer_ITU-T_PON_Overview.pdf" target="_blank" rel="noopener">Panorama de las PON de la UIT-T (Comisión de Estudio 15, inglés) <small>referencia</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.1" target="_blank" rel="noopener">Recomendación UIT-T G.984.1: GPON, características generales <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.9807.1" target="_blank" rel="noopener">Recomendación UIT-T G.9807.1: XGS-PON <small>norma</small></a><a class="vid" href="https://www.itu.int/en/ITU-T/studygroups/2017-2020/15/Documents/flyers/Flyer_ITU-T_G.9804.pdf" target="_blank" rel="noopener">G.9804, las PON de mayor velocidad: hoja de resumen de la UIT-T (inglés) <small>referencia</small></a><a class="vid" href="https://www.ieee802.org/3/ca/" target="_blank" rel="noopener">IEEE 802.3ca, el grupo de 25G y 50G-EPON (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const V={
+    gpon:{n:'GPON',norma:'UIT-T G.984',ano:2003,bd:'2,5',bu:'1,25',dn:[[1480,1500]],up:[[1290,1330]],amp:[1260,1360],cd:'1490',cu:'1310',div:'1:64 (hasta 1:128)',alc:'20 km',fam:'UIT-T'},
+    xgpon:{n:'XG-PON',norma:'UIT-T G.987',ano:2010,bd:'10',bu:'2,5',dn:[[1575,1581]],up:[[1260,1280]],cd:'1577',cu:'1270',div:'1:64 (hasta 1:256)',alc:'20 km (hasta 40)',fam:'UIT-T'},
+    xgspon:{n:'XGS-PON',norma:'UIT-T G.9807.1',ano:2016,bd:'10',bu:'10',dn:[[1575,1581]],up:[[1260,1280]],cd:'1577',cu:'1270',div:'1:64 (hasta 1:256)',alc:'20 km (hasta 40)',fam:'UIT-T'},
+    ngpon2:{n:'NG-PON2',norma:'UIT-T G.989',ano:2015,bd:'4 a 8 × 10',bu:'4 a 8 × 10',dn:[[1596,1603]],up:[[1524,1544]],cd:'1596 a 1603',cu:'1524 a 1544',div:'1:64 (hasta 1:256)',alc:'20 a 40 km',fam:'UIT-T'},
+    g50:{n:'50G-PON',norma:'UIT-T G.9804',ano:2021,bd:'50',bu:'12,5, 25 o 50',dn:[[1340,1344]],ops:[[[1260,1280]],[[1290,1310]]],opn:['1270','1300'],cd:'1342',cu:'1270 o 1300',div:'1:64 (hasta 1:256)',alc:'20 km',fam:'UIT-T'},
+    g25:{n:'25GS-PON',norma:'acuerdo MSA',ano:2020,bd:'25',bu:'10 o 25',dn:[[1356,1360]],ops:[[[1260,1280]],[[1290,1310]]],opn:['1270','1300'],cd:'1358',cu:'1270 o 1300',div:'1:32 a 1:64',alc:'20 km',fam:'industria'},
+    epon:{n:'EPON',norma:'IEEE 802.3ah',ano:2004,bd:'1',bu:'1',dn:[[1480,1500]],up:[[1260,1360]],cd:'1490',cu:'1310',div:'1:16 a 1:32',alc:'10 a 20 km',fam:'IEEE'},
+    e10:{n:'10G-EPON',norma:'IEEE 802.3av',ano:2009,bd:'10',bu:'10 o 1',dn:[[1575,1580]],up:[[1260,1280]],cd:'1577',cu:'1270',div:'1:32',alc:'20 km',fam:'IEEE'}
+  };
+  const orden=['gpon','xgpon','xgspon','ngpon2','g25','g50','epon','e10'];
+  const opts=orden.map(k=>'<option value="'+k+'">'+V[k].n+'</option>').join('');
+  $('#gp2a-a').innerHTML=opts;$('#gp2a-b').innerHTML=opts;
+  $('#gp2a-a').value='gpon';$('#gp2a-b').value='xgspon';
+  const ov=(p,q)=>Math.max(p[0],q[0])<Math.min(p[1],q[1]);
+  const bandas=(v,o)=>v.dn.concat(v.up||v.ops[o]);
+  function choques(a,oa,b,ob){const r=[];bandas(a,oa).forEach(p=>bandas(b,ob).forEach(q=>{if(ov(p,q))r.push([Math.max(p[0],q[0]),Math.min(p[1],q[1])]);}));return r;}
+  function mejor(a,b){
+    const na=a.ops?2:1, nb=b.ops?2:1;let best=null;
+    for(let i=0;i<na;i++)for(let j=0;j<nb;j++){const c=choques(a,i,b,j);if(!best||c.length<best.c.length)best={i,j,c};}
+    return best;
+  }
+  const X=l=>100+(l-1260)*1.42;
+  function calc(){
+    const ka=$('#gp2a-a').value, kb=$('#gp2a-b').value, a=V[ka], b=V[kb];
+    const filas=[['Norma','norma'],['Año','ano'],['Bajada (Gbps)','bd'],['Subida (Gbps)','bu'],['Color de bajada (nm)','cd'],['Color de subida (nm)','cu'],['División','div'],['Alcance','alc'],['Familia','fam']];
+    $('#gp2a-tab').innerHTML='<tr><th></th><th>'+a.n+'</th><th>'+b.n+'</th></tr>'+filas.map(f=>{const d=String(a[f[1]])!==String(b[f[1]]);return '<tr><td>'+f[0]+'</td><td'+(d?' class="gp2a-dif"':'')+'>'+a[f[1]]+'</td><td'+(d?' class="gp2a-dif"':'')+'>'+b[f[1]]+'</td></tr>';}).join('');
+    const m=mejor(a,b);
+    let h='';
+    for(let l=1260;l<=1620;l+=40){h+='<line x1="'+X(l)+'" y1="24" x2="'+X(l)+'" y2="170" class="gp2a-eje" style="stroke-dasharray:2 4"/><text x="'+X(l)+'" y="188" text-anchor="middle" class="gp2a-s">'+l+'</text>';}
+    h+='<text x="'+X(1440)+'" y="205" text-anchor="middle" class="gp2a-s">longitud de onda (nm)</text>';
+    const fila=(v,o,y)=>{let s='<text x="8" y="'+(y+17)+'" class="gp2a-t">'+v.n+'</text>';
+      if(v.amp)s+='<rect x="'+X(v.amp[0])+'" y="'+y+'" width="'+(X(v.amp[1])-X(v.amp[0]))+'" height="24" rx="3" class="gp2a-amp"/>';
+      if(v.ops)v.ops.forEach((op,i)=>{if(i!==o)op.forEach(p=>{s+='<rect x="'+X(p[0])+'" y="'+y+'" width="'+Math.max(X(p[1])-X(p[0]),6)+'" height="24" rx="3" class="gp2a-amp"/>';});});
+      v.dn.forEach(p=>{s+='<rect x="'+X(p[0])+'" y="'+y+'" width="'+Math.max(X(p[1])-X(p[0]),6)+'" height="24" rx="3" class="gp2a-baj"/>';});
+      (v.up||v.ops[o]).forEach(p=>{s+='<rect x="'+X(p[0])+'" y="'+y+'" width="'+Math.max(X(p[1])-X(p[0]),6)+'" height="24" rx="3" class="gp2a-sub"/>';});
+      return s;};
+    h+=fila(a,m.i,40)+fila(b,m.j,110);
+    m.c.forEach(c=>{h+='<rect x="'+(X(c[0])-2)+'" y="34" width="'+Math.max(X(c[1])-X(c[0]),3)+4+'" height="106" class="gp2a-choque"/>';});
+    h+='<text x="'+X(1440)+'" y="90" text-anchor="middle" class="gp2a-s">'+(m.c.length?'en rojo: colores que se pisan':'ningún color se pisa')+'</text>';
+    $('#gp2a-svg').innerHTML=h;
+    let r;
+    const par=[ka,kb].sort().join('+');
+    if(ka===kb) r='<span class="big">Es la misma variante.</span><span>Elige otra en B para compararlas.</span>';
+    else if(par==='xgpon+xgspon') r='<span class="ok">Usan los mismos colores, pero la norma las pensó para turnarse.</span><span>Un puerto XGS-PON puede atender ONT XG-PON y XGS-PON a la vez: en la bajada todas leen la misma luz de 1577 nm, y en la subida la OLT les da turnos, a cada una a su velocidad.</span>';
+    else if(par==='e10+epon') r='<span class="ok">Conviven por diseño (IEEE 802.3av).</span><span>En la bajada usan colores distintos (1490 y 1577 nm); en la subida se pisan, pero la OLT les da turnos, igual que a dos ONT del mismo tipo.</span>';
+    else if(!m.c.length){
+      let extra='';
+      const xs=[];if(a.ops)xs.push(a.opn[m.i]+' nm para '+a.n);if(b.ops)xs.push(b.opn[m.j]+' nm para '+b.n);
+      if(xs.length)extra=', con la subida en '+xs.join(' y ');
+      const g=(ka==='gpon'||kb==='gpon')&&((a.up||a.ops[m.i])[0][0]===1260||(b.up||b.ops[m.j])[0][0]===1260)?'<span>Con una condición: las ONT GPON tienen que subir en la banda reducida de 1290 a 1330 nm que pide la G.984.5 (la línea punteada es la banda original, más ancha). La mayoría de las ONT actuales ya la usan.</span>':'';
+      r='<span class="ok">Pueden viajar juntas por la misma fibra'+extra+'.</span><span>Sus colores no se pisan: un filtro en cada punta separa la luz de cada una. Es lo que permite sumar una generación sin tocar la calle (capítulo 10).</span>'+g;
+    } else {
+      r='<span class="warn">No pueden compartir la fibra: sus colores se pisan.</span><span>'+m.c.map(c=>c[0]+' a '+c[1]+' nm').join(' y ')+'. Si las dos se encendieran en la misma fibra, cada receptor vería luz de la otra y no entendería ninguna.</span>';
+      if(a.fam!==b.fam&&(a.cd===b.cd)) r+='<span>Usan los mismos colores, pero arman las tramas y reparten los turnos de otra manera: tampoco se entenderían en el mismo puerto.</span>';
+    }
+    $('#gp2a-out').innerHTML=r;
+  }
+  $('#gp2a-a').addEventListener('change',calc);$('#gp2a-b').addEventListener('change',calc);
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ONT={gpon:{n:'GPON',d:'1490',u:'1310',f:'G.984'},xgpon:{n:'XG-PON',d:'1577',u:'1270',f:'G.987'},xgspon:{n:'XGS-PON',d:'1577',u:'1270',f:'G.9807.1'},epon:{n:'EPON',d:'1490',u:'1310',f:'802.3ah'},e10:{n:'10G-EPON',d:'1577',u:'1270',f:'802.3av'}};
+  const PTO={gpon:{n:'GPON',d:['1490'],u:['1310'],acepta:['gpon']},
+    xgspon:{n:'XGS-PON',d:['1577'],u:['1270'],acepta:['xgspon','xgpon']},
+    combo:{n:'Combo GPON + XGS-PON',d:['1490','1577'],u:['1310','1270'],acepta:['gpon','xgspon','xgpon']},
+    epon:{n:'EPON',d:['1490'],u:['1310'],acepta:['epon']},
+    e10:{n:'10G-EPON (doble velocidad)',d:['1490','1577'],u:['1310','1270'],acepta:['e10','epon']}};
+  const ko=Object.keys(ONT), kp=Object.keys(PTO);
+  $('#gp2b-ont').innerHTML=ko.map(k=>'<option value="'+k+'">'+ONT[k].n+'</option>').join('');
+  $('#gp2b-pto').innerHTML=kp.map(k=>'<option value="'+k+'">'+PTO[k].n+'</option>').join('');
+  $('#gp2b-ont').value='epon';$('#gp2b-pto').value='gpon';
+  function eval_(o,p){const a=ONT[o],b=PTO[p];const luz=b.d.includes(a.d)&&b.u.includes(a.u);const norma=b.acepta.includes(o);return {luz,norma};}
+  function calc(){
+    const o=$('#gp2b-ont').value,p=$('#gp2b-pto').value,otra=$('#gp2b-marca').checked,a=ONT[o],b=PTO[p],e=eval_(o,p);
+    let h='<rect x="16" y="40" width="150" height="120" rx="10" class="gp2b-olt"/><text x="91" y="70" text-anchor="middle" class="gp2b-t">Puerto OLT</text><text x="91" y="90" text-anchor="middle" class="gp2b-s">'+b.n.replace(' (doble velocidad)','')+'</text>';
+    h+='<rect x="474" y="40" width="150" height="120" rx="10" class="gp2b-ont"/><text x="549" y="70" text-anchor="middle" class="gp2b-t">ONT</text><text x="549" y="90" text-anchor="middle" class="gp2b-s">'+a.n+' ('+a.f+')</text>';
+    h+='<text x="91" y="118" text-anchor="middle" class="gp2b-kb">emite '+b.d.join(' y ')+'</text><text x="91" y="138" text-anchor="middle" class="gp2b-ks">oye '+b.u.join(' y ')+'</text>';
+    h+='<text x="549" y="118" text-anchor="middle" class="gp2b-kb">oye '+a.d+'</text><text x="549" y="138" text-anchor="middle" class="gp2b-ks">emite '+a.u+'</text>';
+    const okD=b.d.includes(a.d), okU=b.u.includes(a.u);
+    h+='<path d="M166 80H474" class="gp2b-baj"/><text x="320" y="72" text-anchor="middle" class="gp2b-kb">bajada '+(okD?a.d+' nm: coincide':'la ONT no oye '+b.d.join(' ni ')+' nm')+'</text>';
+    h+='<path d="M474 124H166" class="gp2b-sub"/><text x="320" y="148" text-anchor="middle" class="gp2b-ks">subida '+(okU?a.u+' nm: coincide':a.u+' nm: la OLT no la oye')+'</text>';
+    if(!okD)h+='<path d="M430 70l16 20M446 70l-16 20" class="gp2b-cruz"/>';
+    if(!okU)h+='<path d="M194 114l16 20M210 114l-16 20" class="gp2b-cruz"/>';
+    const fila=(y,txt,ok)=>'<text x="16" y="'+y+'" class="'+(ok?'gp2b-ok':'gp2b-no')+'">'+(ok?'✓ ':'✗ ')+txt+'</text>';
+    h+=fila(188,'Luz: '+(e.luz?'los colores coinciden':'los colores no coinciden'),e.luz);
+    h+=fila(208,'Tramas: '+(e.norma?'misma norma, se entienden':'otra norma, no se entienden'),e.norma);
+    $('#gp2b-svg').innerHTML=h;
+    let r;
+    if(!e.luz) r='<span class="warn">No funciona: ni siquiera se ven.</span><span>La ONT '+a.n+' escucha '+a.d+' nm y responde en '+a.u+' nm; el puerto '+b.n+' habla en '+b.d.join(' y ')+' nm. En la instalación, la ONT marca «sin señal» (se enciende la luz roja de pérdida de señal, LOS) aunque la fibra esté perfecta. Hace falta una ONT de la variante del puerto.</span>';
+    else if(!e.norma) r='<span class="warn">No funciona, y es el caso más engañoso.</span><span>Los colores coinciden: la ONT ve luz y el técnico mide una potencia correcta. Pero '+a.n+' y '+b.n.replace(' (doble velocidad)','')+' arman las tramas y reparten los turnos de otra manera: la OLT nunca descubre a esa ONT, y la instalación queda «sin autenticar» para siempre.</span>';
+    else {
+      const turnos=(o==='xgpon'&&p!=='gpon')?'<span>La ONT XG-PON sube a 2,5 Gbps: la OLT la turna a su velocidad junto a las XGS-PON.</span>':(o==='epon'&&p==='e10')?'<span>El puerto de doble velocidad la atiende a 1 Gbps en sus propios colores.</span>':(p==='combo')?'<span>El combinador del puerto manda cada color a la ONT que lo entiende: en la misma fibra conviven ONT de las dos generaciones.</span>':'';
+      r=otra?'<span class="big">La luz y las tramas se entienden; falta el segundo nivel.</span><span>Con una ONT de otra marca, la OLT tiene que poder configurarla. A veces queda a medias: se autentica pero no recibe su perfil de servicio, o funciona Internet y no la telefonía. Se resuelve probando antes de comprar y con firmware certificado (curso ONT).</span>'+turnos
+        :'<span class="ok">Funciona.</span><span>Mismos colores y misma norma. Con la misma marca de OLT y de ONT, la configuración también se entiende.</span>'+turnos;
+    }
+    $('#gp2b-out').innerHTML=r;
+    let t='<tr><th>ONT \\ puerto</th>'+kp.map(k=>'<th>'+PTO[k].n.replace(' (doble velocidad)','').replace('Combo GPON + XGS-PON','Combo')+'</th>').join('')+'</tr>';
+    ko.forEach(x=>{t+='<tr><td>'+ONT[x].n+'</td>'+kp.map(y=>{const v=eval_(x,y),ok=v.luz&&v.norma;return '<td class="'+(ok?'gp2b-si':'gp2b-nn')+(x===o&&y===p?' gp2b-sel':'')+'">'+(ok?'✓':'✗')+'</td>';}).join('')+'</tr>';});
+    $('#gp2b-tab').innerHTML=t;
+  }
+  ['#gp2b-ont','#gp2b-pto','#gp2b-marca'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

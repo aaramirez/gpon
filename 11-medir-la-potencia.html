@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medir la potencia · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="medir-la-potencia">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 13</span><h1>Medir la potencia: medidor, inspección y limpieza</h1><p class="lede">La red de Las Acacias ya está encendida, y desde ahora la pregunta de cada visita técnica es la misma: ¿cuánta luz llega aquí? Este capítulo presenta las herramientas del técnico de planta y el hábito que más fallas evita: mirar y limpiar cada conector antes de enchufarlo.</p></header>
+<section><div class="prose"><p>Las Acacias lleva tres meses en servicio. Un lunes, una clienta de la manzana 27 llama: Internet se le corta varias veces al día. En la pantalla de la OLT su ONT aparece en línea, pero recibe la luz a −25,8 dBm, cuando sus vecinas de la misma caja están cerca de −21. Fibra Ejemplo manda a Marta, técnica de planta, con una mochila que casi no pesa: un medidor de potencia, un lápiz de luz roja, un pequeño microscopio y un estuche de limpieza.</p><p>En veinte minutos Marta encuentra la causa: el conector de la roseta tiene una mancha de grasa justo sobre el centro de la fibra. Lo limpia, lo mira de nuevo, lo conecta, y el medidor marca −21,1 dBm. La visita completa costó menos que la llamada de reclamo que vendría la semana siguiente.</p><p>Este capítulo abre esa mochila: con qué se mide, dónde y qué número esperar, y la causa más común de que el número salga mal, el conector sucio.</p></div></section>
+<section><h2>El medidor de potencia y el medidor PON que mide sin cortar el servicio</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un plomero que revisa la presión del agua en un edificio. No necesita ver las tuberías: pone un manómetro en la llave del sótano, en la del tercer piso y en la del departamento. Si en el sótano la presión está bien y en el tercer piso ya llega floja, la fuga está entre los dos. El medidor de potencia es ese manómetro, y la luz es el agua.</p></div><div class="prose"><p>El instrumento básico es el <b>medidor de potencia óptica</b> (<i>optical power meter</i>, OPM): un aparato del tamaño de un control remoto, con un conector en la punta y una pantalla. Se le conecta una fibra y dice cuánta luz llega por ella, en <b>dBm</b> (decibeles referidos a un milivatio), la unidad que el capítulo 3 explica: 0 dBm es un milivatio, los números negativos son luz más débil y cada 3 dB menos es la mitad de la luz. Un medidor de campo típico lee entre unos +10 y −50 dBm.</p><p>Por dentro tiene un <b>fotodetector</b> (<i>photodetector</i>), un sensor que convierte la luz en corriente. Como no responde igual a todos los colores, el medidor viene <b>calibrado</b> (<i>calibrated</i>) para 1310, 1490, 1550 y 1625 nm, y el técnico elige en la pantalla el color que va a leer.</p><h3>Lo que el medidor común no puede hacer en una PON</h3><p>Para medir con un medidor común hay que <b>desconectar</b> la ONT y conectar la fibra al medidor: el cliente se queda sin servicio mientras tanto. Y hay tres límites:</p><ul><li><b>Solo ve la bajada.</b> El medidor recibe la luz de 1490 nm que manda la OLT. La luz de subida no la puede medir, porque una ONT desconectada de la red no transmite: espera la señal de la OLT antes de encender su láser.</li><li><b>Mezcla los colores.</b> Si el operador manda televisión en la misma fibra con luz de 1550 nm, el medidor común suma las dos luces y muestra un número más alto que la potencia real de los datos.</li><li><b>No ve las ráfagas.</b> En la subida cada ONT habla en turnos cortísimos (capítulo 8). Un medidor común promedia y no sabe cuándo empieza ni termina cada turno.</li></ul><h3>El medidor PON</h3><p>Para eso existe el <b>medidor PON</b> (<i>PON power meter</i>). Tiene dos conectores y se coloca <b>en el medio</b>, entre la fibra de la calle y la ONT. La luz lo atraviesa, como el agua a un medidor de consumo, y el servicio sigue funcionando: es un medidor <b>de paso</b> (<i>pass-through</i>).</p><p>Adentro lleva filtros que separan los colores y lee cada uno por su lado:</p><ul><li>la bajada de datos, en <b>1490 nm</b>;</li><li>la bajada de video, en <b>1550 nm</b>, si existe;</li><li>la subida de la ONT, en <b>1310 nm</b>, ráfaga por ráfaga, porque detecta cuándo empieza y termina cada turno.</li></ul><p>Le «roba» a la línea un poco de luz (lo dice su hoja de datos), así que no se deja instalado. Fabricantes como EXFO, VIAVI, Fluke Networks o VeEX los venden; se nombran solo como ejemplos públicos del mercado.</p></div><figure class="fig fig-flujo" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Flujo del medidor PON intercalado entre la OLT y la ONT. Uno: la OLT manda la bajada en 1490 nanómetros. Dos: el medidor la lee y la deja pasar a la ONT. Tres: en su turno, la ONT manda una ráfaga de subida en 1310 nanómetros. Cuatro: el medidor mide la ráfaga y la deja pasar a la OLT. Cinco: la pantalla muestra bajada −21,6 dBm y subida +2,1 dBm. Abajo, el medidor común: hay que desconectar la ONT, solo se ve la bajada y el cliente pierde el servicio">
+  <defs>
+    <marker id="gp11-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="gp11-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="gp11-1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <rect x="40" y="14" width="150" height="52" rx="10" class="d-oper"/><text x="115" y="38" text-anchor="middle" class="t t-b">OLT</text><text x="115" y="55" text-anchor="middle" class="t t-s">en la central</text>
+  <rect x="325" y="14" width="150" height="52" rx="10" class="c-fis"/><text x="400" y="38" text-anchor="middle" class="t t-b">Medidor PON</text><text x="400" y="55" text-anchor="middle" class="t t-s">intercalado en la roseta</text>
+  <rect x="610" y="14" width="150" height="52" rx="10" class="d-casa"/><text x="685" y="38" text-anchor="middle" class="t t-b">ONT</text><text x="685" y="55" text-anchor="middle" class="t t-s">sigue en servicio</text>
+  <line x1="115" y1="66" x2="115" y2="330" class="vida"/>
+  <line x1="400" y1="66" x2="400" y2="330" class="vida"/>
+  <line x1="685" y1="66" x2="685" y2="330" class="vida"/>
+
+  <line x1="115" y1="106" x2="398" y2="106" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#gp11-1-fis)"/>
+  <text x="124" y="98" class="t t-s">① bajada continua, 1490 nm</text>
+  <line x1="400" y1="146" x2="683" y2="146" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#gp11-1-fis)"/>
+  <text x="408" y="138" class="t t-s">② la lee y la deja pasar</text>
+  <rect x="356" y="156" width="88" height="20" rx="4" class="caja"/><text x="400" y="170" text-anchor="middle" class="t t-xs t-mono">1490: −21,6</text>
+
+  <line x1="685" y1="210" x2="402" y2="210" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#gp11-1-enl)"/>
+  <text x="677" y="202" text-anchor="end" class="t t-s">③ ráfaga en su turno, 1310 nm</text>
+  <line x1="400" y1="250" x2="117" y2="250" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#gp11-1-enl)"/>
+  <text x="392" y="242" text-anchor="end" class="t t-s">④ mide la ráfaga y la deja pasar</text>
+  <rect x="356" y="260" width="88" height="20" rx="4" class="caja"/><text x="400" y="274" text-anchor="middle" class="t t-xs t-mono">1310: +2,1</text>
+
+  <rect x="455" y="290" width="200" height="34" rx="6" class="c-fis"/>
+  <text x="555" y="312" text-anchor="middle" class="t t-s t-b">⑤ pantalla: las dos a la vez</text>
+
+  <g class="t t-xs t-b">
+    <path d="M800 90v96" class="ln s-fis" style="stroke-width:3"/><text x="812" y="128" class="k-fis">BAJADA</text><text x="812" y="144" class="t-m">1490 y 1550 nm,</text><text x="812" y="158" class="t-m">con filtros</text>
+    <path d="M800 196v90" class="ln s-enl" style="stroke-width:3"/><text x="812" y="232" class="k-enl">SUBIDA</text><text x="812" y="248" class="t-m">1310 nm,</text><text x="812" y="262" class="t-m">ráfaga por ráfaga</text>
+  </g>
+
+  <rect x="40" y="354" width="880" height="100" rx="10" class="caja"/>
+  <text x="60" y="378" class="t t-b t-m">Con un medidor común</text>
+  <line x1="115" y1="410" x2="560" y2="410" class="ln" style="stroke-width:2.2" marker-end="url(#gp11-1-m)"/>
+  <text x="124" y="402" class="t t-s t-m">solo llega la bajada (y mezclada con el video de 1550)</text>
+  <rect x="566" y="396" width="104" height="28" rx="6" class="caja"/><text x="618" y="415" text-anchor="middle" class="t t-s t-m">medidor</text>
+  <rect x="700" y="396" width="110" height="28" rx="6" class="caja apagado"/><text x="755" y="415" text-anchor="middle" class="t t-s t-m">ONT desconectada</text>
+  <text x="60" y="442" class="t t-s t-m">Sin la ONT no hay subida que medir, y el cliente queda sin servicio mientras dura la medición.</text>
+</svg></div><figcaption><b>El medidor PON, en el medio de la conversación.</b> Tres participantes: la OLT, en la central; el medidor PON, intercalado en la roseta; y la ONT de la casa. El tiempo corre hacia abajo. ① La OLT manda la bajada en 1490 nm, continua; ② el medidor la lee y la deja pasar hacia la ONT. ③ En su turno, la ONT manda una ráfaga de subida en 1310 nm; ④ el medidor detecta la ráfaga, la mide y la deja pasar hacia la central. ⑤ La pantalla muestra las dos potencias a la vez. Abajo, en gris, lo que pasaría con un medidor común: hay que desconectar la ONT, se ve solo la bajada y el cliente pierde el servicio mientras se mide.</figcaption></figure><div class="prose"><h3>La ONT también mide, pero no reemplaza al medidor</h3><p>La ONT tiene su propio receptor y sabe con cuánta luz le llega la bajada. La OLT puede pedirle ese dato y, a su vez, mide la luz de subida de cada ONT. Así se ve la potencia de cada casa desde la oficina, sin salir a la calle: es el tablero que describe el capítulo <a href="https://aaramirez.github.io/olt/11-vigilar-la-olt.html" target="_blank" rel="noopener">Vigilar la OLT</a> del curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>, y es lo que miró el NOC antes de mandar a Marta.</p><p>Ese dato es valioso, pero menos preciso que un instrumento, y sobre todo <b>la ONT solo sabe lo que llega a su puerta</b>: no puede decir si la luz se pierde en la troncal, en la caja o en la acometida. Para eso hay que medir en varios puntos del camino.</p></div></section>
+<section><h2>Dónde medir: salida de la OLT, caja NAP y roseta</h2><div class="prose"><p>Como el plomero, <b>se mide en puntos conocidos y se compara con lo que debería haber</b>, según el presupuesto óptico del capítulo 6. Para la casa más lejana de Las Acacias, la del fondo de la manzana 32, a 4,6 km de fibra, el diseño queda así (valores de ejemplo):</p><div class="tbl"><table><thead><tr><th>Punto de medición</th><th>Qué hay antes</th><th>Pérdida del tramo</th><th>Potencia esperada</th></tr></thead><tbody><tr><td><b>Salida del puerto de la OLT</b></td><td>El módulo óptico del puerto</td><td>—</td><td>+3,0 dBm</td></tr><tr><td><b>Entrada del armario</b></td><td>Conector del ODF (0,4), 3 km de troncal (0,75) y 3 empalmes (0,3)</td><td>1,45 dB</td><td>+1,55 dBm</td></tr><tr><td><b>Salida de la caja NAP</b></td><td>Splitter 1:8 del armario (10,5), conector de salida del armario (0,4), 1,4 km de distribución (0,35), 3 empalmes (0,3), splitter 1:8 de la caja (10,5) y conector del puerto de la caja (0,4)</td><td>22,45 dB</td><td>−20,9 dBm</td></tr><tr><td><b>Roseta de la casa</b></td><td>200 m de acometida (0,05), 2 empalmes (0,2) y el conector de la roseta (0,4)</td><td>0,65 dB</td><td>−21,6 dBm</td></tr></tbody></table></div><p>El diseño de Las Acacias es la cascada 1:8 × 1:8 del capítulo 4: un splitter 1:8 por puerto en el armario de la entrada y, en la caja de cada manzana, dos splitters 1:8, uno por cada mitad de la manzana. La fibra resta unos 0,25 dB por kilómetro a 1490 nm, cada uno de los 4 conectores del camino 0,4 dB y cada uno de los 8 empalmes por fusión 0,1 dB (capítulos 5 y 6): en total, 24,55 dB de pérdida, los valores de diseño del capítulo 4.</p><p>Fíjate dónde está casi toda la pérdida: <b>en los dos splitters</b>, 10,5 dB cada uno. Los 4,6 km de fibra restan poco más de un decibel: cuando un número sale mal, rara vez la culpa es de la distancia.</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:760px" role="img" aria-label="Escalera de potencia de la bajada en Las Acacias, de la OLT a la casa más lejana. La potencia sale a +3,0 dBm del puerto, llega a +1,55 dBm a la entrada del armario después de 3 km de troncal, cae 10,5 dB en el splitter 1:8 del armario, baja un poco en 1,4 km de distribución, cae otros 10,5 dB en el splitter 1:8 de la caja y sale de la caja a −20,9 dBm; en la roseta quedan −21,6 dBm, con 24,55 dB de pérdida total. A la derecha, la ventana de la ONT clase B+, de −8 a −27 dBm: la casa queda unos 5,4 dB por encima del borde">
+  
+  <line x1="70" y1="80" x2="70" y2="390" class="ln"/>
+  <g class="t t-xs t-m" text-anchor="end">
+    <text x="64" y="102">+3</text><text x="64" y="174">−5</text><text x="64" y="264">−15</text><text x="64" y="354">−25</text>
+  </g>
+  <line x1="70" y1="98" x2="830" y2="98" class="ln ln-d" style="opacity:.35"/>
+  <line x1="70" y1="170" x2="830" y2="170" class="ln ln-d" style="opacity:.35"/>
+  <line x1="70" y1="260" x2="830" y2="260" class="ln ln-d" style="opacity:.35"/>
+  <line x1="70" y1="350" x2="830" y2="350" class="ln ln-d" style="opacity:.35"/>
+  <text x="20" y="40" class="t t-s t-m">dBm</text>
+
+  
+  <rect x="842" y="197" width="34" height="171" rx="4" class="c-enl"/>
+  <text x="884" y="202" class="t t-xs">−8</text><text x="884" y="372" class="t t-xs">−27</text>
+  <text x="859" y="188" text-anchor="middle" class="t t-xs t-b k-enl">ONT B+</text>
+
+  
+  <rect x="80" y="404" width="40" height="20" rx="4" class="d-oper"/><text x="100" y="418" text-anchor="middle" class="t t-xs">OLT</text>
+  <line x1="120" y1="414" x2="330" y2="414" class="ln s-fis" style="stroke-width:3"/>
+  <text x="225" y="440" text-anchor="middle" class="t t-s t-m">troncal 3 km</text>
+  <rect x="330" y="404" width="56" height="20" rx="4" class="c-fis"/><text x="358" y="418" text-anchor="middle" class="t t-xs">1:8</text>
+  <line x1="386" y1="414" x2="560" y2="414" class="ln s-fis" style="stroke-width:3"/>
+  <text x="473" y="440" text-anchor="middle" class="t t-s t-m">distribución 1,4 km</text>
+  <rect x="560" y="404" width="56" height="20" rx="4" class="c-fis"/><text x="588" y="418" text-anchor="middle" class="t t-xs">1:8</text>
+  <line x1="616" y1="414" x2="760" y2="414" class="ln s-fis" style="stroke-width:3"/>
+  <text x="688" y="440" text-anchor="middle" class="t t-s t-m">acometida 200 m</text>
+  <rect x="760" y="404" width="56" height="20" rx="4" class="d-casa"/><text x="788" y="418" text-anchor="middle" class="t t-xs">roseta</text>
+
+  
+  <path d="M100 98 L112 102 L330 109 L336 111 L358 111 L364 204 L370 208 L386 208 L556 214 L560 215 L580 215 L588 309 L612 313 L756 313 L760 319 L790 319" class="ln s-fis" style="stroke-width:3"/>
+  <text x="372" y="166" class="t t-s k-fis">−10,5 dB</text>
+  <text x="598" y="268" class="t t-s k-fis">−10,5 dB</text>
+
+  
+  <g>
+    <circle cx="100" cy="98" r="7" class="c-red"/><text x="100" y="70" text-anchor="middle" class="t t-s t-b">① puerto</text><text x="100" y="86" text-anchor="middle" class="t t-xs t-mono">+3,0</text>
+    <circle cx="336" cy="111" r="7" class="c-red"/><text x="300" y="70" text-anchor="middle" class="t t-s t-b">② entrada del armario</text><text x="300" y="86" text-anchor="middle" class="t t-xs t-mono">+1,55</text>
+    <circle cx="606" cy="313" r="7" class="c-red"/><text x="610" y="342" text-anchor="middle" class="t t-s t-b">③ salida de la caja</text><text x="610" y="358" text-anchor="middle" class="t t-xs t-mono">−20,9</text>
+    <circle cx="790" cy="319" r="7" class="c-red"/><text x="772" y="286" text-anchor="middle" class="t t-s t-b">④ roseta</text><text x="772" y="300" text-anchor="middle" class="t t-xs t-mono">−21,6</text>
+  </g>
+  <path d="M790 326v40" class="ln s-enl" style="stroke-width:2"/>
+  <text x="782" y="384" text-anchor="end" class="t t-s k-enl">5,4 dB de margen</text>
+  <text x="130" y="140" class="t t-xs t-m">la fibra casi no resta: ≈ 0,25 dB/km</text>
+</svg></div><figcaption><b>La escalera de la luz en Las Acacias.</b> De izquierda a derecha, el camino de la bajada de la OLT a la casa más lejana, con cuatro puntos de medición marcados con un medidor: la salida del puerto, la entrada del armario, la salida de la caja NAP y la roseta. La línea naranja es la potencia: casi plana en la fibra y con dos escalones grandes en los splitters. Debajo de cada punto, el valor esperado. La franja verde de la derecha es la ventana del receptor de una ONT clase B+, de −8 a −27 dBm; la casa queda unos 5,4 dB por encima del borde. Los dos escalones son los splitters 1:8 del armario y de la caja.</figcaption></figure><div class="prose"><h3>Cómo se busca el tramo</h3><p>El técnico mide en la roseta: si el número es el esperado, la planta está bien y el problema es de la ONT o de la casa. Si es bajo, sube a la caja: si allí está bien, el daño está en la acometida o en sus conectores. Si la caja también está baja, sube al armario, y así hasta que la luz «aparece». <b>El tramo dañado es el que queda entre el último punto malo y el primero bueno.</b></p><p>Dos detalles prácticos hacen la búsqueda más rápida:</p><ul><li><b>En la caja se compara con las vecinas.</b> El técnico puede medir el puerto libre de la caja, si hay uno, o mirar en la OLT las demás ONT de su mismo splitter y las del otro splitter de la caja. Si todas están bien, la caja está bien, y solo queda la acometida de esa casa.</li><li><b>La salida de la OLT casi nunca se mide en la calle.</b> Se mide en la central, con un latiguillo, cuando hay sospecha del módulo del puerto. Si todas las ONT de un puerto bajaron a la vez, la primera pregunta es para la central, no para la calle (capítulo 13).</li></ul><p>Prueba la búsqueda tú. El laboratorio esconde una falla distinta cada vez.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mide en tres puntos</h3></div><p class="hint">Elige un caso y lleva el medidor a la OLT, al armario, a la caja y a la roseta. Compara cada lectura con el valor esperado y marca el tramo donde se pierde la luz. Intenta encontrarlo con el menor número de mediciones.</p><style>
+[id="11-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="11-lab-1"] svg .g11a-f{stroke:var(--c-fis);stroke-width:3.2;fill:none}
+[id="11-lab-1"] svg .g11a-eq{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="11-lab-1"] svg .g11a-spl{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4}
+[id="11-lab-1"] svg .g11a-casa{fill:var(--d-casa-s);stroke:var(--d-casa);stroke-width:1.4}
+[id="11-lab-1"] svg .g11a-olt{fill:var(--d-oper-s);stroke:var(--d-oper);stroke-width:1.4}
+[id="11-lab-1"] svg .g11a-t{fill:var(--ink);font-size:12px;font-weight:600}
+[id="11-lab-1"] svg .g11a-s{fill:var(--muted);font-size:11px}
+[id="11-lab-1"] svg .g11a-v{font:700 12px var(--f-mono);fill:var(--ink)}
+[id="11-lab-1"] svg .g11a-v.mal{fill:var(--warm)}
+[id="11-lab-1"] svg .g11a-v.bien{fill:var(--good)}
+[id="11-lab-1"] svg .g11a-p{fill:var(--card);stroke:var(--muted);stroke-width:1.6}
+[id="11-lab-1"] svg .g11a-p.bien{fill:var(--good);stroke:var(--good)}
+[id="11-lab-1"] svg .g11a-p.mal{fill:var(--warm);stroke:var(--warm)}
+[id="11-lab-1"] svg .g11a-tr{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+[id="11-lab-1"] .g11a-lbl{font:600 .82rem var(--f-display);color:var(--muted);margin:0}
+</style>
+<div class="opciones">
+  <label>Caso
+    <select id="g11a-caso">
+      <option value="0">Caso 1: «se me corta varias veces al día»</option>
+      <option value="1">Caso 2: casa nueva con poca luz</option>
+      <option value="2">Caso 3: la ONT recibe menos que sus vecinas</option>
+      <option value="3">Caso 4: reclamo después de una lluvia</option>
+      <option value="4">Caso 5: casa sin servicio desde ayer</option>
+      <option value="5">Caso 6: todo el puerto con potencia baja</option>
+      <option value="6">Caso 7: la ONT dice −29 dBm</option>
+    </select></label>
+</div>
+<p class="g11a-lbl">Lleva el medidor a un punto:</p>
+<div class="btns" id="g11a-pts"></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="g11a-svg" viewBox="0 0 660 210" role="img" aria-label="Camino de la luz de la OLT a la roseta, con seis puntos de medición. En cada punto medido aparece la lectura y el valor esperado"></svg></div>
+<p class="g11a-lbl">¿Dónde está la falla?</p>
+<div class="btns" id="g11a-tramos"></div>
+<div class="readout texto" id="g11a-out" aria-live="polite"></div>
+<p class="hint">Valores esperados de la casa más lejana de Las Acacias (capítulo 6): splitter 1:8 en el armario y otro 1:8 en la caja (capítulo 4). Cada lectura tiene un error de medición de ±0,1 dB, como un instrumento real.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Convierte las lecturas del medidor a milivatios</h3></div><p>El medidor muestra dBm porque así las pérdidas se restan. Vas a pasar algunas lecturas de este capítulo a milivatios para ver cuánta luz es de verdad. Solo es una cuenta: no toca nada de tu computadora.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>[math]::Pow(10, 3/10)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>[math]::Pow(10, -21.6/10)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>[math]::Pow(10, -27/10)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>[math]::Pow(10, 3/10) / [math]::Pow(10, -21.6/10)</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>awk 'BEGIN{print 10^(3/10)}'</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>awk 'BEGIN{print 10^(-21.6/10)}'</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>awk 'BEGIN{print 10^(-27/10)}'</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>awk 'BEGIN{print 10^(3/10) / 10^(-21.6/10)}'</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>La primera línea convierte los +3 dBm de la salida de la OLT: anota el resultado en milivatios.</span></li><li><span>La segunda y la tercera convierten la luz que llega a la casa más lejana (−21,6 dBm) y el borde de la ventana de la ONT (−27 dBm). Multiplica por 1.000 para leerlas en microvatios.</span></li><li><span>La cuarta dice cuántas veces más luz sale de la OLT que la que llega a la roseta.</span></li><li><span>Repite la segunda línea con −25,8, la lectura de la clienta del principio, y compárala con −21,6.</span></li></ol><p><b>Qué observar:</b> de unos 2 mW que salen de la OLT llegan unos 7 microvatios a la casa: la luz se divide unas 290 veces en el camino, y casi todo eso lo hacen los splitters. Los 4,2 dB de diferencia entre −21,6 y −25,8 parecen pocos en la pantalla, pero son más de dos veces y media menos luz. Por eso un medidor que lee décimas de decibel importa, y por eso un conector sucio que se come «solo» 3 dB se lleva la mitad de la luz.</p></div></section>
+<section><h2>El localizador visual (luz roja) para fibras cortas</h2><div class="prose"><p>El medidor dice cuánta luz llega, pero no dónde se escapa. Para tramos cortos, como un latiguillo, una acometida o las fibras dentro de una caja, el técnico tiene una herramienta más simple: el <b>localizador visual de fallas</b> (<i>visual fault locator</i>, VFL), un lápiz con un láser rojo, visible, de 650 nm.</p><p>Se conecta a una punta de la fibra y se enciende. La luz roja viaja por el vidrio y, donde la fibra está rota, doblada de más o mal empalmada, <b>se escapa y se ve</b>: la cubierta del cable brilla como una brasa en ese punto. Si la fibra está sana, la luz sale por la otra punta como un puntito rojo. Así se resuelven en segundos tres preguntas de cada día:</p><ul><li><b>¿Esta fibra tiene continuidad?</b> Si la luz sale por la otra punta, sí.</li><li><b>¿Cuál de estas fibras es?</b> En una caja con muchas fibras, la que se ilumina es la que se busca.</li><li><b>¿Dónde está la curva?</b> Un cable apretado por una grapa o doblado detrás de un mueble brilla justo en el lugar del daño.</li></ul><p>El localizador tiene un límite claro: la luz roja se pierde mucho más rápido que la de 1310 o 1490 nm, y su alcance útil es de pocos kilómetros, según su potencia. Además, solo se ve si la cubierta deja pasar algo de luz: en un cable grueso de planta externa, con varias capas, no se ve nada. Para tramos largos o enterrados hace falta el OTDR del capítulo 12.</p><h3>La luz que no se ve no se mira</h3><p>La luz del VFL se ve; la de la PON, no. La bajada de 1490 nm, la subida de 1310 y sobre todo el video de 1550, que algunos operadores amplifican bastante, son <b>infrarrojas</b> (<i>infrared</i>), invisibles para el ojo. Por eso la regla de todos los técnicos es <b>nunca mirar la punta de una fibra a simple vista</b>, aunque parezca apagada: para eso está el microscopio de inspección, que muestra la imagen en una pantalla.</p></div></section>
+<section><h2>El conector sucio: la falla más común y la más barata de evitar</h2><div class="prose"><p>Volvamos a la roseta de la manzana 27. ¿Por qué una mancha de grasa se puede comer cinco decibeles?</p><p>Es una cuestión de tamaño. La luz de una fibra monomodo viaja por un <b>núcleo</b> (<i>core</i>) de unas 9 micras de diámetro, rodeado por un <b>revestimiento</b> (<i>cladding</i>) de 125 micras. Una micra es la milésima parte de un milímetro: un cabello humano mide entre 50 y 100. Una mota de polvo del aire mide justamente entre 1 y 10 micras, el tamaño del núcleo. <b>Una sola partícula sobre el núcleo puede tapar una buena parte del camino de la luz.</b></p><p>En un conector, dos fibras se enfrentan punta con punta dentro de un <b>adaptador</b> (<i>adapter</i>), un pequeño tubo que las alinea. Para que la luz pase de una a otra, las dos caras tienen que tocarse. Cualquier cosa entre ellas desvía la luz, la absorbe o la refleja hacia atrás:</p><ul><li><b>Polvo</b>, que llega del aire en cuanto el conector queda sin su <b>tapa guardapolvo</b> (<i>dust cap</i>). Suele estar hecho de sílice, el mismo material del vidrio, y si se aprieta entre dos caras las <b>raya</b>.</li><li><b>Grasa de los dedos</b>, de tocar la punta «para ver si está limpia». Forma una película que se corre al conectar.</li><li><b>Restos de limpieza mal hecha</b>: pelusa de un pañuelo de papel, alcohol que se secó con marcas, polvo arrastrado de un lado al otro.</li><li><b>Daños</b>: rayones, astillas y <b>picaduras</b> (<i>pits</i>) que deja una partícula dura aplastada al conectar. No se limpian: el conector se cambia.</li></ul><p>Y la suciedad <b>se contagia</b>: un latiguillo sucio le deja polvo al adaptador, y el adaptador ensucia al siguiente conector. Por eso se limpia de los dos lados, cada vez.</p><p>Hay una segunda falla que se confunde con la suciedad: <b>mezclar tipos de pulido</b>. Los conectores de la PON son casi siempre <b>SC/APC</b> (<i>Angled Physical Contact</i>, contacto físico en ángulo), verdes, con la punta pulida en un ángulo de 8 grados para que la luz reflejada no vuelva al láser (capítulo 3). Existen también los <b>SC/UPC</b> (<i>Ultra Physical Contact</i>, contacto físico ultrapulido), azules, con la punta recta. Encajan en el mismo adaptador, pero al enfrentarse dejan un hueco en cuña: la pérdida sube varios decibeles y la reflexión se dispara. Un técnico de PON mira el color antes de enchufar.</p></div><div class="ml"><b>En la práctica</b><p>Fabricantes de instrumentos y asociaciones del sector coinciden en que la suciedad en los conectores es la causa número uno de los problemas de luz en la fibra. Para un supervisor de planta eso son tres compras baratas (tapas guardapolvo, un limpiador de un clic por mochila y un microscopio por cuadrilla) y una regla: ningún conector se enchufa sin mirarlo.</p></div></section>
+<section><h2>Inspeccionar con microscopio y limpiar antes de conectar</h2><div class="prose"><p>La herramienta para mirar es el <b>microscopio de inspección de fibra</b> (<i>fiber inspection probe</i> o <i>fiberscope</i>). Los de hoy son una sonda del tamaño de un lápiz grueso que se apoya en el conector o se mete en el adaptador, y muestran la punta en la pantalla de un teléfono, de una tablet o del propio medidor, aumentada unas 200 a 400 veces. Muchos traen <b>análisis automático</b> (<i>auto-analysis</i>): comparan cada mancha con una norma y dicen <b>pasa</b> o <b>falla</b>.</p><h3>Las zonas de la cara del conector</h3><p>La norma que se usa en todo el mundo para decidir es la <b>IEC 61300-3-35</b>, de la <b>IEC</b> (<i>International Electrotechnical Commission</i>, Comisión Electrotécnica Internacional). Divide la cara del conector en anillos, del centro hacia afuera, y le pone a cada uno una tolerancia distinta:</p><ul><li><b>Zona A, el núcleo</b> (<i>core</i>), un círculo de 25 micras alrededor del centro: es por donde pasa la luz. En monomodo, la tolerancia es mínima: una partícula o un rayón ahí casi siempre hacen fallar el conector.</li><li><b>Zona B, el revestimiento</b> (<i>cladding</i>), hasta unas 110 micras de diámetro en la edición de 2022 (115 en las anteriores): se admiten algunas marcas pequeñas, pero no grandes.</li><li><b>Zona C, el adhesivo</b> (<i>adhesive</i>), el anillo de pegamento que sujeta la fibra en la <b>férula</b> (<i>ferrule</i>), el cilindro de cerámica de 2,5 mm que lleva la fibra en el centro.</li><li><b>Zona D, el contacto</b> (<i>contact</i>), el resto de la cara de la férula, hasta 250 micras. La edición de 2022 ya no decide con estas dos zonas si el conector pasa o falla, pero recomienda limpiarlas: el polvo suelto de afuera migra hacia el centro al conectar.</li></ul></div><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:740px" role="img" aria-label="La cara de un conector vista al microscopio, a escala. En el centro, el núcleo de 9 micras dentro de la zona A de 25 micras; alrededor, el revestimiento hasta 125 micras con la zona B; luego el anillo del adhesivo, zona C, y la zona de contacto, zona D, hasta 250 micras. Arriba, a la misma escala, una mota de polvo de 8 micras, casi del tamaño del núcleo. A la derecha, la regla de cada zona: en el núcleo casi nada se tolera; en el revestimiento, solo marcas pequeñas; el adhesivo y el contacto no deciden si pasa, pero se limpian porque el polvo migra al centro">
+  
+  <circle cx="210" cy="226" r="162" class="caja"/>
+  <circle cx="210" cy="226" r="88" class="c-tra" style="opacity:.55"/>
+  <circle cx="210" cy="226" r="81" class="caja"/>
+  <circle cx="210" cy="226" r="71.5" class="c-red" style="opacity:.6"/>
+  <circle cx="210" cy="226" r="16" class="c-apl"/>
+  <circle cx="210" cy="226" r="6" class="k-fis"/>
+  
+  <line x1="216" y1="226" x2="250" y2="160" class="ln"/><text x="254" y="156" class="t t-s t-b">núcleo, 9 µm</text>
+  <text x="210" y="248" text-anchor="middle" class="t t-xs t-b">A</text>
+  <text x="210" y="290" text-anchor="middle" class="t t-xs t-b">B</text>
+  <text x="210" y="306" text-anchor="middle" class="t t-xs t-m">revestimiento 125 µm</text>
+  <text x="210" y="331" text-anchor="middle" class="t t-xs t-b">C</text>
+  <text x="210" y="364" text-anchor="middle" class="t t-xs t-b">D</text>
+  <text x="210" y="380" text-anchor="middle" class="t t-xs t-m">contacto, hasta 250 µm</text>
+  
+  <circle cx="104" cy="40" r="5.2" class="k-warm"/><text x="116" y="44" class="t t-s">mota de polvo, 8 µm (misma escala)</text>
+  <line x1="48" y1="430" x2="178" y2="430" class="ln" style="stroke-width:2"/><text x="186" y="434" class="t t-xs t-m">100 µm · un cabello mide 50 a 100 µm</text>
+
+  
+  <g transform="translate(430,60)">
+    <text x="0" y="0" class="t t-b">Qué se tolera en cada zona (IEC 61300-3-35)</text>
+    <rect x="0" y="20" width="22" height="22" rx="4" class="c-apl"/><text x="34" y="36" class="t t-b">A · núcleo (25 µm)</text>
+    <text x="34" y="56" class="t t-s t-m">Por aquí pasa la luz. En monomodo, casi nada:</text>
+    <text x="34" y="72" class="t t-s t-m">una partícula o un rayón hacen fallar el conector.</text>
+    <rect x="0" y="96" width="22" height="22" rx="4" class="c-red"/><text x="34" y="112" class="t t-b">B · revestimiento (hasta 110 µm)</text>
+    <text x="34" y="132" class="t t-s t-m">Algunas marcas pequeñas se admiten;</text>
+    <text x="34" y="148" class="t t-s t-m">las grandes, no.</text>
+    <rect x="0" y="172" width="22" height="22" rx="4" class="c-tra"/><text x="34" y="188" class="t t-b">C · adhesivo</text>
+    <text x="34" y="208" class="t t-s t-m">El anillo de pegamento que sujeta la fibra en la férula.</text>
+    <rect x="0" y="232" width="22" height="22" rx="4" class="caja"/><text x="34" y="248" class="t t-b">D · contacto (hasta 250 µm)</text>
+    <text x="34" y="268" class="t t-s t-m">C y D ya no deciden si pasa o falla (edición 2022),</text>
+    <text x="34" y="284" class="t t-s t-m">pero se limpian: el polvo suelto migra al centro al conectar.</text>
+    <text x="0" y="330" class="t t-s">Más estricto en el centro, más tolerante hacia afuera:</text>
+    <text x="0" y="348" class="t t-s">lo que importa es lo que tapa el camino de la luz.</text>
+  </g>
+</svg></div><figcaption><b>La punta de un conector al microscopio.</b> A la izquierda, la cara de la férula vista de frente, a escala: el núcleo de 9 micras en el centro, dentro de la zona A de 25 micras; el revestimiento de 125 micras, con la zona B; el anillo del adhesivo (zona C) y la zona de contacto (zona D) hasta 250 micras. Arriba, a la misma escala, una mota de polvo de 8 micras, casi del tamaño del núcleo; abajo, una barra de 100 micras, el grosor de un cabello. A la derecha, la regla de cada zona, de la más estricta (núcleo) a la más tolerante (contacto).</figcaption></figure><div class="prose"><h3>Mirar, limpiar, volver a mirar</h3><p>El procedimiento es siempre el mismo, y su orden importa:</p><ol class="steps"><li><span><b>Inspeccionar</b> las dos caras: la del conector y la del adaptador o del puerto donde va a entrar. Mirar solo una no sirve, porque la suciedad se contagia.</span></li><li><span>Si las dos están limpias, <b>conectar</b>.</span></li><li><span>Si hay suciedad, <b>limpiar en seco</b> (<i>dry cleaning</i>): con un <b>limpiador de un clic</b> (<i>one-click cleaner</i>), una herramienta del tamaño de un marcador que arrastra una cinta limpia sobre la punta al apretarla, o con un casete de cinta. La limpieza en seco resuelve casi todo el polvo.</span></li><li><span><b>Inspeccionar otra vez.</b> Nunca se da por limpio un conector sin volver a mirarlo.</span></li><li><span>Si la mancha sigue, sobre todo si es grasa, <b>limpiar en húmedo</b> (<i>wet cleaning</i>): una gota de alcohol isopropílico de alta pureza en un paño sin pelusa, pasar la punta de lo húmedo a lo seco, para no dejar marcas, e inspeccionar de nuevo.</span></li><li><span>Si después de dos o tres intentos queda un rayón o una picadura en el núcleo, <b>no se conecta</b>: se cambia el latiguillo o se rehace el conector.</span></li></ol><p>Nunca se sopla la punta, se frota en la ropa, se usa algodón o papel, ni se toca con el dedo.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:740px" role="img" aria-label="Diagrama de decisiones para cada conexión. Se inspeccionan las dos caras. Si están limpias, se conecta. Si no, se limpia en seco y se vuelve a inspeccionar. Si la mancha sigue, se limpia en húmedo con alcohol isopropílico y se vuelve a inspeccionar. Si queda un daño en el núcleo después de dos o tres vueltas, se cambia el conector. A la derecha, el tiempo de cada paso: segundos, frente a una hora o más de una visita repetida">
+  <defs>
+    <marker id="gp11-4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="gp11-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="gp11-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  
+  <rect x="150" y="20" width="240" height="46" rx="10" class="c-red"/><text x="270" y="40" text-anchor="middle" class="t t-b">① Inspeccionar</text><text x="270" y="57" text-anchor="middle" class="t t-s">conector y adaptador</text>
+  <line x1="270" y1="66" x2="270" y2="96" class="ln" marker-end="url(#gp11-4-a)"/>
+  <path d="M270 98 L360 132 L270 166 L180 132 Z" class="caja"/><text x="270" y="137" text-anchor="middle" class="t t-s t-b">¿Limpias?</text>
+  <line x1="360" y1="132" x2="548" y2="132" class="ln s-enl" style="stroke-width:2" marker-end="url(#gp11-4-ok)"/><text x="380" y="124" class="t t-s k-enl">sí</text>
+  <rect x="552" y="108" width="170" height="48" rx="10" class="c-enl"/><text x="637" y="137" text-anchor="middle" class="t t-b">Conectar</text>
+  <line x1="270" y1="166" x2="270" y2="196" class="ln" marker-end="url(#gp11-4-a)"/><text x="280" y="186" class="t t-s t-m">no</text>
+  <rect x="150" y="198" width="240" height="46" rx="10" class="caja"/><text x="270" y="218" text-anchor="middle" class="t t-b">② Limpiar en seco</text><text x="270" y="235" text-anchor="middle" class="t t-s">limpiador de un clic o casete</text>
+  <line x1="270" y1="244" x2="270" y2="272" class="ln" marker-end="url(#gp11-4-a)"/>
+  <path d="M270 274 L360 306 L270 338 L180 306 Z" class="caja"/><text x="270" y="304" text-anchor="middle" class="t t-s t-b">③ Inspeccionar:</text><text x="270" y="319" text-anchor="middle" class="t t-s t-b">¿limpias?</text>
+  <path d="M360 306 H637 V160" class="ln s-enl" style="stroke-width:2" marker-end="url(#gp11-4-ok)"/><text x="380" y="298" class="t t-s k-enl">sí</text>
+  <line x1="270" y1="338" x2="270" y2="368" class="ln" marker-end="url(#gp11-4-a)"/><text x="280" y="358" class="t t-s t-m">no</text>
+  <rect x="150" y="370" width="240" height="46" rx="10" class="caja"/><text x="270" y="390" text-anchor="middle" class="t t-b">④ Limpiar en húmedo</text><text x="270" y="407" text-anchor="middle" class="t t-s">alcohol isopropílico, de húmedo a seco</text>
+  <line x1="270" y1="416" x2="270" y2="438" class="ln" marker-end="url(#gp11-4-a)"/>
+  <path d="M270 440 L366 470 L270 500 L174 470 Z" class="caja"/><text x="270" y="467" text-anchor="middle" class="t t-s t-b">⑤ ¿Daño en</text><text x="270" y="482" text-anchor="middle" class="t t-s t-b">el núcleo?</text>
+  <path d="M174 470 H100 V43 H146" class="ln" marker-end="url(#gp11-4-a)"/><text x="40" y="250" class="t t-s t-m">no:</text><text x="40" y="266" class="t t-s t-m">otra</text><text x="40" y="282" class="t t-s t-m">vuelta</text>
+  <line x1="366" y1="470" x2="548" y2="470" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#gp11-4-w)"/><text x="384" y="462" class="t t-s k-warm">sí: rayón o picadura</text>
+  <rect x="552" y="446" width="170" height="48" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/><text x="637" y="468" text-anchor="middle" class="t t-b k-warm">Cambiar</text><text x="637" y="484" text-anchor="middle" class="t t-s">el conector o latiguillo</text>
+
+  
+  <g transform="translate(770,30)">
+    <text x="0" y="0" class="t t-xs t-b t-m">CUÁNTO CUESTA</text>
+    <text x="0" y="40" class="t t-s">Inspeccionar: 10 s</text>
+    <text x="0" y="62" class="t t-s">Limpiar en seco: 5 s</text>
+    <text x="0" y="84" class="t t-s">Limpiar en húmedo: 30 s</text>
+    <line x1="0" y1="104" x2="160" y2="104" class="ln"/>
+    <text x="0" y="128" class="t t-s k-warm t-b">Visita repetida:</text>
+    <text x="0" y="146" class="t t-s k-warm t-b">una hora o más,</text>
+    <text x="0" y="164" class="t t-s k-warm t-b">más el reclamo</text>
+    <text x="0" y="220" class="t t-s t-m">Nunca: soplar, frotar</text>
+    <text x="0" y="238" class="t t-s t-m">en la ropa, usar algodón</text>
+    <text x="0" y="256" class="t t-s t-m">o tocar la punta.</text>
+  </g>
+</svg></div><figcaption><b>Mirar, limpiar, volver a mirar.</b> El procedimiento de cada conexión como un diagrama de decisiones, de arriba abajo. Empieza en «inspeccionar las dos caras». Si están limpias, la flecha verde lleva a «conectar». Si no, se limpia en seco y se vuelve a inspeccionar; si la mancha sigue, se limpia en húmedo y se vuelve a inspeccionar. Si después de dos o tres vueltas queda un daño en el núcleo, la flecha naranja lleva a «cambiar el conector». A la derecha, cuánto tarda cada paso: segundos, comparados con la hora de una visita repetida.</figcaption></figure><div class="prose"><p>Ahora mira tú. Los conectores del laboratorio son dibujos esquemáticos, pero siguen la misma lógica que un microscopio real con análisis automático.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Limpio o sucio?</h3></div><p class="hint">Elige un conector de la bandeja y míralo al microscopio, con sus zonas marcadas. Decide: conectarlo, limpiarlo en seco, limpiarlo en húmedo o descartarlo. Después de limpiar, vuelve a mirar. Abajo verás cuánta pérdida agrega cada conector que decidiste conectar y si tu instalación queda dentro del margen.</p><style>
+[id="11-lab-2"] .g11b-wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="11-lab-2"] .g11b-wrap{grid-template-columns:minmax(0,1fr)}}
+[id="11-lab-2"] svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto;border-radius:50%;font-family:var(--f-display)}
+[id="11-lab-2"] svg .g11b-fondo{fill:var(--ink);opacity:.9}
+[id="11-lab-2"] svg .g11b-fer{fill:var(--paper)}
+[id="11-lab-2"] svg .g11b-zc{fill:none;stroke:var(--c-tra);stroke-width:1;stroke-dasharray:3 3}
+[id="11-lab-2"] svg .g11b-zb{fill:none;stroke:var(--c-red);stroke-width:1.2;stroke-dasharray:4 3}
+[id="11-lab-2"] svg .g11b-za{fill:none;stroke:var(--c-apl);stroke-width:1.4}
+[id="11-lab-2"] svg .g11b-clad{fill:var(--card);stroke:var(--line);stroke-width:1}
+[id="11-lab-2"] svg .g11b-core{fill:var(--muted);opacity:.55}
+[id="11-lab-2"] svg .g11b-pol{fill:var(--ink)}
+[id="11-lab-2"] svg .g11b-gra{fill:var(--c-fis);opacity:.45}
+[id="11-lab-2"] svg .g11b-ray{stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round}
+[id="11-lab-2"] svg .g11b-pic{fill:none;stroke:var(--ink);stroke-width:1.6}
+[id="11-lab-2"] svg .g11b-zt{font-size:11px;font-weight:700}
+[id="11-lab-2"] .g11b-lbl{font:600 .82rem var(--f-display);color:var(--muted);margin:0}
+[id="11-lab-2"] .g11b-ana{font:500 .86rem var(--f-mono);display:grid;gap:3px;background:var(--paper);border-radius:8px;padding:10px 12px}
+[id="11-lab-2"] .g11b-ana b.ok{color:var(--good)} [id="11-lab-2"] .g11b-ana b.no{color:var(--warm)}
+[id="11-lab-2"] .g11b-col{display:grid;gap:10px;min-width:0}
+</style>
+<p class="g11b-lbl">La bandeja de conectores:</p>
+<div class="btns" id="g11b-bandeja"></div>
+<div class="g11b-wrap">
+  <svg id="g11b-svg" viewBox="0 0 260 260" role="img" aria-label="Imagen al microscopio de la punta del conector elegido, con las zonas A, B y C marcadas"></svg>
+  <div class="g11b-col">
+    <div class="g11b-ana" id="g11b-ana" aria-live="polite"></div>
+    <div class="btns">
+      <button type="button" id="g11b-seco">Limpiar en seco</button>
+      <button type="button" id="g11b-hum">Limpiar en húmedo</button>
+      <button type="button" class="primary" id="g11b-con">Conectar</button>
+      <button type="button" id="g11b-des">Descartar</button>
+    </div>
+  </div>
+</div>
+<div class="readout texto" id="g11b-out" aria-live="polite"></div>
+<p class="hint">Imágenes esquemáticas y pérdidas de ejemplo. El análisis automático imita la idea de la IEC 61300-3-35: nada en la zona A, solo marcas pequeñas en la B; las de afuera se limpian, pero no deciden. Un conector limpio en buen estado pierde unos 0,4 dB, el valor de diseño del capítulo 4.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira conectores sucios y limpios de verdad</h3></div><p>La Fiber Optic Association (FOA), una asociación técnica sin fines de lucro que forma instaladores de fibra, publica gratis su guía de referencia. Abre su página sobre <a href="https://www.thefoa.org/tech/ref/termination/cleaning.html" target="_blank" rel="noopener">limpieza de conectores</a> y la nota de un fabricante de instrumentos sobre los <a href="https://www.flukenetworks.com/blog/cabling-chronicles/easier-fiber-end-face-inspection" target="_blank" rel="noopener">cambios de la norma IEC 61300-3-35</a> (las dos en inglés; el traductor del navegador sirve).</p><ol class="steps"><li><span>En la página de la FOA, busca las tres fotos de conectores (suciedad, contaminación y limpio) y describe con tus palabras qué diferencia ves en el centro.</span></li><li><span>Anota qué dice la guía sobre las tapas guardapolvo, el aire comprimido y el alcohol isopropílico.</span></li><li><span>En la nota sobre la norma, busca qué zonas dejaron de decidir si un conector pasa o falla en la edición de 2022 y por qué.</span></li></ol><p><b>Qué observar:</b> las fotos de la FOA muestran lo que este capítulo describe: en un conector limpio el núcleo es un punto oscuro y nítido; en uno sucio aparecen manchas y partículas encima o alrededor. La guía insiste en limpiar antes de cada conexión y de cada medición, y la norma se concentra en el núcleo y el revestimiento porque es ahí donde pasa la luz. Si una página cambió de lugar, busca «FOA cleaning connectors» o «IEC 61300-3-35 2022».</p></div></section>
+<section><h2>Certificar una instalación: la medición que queda registrada</h2><div class="prose"><p>La otra mitad del trabajo es medir <b>cuando todo está bien</b>, al terminar cada obra y cada instalación, y guardar el número. A eso se le llama <b>certificar</b> (<i>certify</i>), y esa medición es la referencia de los próximos veinte años.</p><h3>Al construir la planta</h3><p>Cuando la cuadrilla termina de tender y empalmar la troncal y la distribución del barrio, y antes de que haya un solo cliente, se mide cada fibra con dos instrumentos:</p><ul><li><b>Una fuente de luz y un medidor</b> (<i>light source and power meter</i>, o en un solo equipo <i>optical loss test set</i>, OLTS): la fuente pone una luz conocida en una punta y el medidor la lee en la otra. La diferencia es la <b>pérdida de inserción</b> (<i>insertion loss</i>) del tramo, que se compara con la calculada, en 1310 y 1550 nm. La norma de referencia es la IEC 61280-4-2.</li><li><b>Un OTDR</b>, que dibuja la fibra entera con cada empalme y conector, como explica el capítulo 12. Esa primera traza, la <b>traza de referencia</b> (<i>baseline trace</i>), se guarda.</li></ul><h3>Al instalar cada casa</h3><p>Cuando el técnico conecta una casa nueva, su última tarea antes de irse es medir en la roseta con el medidor PON, con la ONT funcionando, y registrar:</p><ul><li>la <b>potencia de bajada</b> en 1490 nm (y en 1550 si hay video) y la de <b>subida</b> de la ONT en 1310;</li><li>la <b>caja y el puerto</b> donde conectó la acometida, para que el mapa de la planta y el sistema de la OLT digan lo mismo (el capítulo <a href="https://aaramirez.github.io/telco/37-la-planta-en-el-mapa.html" target="_blank" rel="noopener">La planta en el mapa</a> de «Cómo funciona un telco» cuenta por qué importa);</li><li>la <b>imagen del microscopio</b> del conector de la roseta, si su sonda la guarda;</li><li>y la hora, el técnico y la orden de trabajo.</li></ul><p>Para aceptar la instalación, Fibra Ejemplo pide dos condiciones, que son un criterio de ejemplo y no una norma: que la bajada llegue a <b>−24 dBm o más</b>, para dejar al menos 3 dB de margen sobre el borde de −27 de una ONT clase B+, y que quede <b>a no más de 2 dB del valor que calculó el diseño</b> para esa casa. Una casa de la manzana 32 que mida −23,9 dBm pasa la primera regla, pero falla la segunda: el diseño decía −21,6, y faltan 2,3 dB que alguien dejó en un conector sucio o en una acometida mal tendida. Mejor encontrarlos hoy.</p></div><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:760px" role="img" aria-label="Flujo de la certificación de una instalación con cuatro participantes: el técnico, el medidor PON, la aplicación de órdenes de trabajo y los sistemas del operador. Uno: el técnico intercala el medidor. Dos: lee la bajada y la subida. Tres: las carga en la orden con la caja, el puerto y la foto del conector. Cuatro: la aplicación las compara con el diseño y el criterio de aceptación. Cinco: si pasan, la orden se cierra y el puerto queda confirmado en el mapa. Seis: si no, la aplicación pide revisar antes de cerrar. Al final, la OLT vigila esa ONT con ese número como referencia">
+  <defs>
+    <marker id="gp11-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="gp11-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="gp11-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="40" y="14" width="140" height="52" rx="10" class="d-casa"/><text x="110" y="38" text-anchor="middle" class="t t-b">Técnico</text><text x="110" y="55" text-anchor="middle" class="t t-s">en la roseta</text>
+  <rect x="250" y="14" width="140" height="52" rx="10" class="c-fis"/><text x="320" y="38" text-anchor="middle" class="t t-b">Medidor PON</text><text x="320" y="55" text-anchor="middle" class="t t-s">de paso</text>
+  <rect x="460" y="14" width="160" height="52" rx="10" class="d-sis"/><text x="540" y="38" text-anchor="middle" class="t t-b">App de órdenes</text><text x="540" y="55" text-anchor="middle" class="t t-s">en el teléfono</text>
+  <rect x="690" y="14" width="160" height="52" rx="10" class="d-sis"/><text x="770" y="38" text-anchor="middle" class="t t-b">Sistemas</text><text x="770" y="55" text-anchor="middle" class="t t-s">mapa y gestor de OLT</text>
+  <line x1="110" y1="66" x2="110" y2="420" class="vida"/>
+  <line x1="320" y1="66" x2="320" y2="420" class="vida"/>
+  <line x1="540" y1="66" x2="540" y2="420" class="vida"/>
+  <line x1="770" y1="66" x2="770" y2="420" class="vida"/>
+
+  <line x1="110" y1="104" x2="318" y2="104" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp11-5-fis)"/><text x="118" y="96" class="t t-s">① lo intercala</text>
+  <line x1="320" y1="144" x2="112" y2="144" class="ln s-fis" style="stroke-width:2.4" marker-end="url(#gp11-5-fis)"/><text x="312" y="136" text-anchor="end" class="t t-s">② 1490: −21,0 · 1310: +2,1</text>
+  <line x1="110" y1="190" x2="538" y2="190" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#gp11-5-apl)"/><text x="118" y="182" class="t t-s">③ potencias, caja M32, puerto 16, foto del conector</text>
+  <path d="M540 214 h40 v30 h-38" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gp11-5-apl)"/><text x="590" y="226" class="t t-s">④ compara con el diseño (−21,6)</text><text x="590" y="242" class="t t-s">y con el criterio (≥ −24, ±2 dB)</text>
+  <line x1="540" y1="286" x2="768" y2="286" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#gp11-5-apl)"/><text x="548" y="278" class="t t-s">⑤ pasa: cierra la orden</text><text x="548" y="304" class="t t-xs t-m">el puerto queda confirmado en el mapa</text>
+  <line x1="540" y1="340" x2="112" y2="340" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#gp11-5-w)"/><text x="532" y="332" text-anchor="end" class="t t-s k-warm">⑥ no pasa: revisa antes de cerrar</text>
+  <rect x="630" y="370" width="290" height="40" rx="8" class="caja"/><text x="775" y="388" text-anchor="middle" class="t t-s">la OLT vigila la ONT desde este número:</text><text x="775" y="403" text-anchor="middle" class="t t-s t-b">la referencia de los próximos años</text>
+  <g class="t t-xs t-b">
+    <path d="M880 90v70" class="ln s-fis" style="stroke-width:3"/><text x="890" y="122" class="k-fis">MEDIR</text>
+    <path d="M880 176v150" class="ln s-apl" style="stroke-width:3"/><text x="890" y="250" class="k-apl">REGISTRAR</text>
+  </g>
+</svg></div><figcaption><b>Del medidor al registro.</b> Cuatro participantes: el técnico en la roseta, el medidor PON, la aplicación de órdenes de trabajo en su teléfono y los sistemas del operador (el mapa de la planta y el gestor de la OLT). El tiempo corre hacia abajo. ① El técnico intercala el medidor y ② lee las potencias de bajada y de subida. ③ Las carga en la orden con la caja, el puerto y la foto del conector. ④ La aplicación las compara con el valor de diseño de esa casa y con el criterio de aceptación. ⑤ Si pasan, la orden se cierra y el puerto queda confirmado en el mapa; ⑥ si no, la aplicación pide revisar antes de cerrar. Al final, la OLT empieza a vigilar esa ONT con el mismo número como punto de partida.</figcaption></figure><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región tenía muchas visitas repetidas en instalaciones nuevas: clientes que a las pocas semanas reclamaban cortes intermitentes. Al revisar, encontró que la medición de cierre se hacía con la ONT, leyendo el dato que mostraba el equipo, y se anotaba a mano solo si el técnico se acordaba. Cambió dos cosas: entregó microscopios a todas las cuadrillas de instalación y obligó a cargar la lectura del medidor y la foto del conector en la orden antes de poder cerrarla, con un aviso automático si la potencia quedaba lejos del diseño. Los primeros meses hubo quejas por el tiempo extra de cada instalación; después, las visitas repetidas por problemas de luz bajaron de forma clara. Y ganó algo más: una medición de referencia para cada casa, que el NOC usa para saber si una potencia «baja» es nueva o siempre fue así.</p></div><div class="prose"><p>Volviendo a Marta: antes de medir, abrió la orden de instalación de esa casa. La medición de cierre decía −21,0 dBm, así que los 4,8 dB que faltaban eran nuevos: buscaba algo que había cambiado, y el conector engrasado de la roseta era justo eso.</p><p>La idea con la que cierra este capítulo es la costumbre que más fallas evita en toda la planta: <b>inspeccionar, limpiar y después conectar; la mitad de las fallas de luz se evitan antes de que existan.</b> Y cuando la medición se hace bien y se guarda, cada número futuro tiene con qué compararse.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué ventaja tiene un medidor PON frente a un medidor de potencia común?</summary><p>Se intercala entre la fibra y la ONT sin cortar el servicio, separa los colores con filtros (1490, 1550 y 1310 nm) y mide la ráfaga de subida de la ONT, que un medidor común no puede ver.</p></details><details><summary>¿Por qué un medidor común conectado a la fibra de la roseta no puede medir la subida?</summary><p>Porque la ONT está desconectada de la red y no transmite: espera la señal de la OLT para encender su láser. Además, el medidor común no ve ráfagas sino un promedio.</p></details><details><summary>La roseta de una casa mide −25 dBm, la salida de su caja mide lo esperado (−20,9 dBm) y las demás casas de la caja están bien. ¿Dónde está el problema?</summary><p>Entre la caja y la roseta: en la acometida, en el conector de la caja o en el de la roseta.</p></details><details><summary>¿Por qué una mota de polvo de 8 micras puede arruinar un conector?</summary><p>Porque el núcleo de la fibra monomodo mide unas 9 micras: la mota puede tapar buena parte del camino de la luz y, apretada entre dos caras, rayarlas.</p></details><details><summary>¿Cuál es el orden correcto para conectar una fibra?</summary><p>Inspeccionar las dos caras, limpiar si hace falta, volver a inspeccionar y solo entonces conectar; si queda un daño en el núcleo, cambiar el conector.</p></details><details><summary>¿Para qué sirve guardar la medición de cierre de cada instalación?</summary><p>Para tener una referencia: cuando años después la potencia de esa casa baje, se sabe si el cambio es nuevo y cuánto vale.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son las clases de láser (1, 2, 3R, 3B, 4) y en cuál suelen estar un localizador visual y un amplificador de video de 1550 nm?<small>Pista: busca «IEC 60825-1 clases de láser».</small></li><li>¿Por qué un fotodetector de germanio o de InGaAs responde distinto a cada longitud de onda?<small>Pista: busca «responsividad fotodiodo InGaAs curva».</small></li><li>¿Qué es la pérdida de retorno (<i>return loss</i>) de un conector y por qué los conectores APC la mejoran tanto frente a los UPC?<small>Pista: busca «return loss APC UPC dB».</small></li><li>¿Cómo funciona por dentro un limpiador de un clic y cuántas limpiezas dura uno?<small>Pista: busca «one-click fiber cleaner how it works».</small></li><li>¿Qué es el método de «un latiguillo de referencia» para medir la pérdida de un tramo y por qué cambia el resultado según cuántos latiguillos se usen?<small>Pista: busca «one jumper reference method fiber loss».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/17-la-fibra-y-la-red-de-distribucion-optica.html" target="_blank" rel="noopener">La fibra y la red de distribución óptica, capítulo 17 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.thefoa.org/tech/ref/testing/test/power.html" target="_blank" rel="noopener">Medir la potencia óptica, guía de referencia de la FOA (inglés) <small>referencia</small></a><a class="vid" href="https://www.thefoa.org/tech/ref/termination/cleaning.html" target="_blank" rel="noopener">Limpieza de conectores, guía de referencia de la FOA (inglés) <small>referencia</small></a><a class="vid" href="https://www.flukenetworks.com/blog/cabling-chronicles/easier-fiber-end-face-inspection" target="_blank" rel="noopener">Los cambios de la norma IEC 61300-3-35 de inspección de conectores (Fluke Networks, inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/olt/11-vigilar-la-olt.html" target="_blank" rel="noopener">Vigilar la OLT: alarmas, potencias y estadísticas del puerto, en el curso OLT <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const P=[
+    {n:'Puerto de la OLT',x:72,e:3.0},
+    {n:'Entrada del armario',x:190,e:1.55},
+    {n:'Salida del armario',x:262,e:-9.35},
+    {n:'Entrada de la caja',x:420,e:-10.0},
+    {n:'Salida de la caja',x:492,e:-20.9},
+    {n:'Roseta',x:588,e:-21.6}];
+  const T=['Puerto o módulo de la OLT','Troncal (central → armario)','Splitter del armario','Distribución (armario → caja)','Splitter o puerto de la caja','Acometida o roseta','La planta está bien'];
+  // d: pérdida extra por punto; corte: desde qué punto no hay luz
+  const C=[
+    {d:[0,0,0,0,0,4.8],t:5,ex:'Un conector engrasado en la roseta: hasta la salida de la caja todo coincide con el diseño, y en la roseta faltan casi 5 dB. Se limpia (y se inspecciona) el conector de la roseta y el de la ONT.'},
+    {d:[0,0,0,0,3.2,3.2],t:4,ex:'El puerto de la caja donde se conectó la acometida estaba sucio: la entrada de la caja está bien y su salida ya llega 3 dB baja. Se limpia el adaptador de la caja y el conector de la acometida; las otras 7 casas de ese splitter de la caja no se tocan.'},
+    {d:[0,0,0,2.1,2.1,2.1],t:3,ex:'La salida del armario está bien y la entrada de la caja ya llega 2 dB baja: el problema está en el cable de distribución, quizás una curva en una grapa o un empalme. Ojo: esa fibra alimenta uno de los dos splitters de la caja, así que afecta a sus 8 casas, aunque solo una haya llamado. El OTDR del capítulo 12 dice a cuántos metros.'},
+    {d:[0,0,0,4.5,4.5,4.5],t:3,ex:'Después de la lluvia, 4,5 dB menos desde la entrada de la caja: típico de agua en una caja de empalme del cable de distribución. Hay que abrirla, secarla y rehacer los empalmes; están en riesgo todas las casas cuyas fibras pasan por esa caja de empalme.'},
+    {d:[0,0,0,0,0,0],c:5,t:5,ex:'Hasta la salida de la caja todo está bien y en la roseta no llega nada: la acometida está cortada o desconectada. Con el localizador de luz roja se ve en qué punto del cable se escapa la luz.'},
+    {d:[5,5,5,5,5,5],t:0,ex:'Todo llega 5 dB bajo desde el primer punto: el módulo óptico del puerto emite menos de lo que debe. Le pasa a las 64 casas del puerto. Se cambia el módulo en la central (el curso OLT cuenta cómo); la calle no tiene nada.'},
+    {d:[0,0,0,0,0,0],t:6,ex:'Todos los puntos coinciden con el diseño, también la roseta (−21,6). Si la ONT dice −29, el que mide mal es su receptor, o hay un problema dentro de la casa: el latiguillo entre la roseta y la ONT, o la propia ONT. La planta está bien.'}];
+  let caso=0, med={}, n=0, resp=null;
+  const f=x=>(x=Math.abs(x)<0.05?0:x,(x>0?'+':'')+(Math.abs(x*10-Math.round(x*10))>0.01&&Math.abs(x*20-Math.round(x*20))<0.01?x.toFixed(2):x.toFixed(1))).replace('.',',').replace('-','−');
+  const ruido={};
+  function lectura(i){const c=C[caso];if(c.c!==undefined&&i>=c.c)return null;if(ruido[i]===undefined)ruido[i]=(Math.random()-.5)*.2;return P[i].e-c.d[i]+ruido[i];}
+  function dibujar(){
+    let h='<path d="M58 120 H604" class="g11a-f"/>';
+    h+='<rect x="14" y="98" width="46" height="44" rx="6" class="g11a-olt"/><text x="37" y="125" text-anchor="middle" class="g11a-t">OLT</text>';
+    h+='<rect x="205" y="102" width="44" height="36" rx="6" class="g11a-spl"/><text x="227" y="125" text-anchor="middle" class="g11a-t">1:8</text>';
+    h+='<rect x="435" y="102" width="44" height="36" rx="6" class="g11a-spl"/><text x="457" y="125" text-anchor="middle" class="g11a-t">1:8</text>';
+    h+='<rect x="604" y="100" width="40" height="40" rx="6" class="g11a-casa"/><text x="624" y="125" text-anchor="middle" class="g11a-t">casa</text>';
+    h+='<text x="120" y="160" text-anchor="middle" class="g11a-s">troncal 3 km</text><text x="227" y="160" text-anchor="middle" class="g11a-s">armario</text><text x="340" y="160" text-anchor="middle" class="g11a-s">distribución 1,4 km</text><text x="457" y="160" text-anchor="middle" class="g11a-s">caja NAP</text><text x="556" y="160" text-anchor="middle" class="g11a-s">acometida</text>';
+    if(resp!==null){const z=[[10,80],[80,205],[205,249],[249,435],[435,479],[479,598],[598,650]][C[caso].t];h+='<rect x="'+z[0]+'" y="92" width="'+(z[1]-z[0])+'" height="56" rx="6" class="g11a-tr"/>';}
+    P.forEach((p,i)=>{
+      const m=med[i]; let cls='g11a-p';
+      if(m!==undefined){cls+=(m===null||p.e-m>1)?' mal':' bien';}
+      h+='<circle cx="'+p.x+'" cy="120" r="7" class="'+cls+'"/>';
+      const y=i%2?36:62, an=i===0?'start':i===5?'end':'middle', ax=i===0?p.x-58:i===5?p.x+60:p.x;
+      h+='<text x="'+ax+'" y="'+(y-16)+'" text-anchor="'+an+'" class="g11a-s">'+p.n+'</text>';
+      if(m!==undefined)h+='<text x="'+ax+'" y="'+y+'" text-anchor="'+an+'" class="g11a-v '+((m===null||p.e-m>1)?'mal':'bien')+'">'+(m===null?'sin luz':f(m))+'</text>';
+      h+='<line x1="'+p.x+'" y1="'+(y+4)+'" x2="'+p.x+'" y2="110" class="g11a-p" style="stroke-dasharray:2 3"/>';
+      h+='<text x="'+ax+'" y="'+(i%2?192:204)+'" text-anchor="'+an+'" class="g11a-s">esp. '+f(p.e)+'</text>';
+    });
+    $('#g11a-svg').innerHTML=h;
+  }
+  function texto(){
+    let s='<span class="big">Mediciones: '+n+'</span>';
+    const ks=Object.keys(med).map(Number).sort((a,b)=>a-b);
+    if(!ks.length)s+='<span>Elige un punto. Empieza por donde tenga más sentido: el técnico suele llegar primero a la casa.</span>';
+    ks.forEach(i=>{const m=med[i];s+='<span>'+P[i].n+': '+(m===null?'sin luz (menos de −50 dBm)':f(m)+' dBm')+' · esperado '+f(P[i].e)+(m!==null?' · diferencia '+f(m-P[i].e)+' dB':'')+'</span>';});
+    if(resp!==null){const ok=resp===C[caso].t;s+='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Correcto: ':'No es ese tramo. La respuesta: ')+T[C[caso].t]+'.</span><span>'+C[caso].ex+'</span>';
+      if(ok)s+='<span>'+(n<=3?'Lo encontraste con '+n+' mediciones: muy eficiente.':'Te tomó '+n+' mediciones. Con la regla «el tramo está entre el último punto malo y el primero bueno» suelen bastar tres.')+'</span>';}
+    $('#g11a-out').innerHTML=s;
+  }
+  function reset(){med={};n=0;resp=null;for(const k in ruido)delete ruido[k];dibujar();texto();}
+  P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.n;b.addEventListener('click',()=>{if(med[i]===undefined)n++;med[i]=lectura(i);dibujar();texto();});$('#g11a-pts').appendChild(b);});
+  T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{resp=i;[...$('#g11a-tramos').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));dibujar();texto();});$('#g11a-tramos').appendChild(b);});
+  $('#g11a-caso').addEventListener('change',e=>{caso=+e.target.value;[...$('#g11a-tramos').children].forEach(x=>x.setAttribute('aria-pressed','false'));reset();});
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // escala: 1 µm = 1 px; centro 130,130; zona A r12.5, B r55, C r67.5; revestimiento r62.5; núcleo r4.5
+  const base=()=>([
+    {n:'Latiguillo nuevo, recién sacado de su bolsa',m:[]},
+    {n:'Puerto de la caja que quedó sin tapa',m:[{k:'pol',x:96,y:40,r:3},{k:'pol',x:200,y:150,r:4},{k:'pol',x:150,y:205,r:2.5},{k:'pol',x:170,y:100,r:2},{k:'pol',x:60,y:170,r:3.5}]},
+    {n:'Roseta de la manzana 27',m:[{k:'gra',x:136,y:128,rx:20,ry:13}]},
+    {n:'Latiguillo que estuvo en el piso',m:[{k:'pol',x:131,y:128,r:3.5},{k:'pol',x:115,y:150,r:2}]},
+    {n:'Latiguillo viejo del armario',m:[{k:'ray'}]},
+    {n:'Conector con una picadura en el borde',m:[{k:'pic',x:168,y:112,r:1.6}]}]);
+  let C=base(), sel=0, dec={};
+  const zona=(x,y)=>{const d=Math.hypot(x-130,y-130);return d<=12.5?'A':d<=55?'B':d<=67.5?'C':'D';};
+  function analisis(c){
+    const z={A:0,B:0,Bg:0,C:0,D:0};
+    c.m.forEach(m=>{
+      if(m.k==='ray'){z.A++;return;}
+      if(m.k==='gra'){z.A+=m.corrida?0:1;if(m.corrida){z.A++;}return;}
+      const q=zona(m.x,m.y);
+      if(q==='B'&&(m.r||0)*2>5)z.Bg++;else z[q]++;
+    });
+    const pasa=z.A===0&&z.Bg===0;
+    return {z,pasa};
+  }
+  function perdida(c){
+    let p=0.4;
+    c.m.forEach(m=>{
+      if(m.k==='ray')p+=2.2;
+      else if(m.k==='gra')p+=m.corrida?1.7:4.5;
+      else if(m.k==='pol'){const q=zona(m.x,m.y);p+=q==='A'?1.2:q==='B'?0.15:0.05;}
+      else if(m.k==='pic')p+=0.0;
+    });
+    return Math.round(p*10)/10;
+  }
+  const limpiable=c=>c.m.some(m=>m.k==='pol'||m.k==='gra');
+  const danado=c=>c.m.some(m=>m.k==='ray');
+  const f=x=>x.toFixed(1).replace('.',',');
+  function dibujar(){
+    const c=C[sel];
+    let h='<rect width="260" height="260" class="g11b-fondo"/><circle cx="130" cy="130" r="128" class="g11b-fer"/>';
+    h+='<circle cx="130" cy="130" r="67.5" class="g11b-zc"/><circle cx="130" cy="130" r="62.5" class="g11b-clad"/><circle cx="130" cy="130" r="55" class="g11b-zb"/><circle cx="130" cy="130" r="12.5" class="g11b-za"/><circle cx="130" cy="130" r="4.5" class="g11b-core"/>';
+    c.m.forEach(m=>{
+      if(m.k==='pol')h+='<circle cx="'+m.x+'" cy="'+m.y+'" r="'+m.r+'" class="g11b-pol"/>';
+      if(m.k==='gra')h+=m.corrida?'<ellipse cx="'+m.x+'" cy="'+m.y+'" rx="34" ry="16" transform="rotate(-20 '+m.x+' '+m.y+')" class="g11b-gra" style="opacity:.3"/>':'<ellipse cx="'+m.x+'" cy="'+m.y+'" rx="'+m.rx+'" ry="'+m.ry+'" class="g11b-gra"/>';
+      if(m.k==='ray')h+='<path d="M92 158 Q128 132 174 96" class="g11b-ray"/>';
+      if(m.k==='pic')h+='<circle cx="'+m.x+'" cy="'+m.y+'" r="'+m.r+'" class="g11b-pic"/>';
+    });
+    h+='<text x="138" y="122" class="g11b-zt" style="fill:var(--c-apl)">A</text><text x="176" y="92" class="g11b-zt" style="fill:var(--c-red)">B</text><text x="186" y="66" class="g11b-zt" style="fill:var(--c-tra)">C</text><text x="214" y="44" class="g11b-zt" style="fill:var(--muted)">D</text>';
+    $('#g11b-svg').innerHTML=h;
+    const a=analisis(c);
+    let s='<span>'+(sel+1)+'. '+c.n+'</span>';
+    s+='<span>Zona A (núcleo): '+(a.z.A?a.z.A+' defecto(s)':'sin defectos')+'</span>';
+    s+='<span>Zona B (revestimiento): '+(a.z.B+a.z.Bg)+' marca(s)'+(a.z.Bg?', alguna grande':'')+'</span>';
+    s+='<span>Zonas C y D: '+(a.z.C+a.z.D)+' partícula(s) suelta(s)</span>';
+    s+='<span>Resultado: <b class="'+(a.pasa?'ok':'no')+'">'+(a.pasa?'PASA':'FALLA')+'</b>'+(a.pasa&&(a.z.C+a.z.D)?' (pero conviene limpiar lo de afuera)':'')+'</span>';
+    if(dec[sel])s+='<span>Ya decidiste: '+dec[sel].t+'</span>';
+    $('#g11b-ana').innerHTML=s;
+    [...$('#g11b-bandeja').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));
+  }
+  function resumen(msg){
+    const ks=Object.keys(dec).map(Number);
+    let tot=0,nc=0,err=[];
+    ks.forEach(i=>{const d=dec[i];if(d.con){tot+=d.p;nc++;if(!d.ok)err.push((i+1)+' (conectado con '+d.motivo+')');}else if(!d.ok)err.push((i+1)+' (descartado sin necesidad)');});
+    let s='';
+    if(msg)s+='<span class="'+(msg.ok?'ok':'warn')+'">'+msg.t+'</span>';
+    s+='<span class="big">Decididos: '+ks.length+' de 6 · conectados: '+nc+' · pérdida de esos conectores: '+f(tot)+' dB (el diseño cuenta 0,4 dB por conector: '+f(nc*0.4)+' dB)</span>';
+    if(nc){const extra=tot-nc*0.4;s+='<span>'+(extra>0.5?'Sobran '+f(extra)+' dB de pérdida: la casa del fondo bajaría de −21,6 a '+f(-21.6-extra).replace(/^/,'−').replace('−-','−')+' dBm y perdería esa parte de su margen.':'Tu camino queda como dice el diseño.')+'</span>';}
+    if(err.length)s+='<span class="warn">Para revisar: '+err.join('; ')+'.</span>';
+    if(ks.length===6&&!err.length)s+='<span class="ok">Bandeja completa sin errores: así se evita la mitad de las fallas de luz.</span>';
+    $('#g11b-out').innerHTML=s;
+  }
+  function decidir(con){
+    const c=C[sel], a=analisis(c), p=perdida(c);
+    let ok,motivo='',t;
+    if(con){ok=a.pasa&&!c.m.some(m=>m.k==='pol');motivo=danado(c)?'un rayón en el núcleo':c.m.some(m=>m.k==='gra')?'grasa':c.m.some(m=>m.k==='pol')?'polvo':'';
+      t='conectado ('+f(p)+' dB)';
+      resumen({ok,t:ok?'Conector '+(sel+1)+' conectado: pierde '+f(p)+' dB, como uno sano.':'Conector '+(sel+1)+' conectado con '+motivo+': pierde '+f(p)+' dB'+(motivo==='polvo'?', y el polvo de afuera migra al centro y se pasa al otro conector':'')+'.'});
+    }else{ok=danado(c);t='descartado';
+      resumen({ok,t:ok?'Bien descartado: un rayón en el núcleo no se limpia.':'Este conector no estaba dañado: '+(limpiable(c)?'bastaba con limpiarlo.':'podía usarse tal como estaba.')});}
+    dec[sel]={con,ok,p,t,motivo};dibujar();
+  }
+  function limpiar(hum){
+    const c=C[sel];
+    if(!c.m.length){resumen({ok:true,t:'Ya estaba limpio: limpiar no hace daño, pero tampoco cambia nada. Inspecciónalo y conéctalo.'});return;}
+    let quedo=[];let txt;
+    c.m.forEach(m=>{
+      if(m.k==='pol')return;
+      if(m.k==='gra'){if(hum)return; if(!m.corrida){m.corrida=true;m.x=128;m.y=134;} quedo.push(m);return;}
+      quedo.push(m);
+    });
+    const habia=c.m.length;c.m=quedo;
+    if(danado(c))txt='Limpiaste, pero el rayón sigue: es un daño del vidrio, no suciedad.';
+    else if(c.m.some(m=>m.k==='gra'))txt='La limpieza en seco corrió la grasa sobre el núcleo: ahora hace falta limpiar en húmedo.';
+    else if(c.m.length<habia)txt='Limpio. Vuelve a mirar el análisis antes de conectar.';
+    else txt='No había nada que sacar con '+(hum?'alcohol':'la limpieza en seco')+'; una picadura pequeña en el revestimiento no se limpia ni impide usarlo.';
+    resumen({ok:true,t:txt});dibujar();
+  }
+  C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent='Conector '+(i+1);b.addEventListener('click',()=>{sel=i;dibujar();});$('#g11b-bandeja').appendChild(b);});
+  $('#g11b-seco').addEventListener('click',()=>limpiar(false));
+  $('#g11b-hum').addEventListener('click',()=>limpiar(true));
+  $('#g11b-con').addEventListener('click',()=>decidir(true));
+  $('#g11b-des').addEventListener('click',()=>decidir(false));
+  dibujar();resumen(null);
+})();
+</script>
+</body>
+</html>

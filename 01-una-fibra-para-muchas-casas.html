@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una fibra, muchas casas · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="una-fibra-para-muchas-casas">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 13</span><h1>Una fibra para muchas casas: la idea de la red óptica pasiva</h1><p class="lede">El operador no tiende una fibra por cliente: tiende una y la reparte con pedazos de vidrio que no llevan electricidad. Este capítulo explica por qué esa idea hace rentable la fibra hasta la casa, qué complica y qué parte de la red es de este curso.</p></header>
+<section><div class="prose"><p>En la oficina de ingeniería de Fibra Ejemplo hay un plano nuevo sobre la mesa: un barrio de 512 casas que todavía huele a cemento fresco. La gerencia comercial quiere vender fibra ahí en seis meses. La pregunta de finanzas es directa: «¿Cuántas fibras hay que tender desde la central y cuántos equipos hay que comprar?».</p><p>Una respuesta ingenua sería «512 fibras y 512 puertos, una por casa». La respuesta real es otra: <b>8 fibras y 8 puertos</b>. El resto lo hacen unos pequeños divisores de vidrio, sin enchufe, que reparten la luz por las calles. Este curso explica cómo es posible, qué cuesta y qué hay que cuidar para que funcione durante décadas.</p><p>Este capítulo dibuja el mapa: las tres piezas de la red, por qué compartir la fibra es la decisión que hace rentable el negocio, qué significa que la red sea «pasiva», qué parte de todo esto es de este curso y cuál de otros, y el barrio que vamos a construir de punta a punta.</p></div></section>
+<section><h2>El mapa en un minuto: OLT, red de distribución y ONT</h2><div class="prose"><p>«Cómo funciona un telco» dedica dos capítulos a esta red: <a href="https://aaramirez.github.io/telco/17-la-fibra-y-la-red-de-distribucion-optica.html" target="_blank" rel="noopener">La fibra y la red de distribución óptica</a> (capítulo 17) y <a href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro</a> (capítulo 18). Si no los leíste, este es el resumen.</p><p>La red que lleva fibra hasta la casa se llama <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar). Casi toda la FTTH del mundo usa una <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva): una red en la que una sola fibra que sale de la central se reparte entre muchas casas. Tiene tres piezas:</p><ul><li><b>La OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo de la central que emite la luz hacia las casas y escucha la que vuelve. Cada OLT tiene tarjetas, y cada tarjeta tiene varios <b>puertos PON</b> (<i>PON ports</i>), las salidas de luz que alimentan, cada una, a un grupo de casas.</li><li><b>La ODN</b> (<i>Optical Distribution Network</i>, red de distribución óptica), todo lo que está entre la central y la casa: kilómetros de fibra, cajas en postes y fachadas, empalmes, conectores y <b>splitters</b> (divisores ópticos), unas piezas de vidrio que toman la luz de una fibra y la reparten en 2, 4, 8, 16, 32 o 64 fibras.</li><li><b>La ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo que el técnico instala en la casa, donde la luz se convierte en datos para el Wi-Fi, el teléfono y el decodificador. La norma también lo llama <b>ONU</b> (<i>Optical Network Unit</i>, unidad de red óptica), sobre todo cuando atiende a varios clientes; en la práctica, las dos palabras se usan casi como sinónimos.</li></ul><p>Por la misma fibra viajan los dos sentidos a la vez, con dos «colores» de luz distintos: en <b>GPON</b> (<i>Gigabit-capable Passive Optical Network</i>, red óptica pasiva con capacidad de gigabits), la variante más instalada, la luz baja hacia las casas con una <b>longitud de onda</b> (<i>wavelength</i>) de 1490 nanómetros (nm) y sube hacia la central con una de 1310 nm. El capítulo 3 explica qué son esos números.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 346" style="min-width:760px" role="img" aria-label="Dónde estamos: la red de un operador FTTH de izquierda a derecha. En la central, Internet, el BNG y la OLT, atenuados porque tienen su propio curso; en la calle, la red de distribución óptica resaltada, con la fibra troncal, un splitter en un armario, un splitter en una caja y la acometida; en la casa, la ONT, atenuada. Solo la central y la casa tienen electricidad. Debajo de la fibra, la luz de bajada a 1490 nm hacia la casa y la de subida a 1310 nm hacia la central">
+  <defs>
+    <marker id="gp11-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <symbol id="gp11-enchufe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v3"/></g></symbol>
+    <symbol id="gp11-spl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 12h5M8 7v10l9-5z"/><path d="M17 12l4-5M17 12h4M17 12l4 5"/></g></symbol>
+  </defs>
+
+  <rect x="10" y="40" width="680" height="270" rx="12" class="d-oper" style="fill-opacity:.35"/>
+  <text x="24" y="62" class="t t-xs t-b k-oper">RED DEL OPERADOR</text>
+  <text x="24" y="80" class="t t-s t-m">central</text>
+  <text x="372" y="80" class="t t-s t-m">calle</text>
+  <rect x="700" y="40" width="250" height="270" rx="12" class="d-casa" style="fill-opacity:.35"/>
+  <text x="714" y="62" class="t t-xs t-b k-casa">CASA DEL CLIENTE</text>
+
+  
+  <g class="apagado">
+    <rect x="24" y="120" width="90" height="56" rx="10" class="caja"/><text x="69" y="145" text-anchor="middle" class="t t-b">Internet</text><text x="69" y="163" text-anchor="middle" class="t t-s t-m">y el core</text>
+    <line x1="114" y1="148" x2="134" y2="148" class="ln" style="stroke-width:2"/>
+    <rect x="134" y="120" width="90" height="56" rx="10" class="caja"/><text x="179" y="145" text-anchor="middle" class="t t-b">BNG</text><text x="179" y="163" text-anchor="middle" class="t t-s t-m">curso BNG</text>
+    <line x1="224" y1="148" x2="244" y2="148" class="ln" style="stroke-width:2"/>
+    <rect x="244" y="120" width="90" height="56" rx="10" class="caja"/><text x="289" y="145" text-anchor="middle" class="t t-b">OLT</text><text x="289" y="163" text-anchor="middle" class="t t-s t-m">curso OLT</text>
+  </g>
+  <use href="#gp11-enchufe" x="164" y="88" width="26" height="26" class="ico"/>
+  <text x="196" y="106" class="t t-s t-m">con energía</text>
+
+  
+  <rect x="350" y="92" width="330" height="204" rx="12" class="c-fis" style="fill-opacity:.4"/>
+  <text x="515" y="114" text-anchor="middle" class="t t-xs t-b k-fis">ESTE CURSO: LA FIBRA Y EL ESTÁNDAR</text>
+  <path d="M334 148H440" class="ln s-fis" style="stroke-width:3"/>
+  <text x="392" y="140" text-anchor="middle" class="t t-s">troncal</text>
+  <rect x="440" y="130" width="40" height="36" rx="6" class="caja"/><use href="#gp11-spl" x="446" y="134" width="28" height="28" class="ico"/>
+  <text x="460" y="186" text-anchor="middle" class="t t-s">armario</text>
+  <path d="M480 148H568" class="ln s-fis" style="stroke-width:3"/>
+  <path d="M480 148C510 148 520 126 568 126M480 148C510 148 520 170 568 170" class="ln s-fis" style="stroke-width:1.6"/>
+  <text x="524" y="200" text-anchor="middle" class="t t-s">distribución</text>
+  <rect x="568" y="130" width="40" height="36" rx="6" class="caja"/><use href="#gp11-spl" x="574" y="134" width="28" height="28" class="ico"/>
+  <text x="588" y="186" text-anchor="middle" class="t t-s">caja</text>
+  <path d="M608 148H740" class="ln s-fis" style="stroke-width:3"/>
+  <path d="M608 148C630 148 640 128 668 128M608 148C630 148 640 168 668 168" class="ln s-fis" style="stroke-width:1.6"/>
+  <text x="652" y="200" text-anchor="middle" class="t t-s">acometida</text>
+  <text x="515" y="230" text-anchor="middle" class="t t-s t-b k-fis">sin electricidad: solo vidrio</text>
+
+  
+  <g class="apagado">
+    <rect x="740" y="120" width="100" height="56" rx="10" class="caja"/><text x="790" y="145" text-anchor="middle" class="t t-b">ONT</text><text x="790" y="163" text-anchor="middle" class="t t-s t-m">curso ONT</text>
+    <line x1="840" y1="148" x2="870" y2="148" class="ln ln-d" style="stroke-width:2"/>
+    <text x="874" y="144" class="t t-s">Wi-Fi y</text><text x="874" y="158" class="t t-s">equipos</text>
+  </g>
+  <use href="#gp11-enchufe" x="776" y="88" width="26" height="26" class="ico"/>
+  <text x="808" y="106" class="t t-s t-m">con energía</text>
+
+  
+  <line x1="372" y1="252" x2="660" y2="252" class="ln s-fis" style="stroke-width:2.2" marker-end="url(#gp11-fl-fis)"/>
+  <text x="372" y="246" class="t t-s">bajada · 1490 nm · llega a todas las casas</text>
+  <line x1="660" y1="270" x2="372" y2="270" class="ln s-fis ln-d" style="stroke-width:2.2" marker-end="url(#gp11-fl-fis)"/>
+  <text x="660" y="286" text-anchor="end" class="t t-s">subida · 1310 nm · cada casa en su turno</text>
+  <text x="480" y="334" text-anchor="middle" class="t t-s t-m">Lo atenuado tiene su propio curso. Los colores de luz son los de GPON.</text>
+</svg></div><figcaption><b>Dónde estamos.</b> De izquierda a derecha, la red de un operador FTTH. En la franja azul, la central, con la OLT y, más allá, el BNG y el resto de la red hasta Internet; en la franja del medio, la red de distribución óptica en la calle, con la fibra (línea naranja gruesa), un splitter en un armario y otro en cada caja; en la franja verde azulada, la casa, con su ONT. Los enchufes marcan los únicos lugares con electricidad: la central y la casa. El recuadro resaltado es lo que estudia este curso: la fibra, los splitters y el estándar que fija cómo viaja la luz. Lo atenuado tiene su propio curso.</figcaption></figure></section>
+<section><h2>Punto a punto frente a punto a multipunto: el costo de una fibra por casa</h2><div class="prose"><p>Hay dos formas de llevar fibra a las 512 casas del barrio.</p><p>La primera es la <b>red punto a punto</b> (<i>point-to-point</i>, P2P): una fibra exclusiva desde la central hasta cada casa, con su propio puerto en un equipo de la central. Cada cliente tiene su camino de luz para él solo. Es la forma más simple de entender y la que da más capacidad por cliente, pero se paga en todas partes:</p><ul><li><b>Fibras.</b> Del nodo tienen que salir 512 fibras. Eso es un cable gordo, de los que se usan en las rutas principales de una ciudad, y ductos para meterlo.</li><li><b>Puertos.</b> Hacen falta 512 puertos en la central, cada uno con su láser y su receptor, su consumo de energía y su lugar en un bastidor.</li><li><b>Espacio y empalmes.</b> Cada una de esas fibras se empalma, se etiqueta y se documenta en cada caja por la que pasa.</li></ul><p>La segunda es la <b>red punto a multipunto</b> (<i>point-to-multipoint</i>, P2MP), que es lo que hace una PON: una fibra sale de un puerto, viaja hasta el barrio y allí se reparte con splitters. Si cada puerto atiende a 64 casas, las 512 casas necesitan <b>8 puertos y 8 fibras</b> desde la central. El cable que sale del nodo puede tener 24 o 48 fibras, con reserva para crecer, en lugar de 512.</p></div><figure class="fig fig-comparacion" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Comparación de dos diseños para 512 casas. Arriba, punto a punto: de la central salen muchas fibras, una por casa, cada una con su puerto. Abajo, punto a multipunto: sale una fibra por cada 64 casas y se reparte en la calle con splitters. A la derecha, la cuenta: punto a punto necesita 512 fibras, 512 puertos y 1536 km de fibra en el tramo de 3 km; la red compartida, 8 fibras, 8 puertos y 24 km. Si todas las casas usaran a la vez, cada una tendría 1000 Mbps en punto a punto y unos 39 Mbps en GPON">
+  <defs>
+    <symbol id="gp12-casa" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+
+  
+  <text x="20" y="28" class="t t-b">Punto a punto: una fibra y un puerto por casa</text>
+  <rect x="20" y="44" width="100" height="140" rx="10" class="d-oper"/>
+  <text x="70" y="104" text-anchor="middle" class="t t-b">Central</text>
+  <text x="70" y="122" text-anchor="middle" class="t t-s">512 puertos</text>
+  <g class="ln s-fis" style="stroke-width:1.4">
+    <path d="M120 60C260 60 300 52 420 52"/><path d="M120 68C260 68 300 66 420 66"/><path d="M120 76C260 76 300 80 420 80"/><path d="M120 84C260 84 300 94 420 94"/>
+    <path d="M120 92C260 92 300 108 420 108"/><path d="M120 100C260 100 300 122 420 122"/><path d="M120 108C260 108 300 136 420 136"/><path d="M120 116C260 116 300 150 420 150"/>
+    <path d="M120 124C260 124 300 164 420 164"/><path d="M120 132C260 132 300 178 420 178"/>
+  </g>
+  <g class="ico" style="color:var(--d-casa)">
+    <use href="#gp12-casa" x="424" y="44" width="16" height="16"/><use href="#gp12-casa" x="424" y="58" width="16" height="16"/><use href="#gp12-casa" x="424" y="72" width="16" height="16"/><use href="#gp12-casa" x="424" y="86" width="16" height="16"/>
+    <use href="#gp12-casa" x="424" y="100" width="16" height="16"/><use href="#gp12-casa" x="424" y="114" width="16" height="16"/><use href="#gp12-casa" x="424" y="128" width="16" height="16"/><use href="#gp12-casa" x="424" y="142" width="16" height="16"/>
+    <use href="#gp12-casa" x="424" y="156" width="16" height="16"/><use href="#gp12-casa" x="424" y="170" width="16" height="16"/>
+  </g>
+  <text x="270" y="204" text-anchor="middle" class="t t-s t-m">se dibujan 10 fibras; para el barrio son 512</text>
+
+  
+  <text x="20" y="238" class="t t-b">Punto a multipunto (PON): una fibra por cada 64 casas</text>
+  <rect x="20" y="254" width="100" height="140" rx="10" class="d-oper"/>
+  <text x="70" y="314" text-anchor="middle" class="t t-b">Central</text>
+  <text x="70" y="332" text-anchor="middle" class="t t-s">8 puertos</text>
+  <path d="M120 324H250" class="ln s-fis" style="stroke-width:3"/>
+  <text x="185" y="316" text-anchor="middle" class="t t-s">1 fibra</text>
+  <path d="M250 310v28l22-14z" class="c-fis"/>
+  <g class="ln s-fis" style="stroke-width:1.6">
+    <path d="M272 324C300 324 310 270 340 270"/><path d="M272 324C300 324 310 294 340 294"/><path d="M272 324C300 324 310 318 340 318"/><path d="M272 324C300 324 310 342 340 342"/><path d="M272 324C300 324 310 366 340 366"/>
+  </g>
+  <g class="c-fis"><path d="M340 262v16l12-8z"/><path d="M340 286v16l12-8z"/><path d="M340 310v16l12-8z"/><path d="M340 334v16l12-8z"/><path d="M340 358v16l12-8z"/></g>
+  <g class="ln s-fis" style="stroke-width:1">
+    <path d="M352 270L420 262M352 270L420 270M352 270L420 278"/><path d="M352 294L420 286M352 294L420 294M352 294L420 302"/><path d="M352 318L420 310M352 318L420 318M352 318L420 326"/>
+    <path d="M352 342L420 334M352 342L420 342M352 342L420 350"/><path d="M352 366L420 358M352 366L420 366M352 366L420 374"/>
+  </g>
+  <g class="ico" style="color:var(--d-casa)">
+    <use href="#gp12-casa" x="424" y="262" width="16" height="16"/><use href="#gp12-casa" x="424" y="286" width="16" height="16"/><use href="#gp12-casa" x="424" y="310" width="16" height="16"/><use href="#gp12-casa" x="424" y="334" width="16" height="16"/><use href="#gp12-casa" x="424" y="358" width="16" height="16"/>
+  </g>
+  <text x="270" y="410" text-anchor="middle" class="t t-s t-m">splitters en la calle, sin electricidad (se dibuja una parte)</text>
+
+  
+  <rect x="490" y="40" width="460" height="356" rx="12" class="caja"/>
+  <text x="510" y="68" class="t t-b">Para las 512 casas de Las Acacias</text>
+  <text x="760" y="96" text-anchor="middle" class="t t-xs t-b t-m">PUNTO A PUNTO</text>
+  <text x="890" y="96" text-anchor="middle" class="t t-xs t-b t-m">PON (1:64)</text>
+  <line x1="505" y1="106" x2="935" y2="106" class="ln"/>
+  <text x="510" y="134" class="t">Fibras que salen de la central</text>
+  <text x="760" y="134" text-anchor="middle" class="t t-b t-mono">512</text><text x="890" y="134" text-anchor="middle" class="t t-b t-mono k-fis">8</text>
+  <text x="510" y="174" class="t">Puertos en la central</text>
+  <text x="760" y="174" text-anchor="middle" class="t t-b t-mono">512</text><text x="890" y="174" text-anchor="middle" class="t t-b t-mono k-fis">8</text>
+  <text x="510" y="214" class="t">Km de fibra en el tramo</text><text x="510" y="230" class="t">de 3 km hasta el barrio</text>
+  <text x="760" y="222" text-anchor="middle" class="t t-b t-mono">1536</text><text x="890" y="222" text-anchor="middle" class="t t-b t-mono k-fis">24</text>
+  <text x="510" y="270" class="t">Equipos con energía en la calle</text>
+  <text x="760" y="270" text-anchor="middle" class="t t-b t-mono">0</text><text x="890" y="270" text-anchor="middle" class="t t-b t-mono k-fis">0</text>
+  <line x1="505" y1="296" x2="935" y2="296" class="ln"/>
+  <text x="510" y="324" class="t">Mbps por casa si todas</text><text x="510" y="340" class="t">descargan a la vez</text>
+  <text x="760" y="332" text-anchor="middle" class="t t-b t-mono">1000</text><text x="890" y="332" text-anchor="middle" class="t t-b t-mono k-warm">≈ 39</text>
+  <text x="510" y="372" class="t t-s t-m">Lo que se paga al compartir: la capacidad de un puerto</text><text x="510" y="386" class="t t-s t-m">(unos 2,5 Gbps de bajada en GPON) se reparte entre sus casas.</text>
+</svg></div><figcaption><b>El mismo barrio, dos diseños.</b> Arriba, punto a punto: de la central salen tantas fibras como casas y cada una ocupa un puerto propio (se dibujan 10 líneas, pero son 512). Abajo, punto a multipunto: sale una fibra por cada 64 casas y se reparte en la calle con splitters. A la derecha, la cuenta para las 512 casas: fibras que salen de la central, puertos y kilómetros de fibra del tramo largo. Lo que cuesta compartir aparece en la última fila: la capacidad de un puerto se reparte entre las casas que cuelgan de él.</figcaption></figure><div class="prose"><p>¿Qué se pierde al compartir? <b>La capacidad de un puerto se reparte.</b> Un puerto GPON tiene unos 2,5 Gbps (gigabits por segundo) de bajada para todas las casas que cuelgan de él. Si las 64 casas descargaran a tope al mismo tiempo, a cada una le tocarían unos 39 Mbps (megabits por segundo). En la vida real eso casi nunca pasa: la gente no usa su conexión toda al mismo tiempo, y por eso un puerto GPON puede vender planes de 200 y hasta 500 Mbps a decenas de casas. El capítulo 10 hace esa cuenta con cuidado; aquí basta con la idea: <b>compartir es barato en fibra y en puertos, y se paga en capacidad compartida</b>.</p><p>La red punto a punto no desaparece. Los operadores la usan donde un cliente necesita capacidad garantizada y simétrica sin compartirla con nadie: una empresa grande, un centro de datos, una antena de telefonía móvil. Para el servicio residencial masivo, la PON gana casi siempre.</p><p>Mueve los números y mira cómo crece cada diseño.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Punto a punto o compartida</h3></div><p class="hint">Mueve el número de casas, la distancia de la central al barrio y cuántas casas comparten cada puerto. Mira cuántas fibras salen de la central, cuántos puertos hacen falta y cuántos kilómetros de fibra hay que tender en el tramo largo con cada diseño. Debajo, cuánta velocidad le tocaría a cada casa si todas usaran su conexión a la vez.</p><style>
+[id="01-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-1"] svg .gp1a-nodo{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="01-lab-1"] svg .gp1a-cent{fill:var(--d-oper-s);stroke:var(--d-oper);stroke-width:1.5}
+[id="01-lab-1"] svg .gp1a-fibra{stroke:var(--c-fis);stroke-width:1.6;fill:none;opacity:.85}
+[id="01-lab-1"] svg .gp1a-gruesa{stroke:var(--c-fis);stroke-width:3.2;fill:none}
+[id="01-lab-1"] svg .gp1a-spl{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.5}
+[id="01-lab-1"] svg .gp1a-casa{fill:var(--d-casa-s);stroke:var(--d-casa);stroke-width:1.2}
+[id="01-lab-1"] svg .gp1a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="01-lab-1"] svg .gp1a-s{fill:var(--muted);font-size:12px}
+[id="01-lab-1"] svg .gp1a-n{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="01-lab-1"] svg .gp1a-bar{fill:var(--c-fis)}
+[id="01-lab-1"] svg .gp1a-bar2{fill:var(--accent)}
+[id="01-lab-1"] svg .gp1a-fondo{fill:var(--grid)}
+</style>
+<div class="ctls">
+  <label class="ctl">Casas del barrio <output id="gp1a-nv">512</output><input type="range" id="gp1a-n" min="64" max="2048" step="64" value="512" aria-label="Número de casas"></label>
+  <label class="ctl">Distancia de la central al barrio <output id="gp1a-dv">3 km</output><input type="range" id="gp1a-d" min="1" max="20" step="1" value="3" aria-label="Distancia de la central al barrio en kilómetros"></label>
+</div>
+<div class="opciones">
+  <label>Casas que comparten cada puerto PON
+    <select id="gp1a-k">
+      <option value="16">16 (división 1:16)</option>
+      <option value="32">32 (división 1:32)</option>
+      <option value="64" selected>64 (división 1:64)</option>
+    </select></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp1a-svg" viewBox="0 0 640 330" role="img" aria-label="Los dos diseños dibujados: arriba punto a punto, con una fibra por casa; abajo la red compartida, con pocas fibras que se reparten en splitters. A la derecha, barras con las fibras y los puertos de cada diseño"></svg></div>
+<div class="readout texto" id="gp1a-out" aria-live="polite"></div>
+<p class="hint">Cuentas simplificadas: no incluyen fibras de reserva ni el cableado dentro del barrio, que es parecido en los dos diseños. Un puerto punto a punto de ejemplo da 1 Gbps; un puerto GPON, unos 2,5 Gbps de bajada para todas sus casas.</p></div></section>
+<section><h2>Pasiva quiere decir sin electricidad: lo que se ahorra y lo que se complica</h2><div class="prose"><p>La palabra «pasiva» del nombre tiene un sentido preciso: <b>entre la OLT y la ONT no hay ningún equipo que use electricidad</b>. El splitter no tiene circuitos, ni software, ni batería. Es un pequeño chip de vidrio que divide la luz por pura geometría, como una bifurcación en un tubo divide el agua. Lo opuesto sería una red <b>activa</b> (<i>active Ethernet</i>, Ethernet activo), con un <b>switch</b> (conmutador), un equipo con electricidad que reparte el tráfico, en un gabinete de la calle.</p><h3>Lo que se ahorra</h3><ul><li><b>Energía en la calle.</b> No hay nada que alimentar entre la central y la casa. Si se va la luz en el barrio, la red de la calle sigue igual; solo necesitan energía los dos extremos.</li><li><b>Baterías y climatización.</b> Un gabinete activo necesita baterías para los cortes de luz, ventilación para el calor y un medidor eléctrico. Una caja pasiva solo necesita estar cerrada.</li><li><b>Mantenimiento.</b> Lo que no tiene electrónica no se quema, no se reinicia, no necesita actualizaciones y no atrae ladrones de baterías. Una planta pasiva bien construida dura más de 25 años.</li><li><b>El futuro.</b> La misma fibra y los mismos splitters que hoy llevan GPON pueden llevar mañana <b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica de 10 gigabits) u otras generaciones, porque cada una usa colores de luz distintos. Para crecer se cambian los equipos de las puntas, no la calle. El capítulo 10 lo muestra.</li></ul><h3>Lo que se complica</h3><ul><li><b>Todo se comparte.</b> La capacidad de un puerto se reparte entre sus casas, como se vio en la sección anterior.</li><li><b>Cada división cuesta luz.</b> Un splitter no amplifica: si reparte la luz en 64, a cada casa le llega una parte pequeña, y esa luz tiene que alcanzar con margen. El cálculo de la luz es el corazón del diseño (capítulos 3 a 6).</li><li><b>La bajada llega a todos.</b> El splitter copia la misma luz a todas sus salidas, así que lo que la OLT manda para una casa llega también a sus vecinos. Hacen falta identificadores y <b>cifrado</b> (<i>encryption</i>) para que cada casa lea solo lo suyo (capítulo 7).</li><li><b>La subida se puede chocar.</b> Si dos casas encienden su láser a la vez, sus luces se suman en el splitter y la OLT no entiende a ninguna. Hace falta un sistema de turnos muy preciso (capítulos 8 y 9).</li><li><b>La calle es muda.</b> Un splitter roto o una fibra cortada no mandan ninguna alarma, porque no tienen con qué. Quien delata la falla es la OLT, cuando ve que varias ONT dejan de responder juntas, y después alguien tiene que salir a medir (parte 4).</li></ul></div><div class="ml"><b>En la práctica</b><p>Para un área comercial o de finanzas, la palabra «pasiva» se traduce en dos números. El primero, a favor: el costo de operación de la calle es casi cero, porque no hay energía ni equipos que mantener. El segundo, a vigilar: el diseño inicial de la red decide cuántos clientes caben en cada puerto y a qué distancia, y cambiarlo después cuesta obra. Por eso los diseñadores calculan la luz de la casa más lejana antes de tender un metro.</p></div></section>
+<section><h2>La analogía del salón de clases: el profesor habla a todos y los alumnos piden turno</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un salón de clases con un profesor y sesenta y cuatro alumnos. Cuando el profesor dicta, su voz llega a todos a la vez; cada alumno solo anota lo que lleva su nombre («Pedro: tu tarea es la página 12») y deja pasar lo demás. Algunos mensajes van en clave, para que el compañero de al lado no pueda leer lo que no es suyo. Cuando los alumnos quieren hablar no pueden hacerlo todos juntos, porque nadie entendería nada: el profesor reparte turnos y anuncia en la pizarra quién habla y cuándo. Y como los del fondo están más lejos, el profesor sabe cuánto tarda en llegarle la voz de cada uno y les pide que empiecen un poco antes, para que todas las respuestas lleguen en orden.</p></div><div class="prose"><p>La analogía resume casi todo el protocolo de una PON:</p><div class="tbl"><table><thead><tr><th>En el salón</th><th>En la PON</th><th>Capítulo</th></tr></thead><tbody><tr><td>El profesor</td><td>La OLT, en la central</td><td></td></tr><tr><td>Los alumnos</td><td>Las ONT, una en cada casa</td><td></td></tr><tr><td>El aire del salón</td><td>La fibra y los splitters, que copian la luz a todos</td><td>3 a 6</td></tr><tr><td>El dictado que llega a todos</td><td>La <b>bajada</b> (<i>downstream</i>): la OLT transmite y todas las ONT reciben</td><td>7</td></tr><tr><td>El nombre en cada mensaje</td><td>El identificador con que cada ONT reconoce lo suyo</td><td>7</td></tr><tr><td>Los mensajes en clave</td><td>El cifrado de la bajada</td><td>7</td></tr><tr><td>Los turnos de la pizarra</td><td>La <b>subida</b> (<i>upstream</i>) por turnos que la OLT anuncia en cada trama</td><td>8</td></tr><tr><td>Los del fondo empiezan antes</td><td>El <b>ranging</b> (medición de distancia) y el retardo de compensación</td><td>9</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Flujo de un ciclo de la PON con cuatro participantes: la OLT, el splitter y las ONT de las casas 12 y 40. Uno: la OLT envía una trama de bajada con datos para las dos casas y el mapa de turnos. Dos: el splitter la copia a las dos ONT y cada una se queda con lo suyo. Tres y cuatro: cada ONT envía una ráfaga de subida solo en su turno. Cinco: el splitter junta las ráfagas y llegan a la OLT una detrás de otra, sin chocar. Seis: 125 microsegundos después empieza otro ciclo">
+  <defs>
+    <marker id="gp13-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="gp13-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+
+  <rect x="40" y="14" width="140" height="50" rx="10" class="d-oper"/><text x="110" y="38" text-anchor="middle" class="t t-b">OLT</text><text x="110" y="54" text-anchor="middle" class="t t-s">el profesor</text>
+  <rect x="270" y="14" width="140" height="50" rx="10" class="c-fis"/><text x="340" y="38" text-anchor="middle" class="t t-b">Splitter</text><text x="340" y="54" text-anchor="middle" class="t t-s">copia la luz</text>
+  <rect x="490" y="14" width="140" height="50" rx="10" class="d-casa"/><text x="560" y="38" text-anchor="middle" class="t t-b">ONT casa 12</text><text x="560" y="54" text-anchor="middle" class="t t-s">un alumno</text>
+  <rect x="670" y="14" width="140" height="50" rx="10" class="d-casa"/><text x="740" y="38" text-anchor="middle" class="t t-b">ONT casa 40</text><text x="740" y="54" text-anchor="middle" class="t t-s">otro alumno</text>
+  <line x1="110" y1="64" x2="110" y2="410" class="vida"/>
+  <line x1="340" y1="64" x2="340" y2="410" class="vida"/>
+  <line x1="560" y1="64" x2="560" y2="410" class="vida"/>
+  <line x1="740" y1="64" x2="740" y2="410" class="vida"/>
+
+  
+  <line x1="110" y1="110" x2="338" y2="110" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#gp13-fl-fis)"/>
+  <text x="118" y="102" class="t t-s">① trama para 12 y 40 + turnos</text>
+  <line x1="340" y1="150" x2="558" y2="150" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#gp13-fl-fis)"/>
+  <line x1="340" y1="150" x2="738" y2="164" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#gp13-fl-fis)"/>
+  <text x="348" y="142" class="t t-s">② la misma luz llega a las dos</text>
+  <text x="560" y="190" text-anchor="middle" class="t t-s k-enl">se queda con lo de la 12</text>
+  <text x="740" y="190" text-anchor="middle" class="t t-s k-enl">se queda con lo de la 40</text>
+
+  
+  <line x1="560" y1="236" x2="342" y2="236" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#gp13-fl-enl)"/>
+  <text x="552" y="228" text-anchor="end" class="t t-s">③ ráfaga de la 12, en su turno</text>
+  <line x1="740" y1="276" x2="342" y2="276" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#gp13-fl-enl)"/>
+  <text x="732" y="268" text-anchor="end" class="t t-s">④ ráfaga de la 40, en su turno</text>
+  <line x1="340" y1="320" x2="112" y2="320" class="ln s-enl ln-d" style="stroke-width:2.6" marker-end="url(#gp13-fl-enl)"/>
+  <rect x="190" y="312" width="26" height="16" rx="3" class="c-enl"/><rect x="226" y="312" width="26" height="16" rx="3" class="c-enl"/>
+  <text x="203" y="324" text-anchor="middle" class="t t-xs t-b">12</text><text x="239" y="324" text-anchor="middle" class="t t-xs t-b">40</text>
+  <text x="332" y="346" text-anchor="end" class="t t-s">⑤ llegan en fila, sin chocar</text>
+
+  <line x1="110" y1="388" x2="338" y2="388" class="ln s-fis" style="stroke-width:2.6" marker-end="url(#gp13-fl-fis)"/>
+  <text x="118" y="380" class="t t-s">⑥ trama siguiente: otro ciclo</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M842 96v100" class="ln s-fis" style="stroke-width:3"/><text x="854" y="134" class="k-fis">BAJADA</text><text x="854" y="150" class="t-m">difusión:</text><text x="854" y="164" class="t-m">llega a todas</text>
+    <path d="M842 222v130" class="ln s-enl" style="stroke-width:3"/><text x="854" y="272" class="k-enl">SUBIDA</text><text x="854" y="288" class="t-m">por turnos:</text><text x="854" y="302" class="t-m">una a la vez</text>
+    <path d="M842 374v28" class="ln" style="stroke-width:3"/><text x="854" y="392" class="t-m">125 µs por ciclo</text>
+  </g>
+  <text x="430" y="432" text-anchor="middle" class="t t-s t-m">Bajada en línea continua (1490 nm en GPON) y subida punteada (1310 nm). Por la misma fibra, a la vez.</text>
+</svg></div><figcaption><b>Un ciclo de la PON, en pequeño.</b> Cuatro participantes: la OLT, el splitter de la calle y dos ONT, la de la casa 12 y la de la casa 40; el tiempo corre hacia abajo. En la bajada (① y ②), la OLT manda una trama con datos para las dos casas y el mapa de turnos; el splitter la copia a las dos, y cada ONT se queda con lo suyo. En la subida (③ a ⑤), cada ONT enciende su láser solo en su turno; el splitter junta las dos ráfagas en la fibra hacia la central y llegan una detrás de la otra, sin chocar. ⑥ Con la siguiente trama empieza otro ciclo. En GPON, cada ciclo dura 125 microsegundos: ocho mil por segundo.</figcaption></figure><div class="prose"><p>Hay un detalle de la analogía que conviene corregir desde ya: en el salón, el profesor reparte los turnos a ojo. En la PON, la OLT los calcula miles de veces por segundo según cuánto tiene cada ONT para enviar, y el ajuste de distancias tiene una precisión de nanosegundos. La idea es simple; la ejecución, no. La parte 3 del curso la recorre paso a paso.</p></div></section>
+<section><h2>Quién es dueño de qué</h2><div class="prose"><p>Una PON es una red de tres piezas, y esta biblioteca tiene un curso para cada una. Para no repetir, cada tema tiene un solo dueño:</p><ul><li><b>Este curso, «GPON»</b>, se queda con <b>la fibra y el estándar</b>: qué dicen las normas GPON y XGS-PON, la luz en la fibra, los splitters, la red de distribución de la central a la roseta, el presupuesto óptico, el protocolo vista desde la fibra (bajada, turnos, ranging, convivencia de generaciones) y la medición y reparación de la planta.</li><li><b>El curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a></b> se queda con el equipo de la central: sus tarjetas y puertos, los perfiles de velocidad, las VLAN, los canales de cada cliente y la configuración del reparto de turnos.</li><li><b>El curso <a href="https://aaramirez.github.io/ont/temario.html" target="_blank" rel="noopener">ONT</a></b> se queda con el equipo de la casa: cómo se activa, cómo lo configura la OLT, su Wi-Fi y su diagnóstico.</li><li><b>El curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG</a></b> se queda con la sesión del cliente: el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que reconoce a cada cliente, le da su dirección y aplica su plan.</li><li>Alrededor hay otros dueños: <b><a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a></b> para el servidor que configura el router de la casa a distancia, y <b><a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS</a></b> para las alarmas y el monitoreo de toda la red.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:760px" role="img" aria-label="Quién es dueño de qué. Una cadena de la central a la casa: el BNG y la OLT a la izquierda, la red de distribución óptica y el estándar en el centro, que es este curso, y la ONT a la derecha. Arriba, dos cursos que miran toda la red desde los sistemas: NMS, para alarmas y monitoreo, y Gestión remota de equipos, para configurar el router de la casa. Debajo de cada caja, ejemplos de lo que enseña cada curso">
+  
+  <rect x="20" y="20" width="560" height="60" rx="10" class="d-sis" style="fill-opacity:.6"/>
+  <text x="40" y="45" class="t t-b">NMS</text><text x="40" y="65" class="t t-s">alarmas y monitoreo de toda la red: ve caer las ONT, no ve la calle</text>
+  <rect x="600" y="20" width="340" height="60" rx="10" class="d-sis" style="fill-opacity:.6"/>
+  <text x="620" y="45" class="t t-b">Gestión remota de equipos</text><text x="620" y="65" class="t t-s">el ACS configura el router de la casa</text>
+  <path d="M300 80v30M770 80v30" class="ln ln-d" style="stroke-width:1.6"/>
+
+  
+  <rect x="20" y="120" width="150" height="80" rx="10" class="caja"/>
+  <text x="95" y="154" text-anchor="middle" class="t t-b">BNG</text><text x="95" y="174" text-anchor="middle" class="t t-s t-m">curso BNG</text>
+  <line x1="170" y1="160" x2="190" y2="160" class="ln" style="stroke-width:2"/>
+  <rect x="190" y="120" width="150" height="80" rx="10" class="caja"/>
+  <text x="265" y="154" text-anchor="middle" class="t t-b">OLT</text><text x="265" y="174" text-anchor="middle" class="t t-s t-m">curso OLT</text>
+  <line x1="340" y1="160" x2="360" y2="160" class="ln s-fis" style="stroke-width:3"/>
+  <rect x="360" y="110" width="360" height="100" rx="12" class="c-fis"/>
+  <text x="540" y="138" text-anchor="middle" class="t t-b">Fibra, splitters, cajas y estándar</text>
+  <text x="540" y="160" text-anchor="middle" class="t t-s">este curso: GPON</text>
+  <path d="M380 186H700" class="ln s-fis" style="stroke-width:3"/>
+  <path d="M470 178v16l12-8zM600 178v16l12-8z" class="c-fis"/>
+  <line x1="720" y1="160" x2="740" y2="160" class="ln s-fis" style="stroke-width:3"/>
+  <rect x="740" y="120" width="200" height="80" rx="10" class="caja"/>
+  <text x="840" y="154" text-anchor="middle" class="t t-b">ONT</text><text x="840" y="174" text-anchor="middle" class="t t-s t-m">curso ONT</text>
+
+  
+  <g class="t t-s">
+    <text x="20" y="236">· la sesión del cliente</text><text x="20" y="254">· su dirección y su plan</text>
+    <text x="190" y="236">· tarjetas y puertos</text><text x="190" y="254">· perfiles, VLAN, turnos</text>
+    <text x="370" y="236">· qué dice GPON y XGS-PON</text><text x="370" y="254">· la luz, los splitters, la planta</text>
+    <text x="370" y="272">· el presupuesto óptico</text><text x="370" y="290">· bajada, turnos y ranging, vistos</text><text x="382" y="306">desde la fibra</text>
+    <text x="370" y="324">· medir y reparar la planta</text>
+    <text x="740" y="236">· cómo se activa</text><text x="740" y="254">· su Wi-Fi y su diagnóstico</text>
+  </g>
+  <text x="480" y="366" text-anchor="middle" class="t t-s t-m">Central a la izquierda, casa a la derecha. Cada tema tiene un solo curso dueño; los demás lo nombran y enlazan.</text>
+</svg></div><figcaption><b>Quién es dueño de qué.</b> La cadena de la central a la casa, con cada tramo pintado según el curso que lo explica a fondo. En el centro, en naranja, lo de este curso: la fibra, los splitters, las cajas, el presupuesto de la luz y las reglas del estándar. A la izquierda, la OLT y, detrás, el BNG; a la derecha, la ONT. Arriba, los dos cursos que miran toda la red desde los sistemas: el de gestión remota de equipos y el NMS. Debajo de cada caja, dos ejemplos de lo que se aprende en ese curso.</figcaption></figure><div class="prose"><p>Fíjate en una frontera fina. El estándar GPON describe a la vez cómo viaja la luz y cómo se habla la OLT con la ONT. Este curso explica las reglas de esa conversación tal como se ven desde la fibra: por qué todos reciben, por qué se turnan, por qué se mide la distancia. Cómo se configuran esas reglas en un equipo concreto es del curso «OLT», y cómo las vive la ONT al encenderse, del curso «ONT». Cuando lleguemos a esos bordes, lo diremos en una línea y dejaremos el enlace.</p><p>Una forma de ver la frontera desde tu propia computadora: el camino de tus datos por Internet muestra los equipos que trabajan con direcciones IP, pero no la PON, que trabaja más abajo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Busca la PON en el camino de tus datos (y no la encuentres)</h3></div><p>Vas a listar los primeros saltos que dan tus datos hasta un sitio de Internet. Solo se lee: no cambia nada. Funciona mejor desde una casa con fibra; si estás en la red de una oficina o del celular, verás otro camino.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>tracert -d -h 5 example.com</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>traceroute -n -m 5 example.com</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira el primer salto: suele ser una dirección como <code>192.168.1.1</code> o <code>192.168.0.1</code>. Es el router de tu casa, que muchas veces vive dentro de la misma caja que la ONT.</span></li><li><span>Mira el segundo y el tercer salto: ya son equipos del operador, normalmente su BNG o sus routers. Anota cuántos milisegundos tarda cada uno.</span></li><li><span>Cuenta cuántos equipos de la PON aparecen en la lista: el splitter de la calle, la caja del poste, la OLT.</span></li></ol><p><b>Qué observar:</b> entre tu router y el primer equipo del operador hay kilómetros de fibra, uno o dos splitters y una OLT, y ninguno aparece como salto. La PON trabaja por debajo de las direcciones IP: para tus datos es un cable largo e invisible. Por eso este curso no se aprende con comandos de red, sino mirando la luz, y por eso la sesión del cliente, que sí aparece aquí, es de otro curso. Algunos saltos pueden mostrar asteriscos (<code>*</code>): ese equipo no responde a la prueba, lo que es normal.</p></div></section>
+<section><h2>El barrio de 512 casas que recorre el curso</h2><div class="prose"><p>Para que las ideas tengan dónde aterrizar, todo el curso sigue a un mismo operador, inventado: <b>Fibra Ejemplo</b>, un operador FTTH de la región con cien mil clientes. El mismo operador aparece en el curso de Gestión remota de equipos. Sus datos son ficticios, elegidos para que las cuentas sean fáciles.</p><p>El proyecto es el barrio <b>Las Acacias</b>, una urbanización nueva:</p><ul><li><b>512 casas</b> en <b>32 manzanas</b> de 16 casas cada una.</li><li><b>La central</b> de Fibra Ejemplo está a unos <b>3 km</b> de la entrada del barrio. Por las vueltas de las calles, la casa más cercana queda a 3,2 km de fibra y la más lejana, al fondo del barrio, a 4,6 km.</li><li><b>8 puertos GPON</b> de una OLT de la central alimentan el barrio, cada uno para 64 casas. Cómo se reparten los splitters entre el armario de la entrada y las cajas de cada manzana es una decisión del capítulo 4.</li><li><b>Planes de ejemplo</b> de 200 y 500 Mbps. Al principio, pocas casas compran; la red se construye para todas.</li></ul></div><figure class="fig fig-mapa" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="Mapa del barrio Las Acacias. A la izquierda, la central de Fibra Ejemplo con la OLT y 8 puertos GPON. Una fibra troncal de unos 3 km llega a un armario en la entrada del barrio. Desde el armario, cables de distribución recorren las calles hasta una caja en cada una de las 32 manzanas de 16 casas. La casa más cercana queda a 3,2 km de fibra y la más lejana, en la esquina del fondo, a 4,6 km">
+  <rect x="20" y="170" width="120" height="96" rx="10" class="d-oper"/>
+  <text x="80" y="198" text-anchor="middle" class="t t-b">Central</text>
+  <text x="80" y="218" text-anchor="middle" class="t t-s">OLT con</text>
+  <text x="80" y="234" text-anchor="middle" class="t t-s">8 puertos GPON</text>
+  <text x="80" y="252" text-anchor="middle" class="t t-s">para el barrio</text>
+  <path d="M140 217H322" class="ln s-fis" style="stroke-width:3.5"/>
+  <text x="231" y="207" text-anchor="middle" class="t t-s t-b">troncal ≈ 3 km</text>
+  <text x="231" y="236" text-anchor="middle" class="t t-s t-m">pocas fibras</text>
+  <rect x="322" y="202" width="34" height="30" rx="5" class="c-fis"/>
+  <text x="339" y="252" text-anchor="middle" class="t t-s">armario</text>
+  <rect x="372" y="30" width="578" height="370" rx="12" class="caja" style="fill-opacity:.4"/>
+  <text x="384" y="22" class="t t-xs t-b t-m">BARRIO LAS ACACIAS · 32 MANZANAS · 512 CASAS</text>
+  <g class="ln s-fis" style="stroke-width:1.6">
+    <path d="M356 217H380V44M380 217V392"/>
+    <path d="M380 129H944M380 217H944M380 305H944M380 44H944M380 392H944"/>
+  </g>
+  <rect x="392" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="420" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="398" cy="56" r="4.5" class="c-fis"/>
+  <rect x="460" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="488" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="466" cy="56" r="4.5" class="c-fis"/>
+  <rect x="528" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="556" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="534" cy="56" r="4.5" class="c-fis"/>
+  <rect x="596" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="624" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="602" cy="56" r="4.5" class="c-fis"/>
+  <rect x="664" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="692" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="670" cy="56" r="4.5" class="c-fis"/>
+  <rect x="732" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="760" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="738" cy="56" r="4.5" class="c-fis"/>
+  <rect x="800" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="828" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="806" cy="56" r="4.5" class="c-fis"/>
+  <rect x="868" y="50" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="896" y="90" text-anchor="middle" class="t t-s">16</text><circle cx="874" cy="56" r="4.5" class="c-fis"/>
+  <rect x="392" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="420" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="398" cy="144" r="4.5" class="c-fis"/>
+  <rect x="460" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="488" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="466" cy="144" r="4.5" class="c-fis"/>
+  <rect x="528" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="556" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="534" cy="144" r="4.5" class="c-fis"/>
+  <rect x="596" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="624" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="602" cy="144" r="4.5" class="c-fis"/>
+  <rect x="664" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="692" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="670" cy="144" r="4.5" class="c-fis"/>
+  <rect x="732" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="760" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="738" cy="144" r="4.5" class="c-fis"/>
+  <rect x="800" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="828" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="806" cy="144" r="4.5" class="c-fis"/>
+  <rect x="868" y="138" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="896" y="178" text-anchor="middle" class="t t-s">16</text><circle cx="874" cy="144" r="4.5" class="c-fis"/>
+  <rect x="392" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="420" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="398" cy="232" r="4.5" class="c-fis"/>
+  <rect x="460" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="488" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="466" cy="232" r="4.5" class="c-fis"/>
+  <rect x="528" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="556" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="534" cy="232" r="4.5" class="c-fis"/>
+  <rect x="596" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="624" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="602" cy="232" r="4.5" class="c-fis"/>
+  <rect x="664" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="692" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="670" cy="232" r="4.5" class="c-fis"/>
+  <rect x="732" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="760" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="738" cy="232" r="4.5" class="c-fis"/>
+  <rect x="800" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="828" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="806" cy="232" r="4.5" class="c-fis"/>
+  <rect x="868" y="226" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="896" y="266" text-anchor="middle" class="t t-s">16</text><circle cx="874" cy="232" r="4.5" class="c-fis"/>
+  <rect x="392" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="420" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="398" cy="320" r="4.5" class="c-fis"/>
+  <rect x="460" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="488" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="466" cy="320" r="4.5" class="c-fis"/>
+  <rect x="528" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="556" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="534" cy="320" r="4.5" class="c-fis"/>
+  <rect x="596" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="624" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="602" cy="320" r="4.5" class="c-fis"/>
+  <rect x="664" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="692" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="670" cy="320" r="4.5" class="c-fis"/>
+  <rect x="732" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="760" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="738" cy="320" r="4.5" class="c-fis"/>
+  <rect x="800" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="828" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="806" cy="320" r="4.5" class="c-fis"/>
+  <rect x="868" y="314" width="56" height="70" rx="6" class="d-casa" style="fill-opacity:.5"/><text x="896" y="354" text-anchor="middle" class="t t-s">16</text><circle cx="874" cy="320" r="4.5" class="c-fis"/>
+  <circle cx="936" cy="60" r="11" class="ln s-warm" style="stroke-width:2.5"/>
+  <text x="950" y="18" text-anchor="end" class="t t-s t-b k-warm">casa más lejana: 4,6 km</text>
+  <circle cx="404" cy="232" r="9" class="ln" style="stroke-width:2"/>
+  <text x="380" y="420" class="t t-s">● caja de la manzana (una por manzana) · la casa más cercana, junto al armario, queda a 3,2 km</text>
+</svg></div><figcaption><b>El barrio Las Acacias.</b> A la izquierda, la central de Fibra Ejemplo, con la OLT y sus 8 puertos para el barrio. La fibra troncal recorre unos 3 km hasta un armario en la entrada; de ahí, cables más delgados recorren las calles hasta una caja en cada una de las 32 manzanas de 16 casas. La casa marcada con un círculo es la más lejana, a 4,6 km de fibra: la que manda en todos los cálculos de luz. Las distancias son de ejemplo.</figcaption></figure><div class="prose"><p>A lo largo del curso, Fibra Ejemplo recorre la vida completa de esa red:</p><ol class="steps"><li><span><b>Parte 1, compartir una fibra:</b> decide que la red será una PON y elige el estándar (este capítulo y el siguiente).</span></li><li><span><b>Parte 2, la planta:</b> entiende cómo se comporta la luz, elige los splitters, traza la red de la central a cada casa y calcula si la luz llega a la casa más lejana.</span></li><li><span><b>Parte 3, el protocolo:</b> enciende el servicio y mira cómo 64 casas se turnan para hablar por la misma fibra, cómo la OLT compensa que unas estén más lejos que otras y cómo sumar XGS-PON cuando los planes crecen.</span></li><li><span><b>Parte 4, medir y mantener:</b> meses después, un camión corta una fibra; el equipo de planta mide, lee una traza y encuentra la falla.</span></li></ol></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Cuenta las casas de un barrio real y haz la cuenta de las fibras</h3></div><p>Abre <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a>, el mapa libre y colaborativo, y busca un barrio de casas que conozcas. No necesitas registrarte.</p><ol class="steps"><li><span>Acércate hasta ver las manzanas y, si el mapa las tiene dibujadas, las casas. Elige un grupo de manzanas y cuenta (o estima) cuántas casas hay.</span></li><li><span>Mide la distancia de ese barrio a un punto que imagines como la central: haz clic derecho y elige «Indicaciones desde aquí» y luego, en el barrio, «Indicaciones hasta aquí», con el modo a pie.</span></li><li><span>Haz las dos cuentas: con punto a punto salen tantas fibras como casas; con una PON de 64 casas por puerto, divide las casas entre 64 y redondea hacia arriba. Multiplica cada número por la distancia para ver los kilómetros de fibra del tramo largo.</span></li></ol><p><b>Qué observar:</b> con pocas decenas de casas la diferencia ya es grande; con quinientas, la red punto a punto necesitaría cientos de fibras saliendo de la central, mientras que la PON se arregla con un cable de pocas fibras. Si el mapa no tiene las casas dibujadas, cuenta las manzanas y supón entre 10 y 20 casas por manzana: la proporción entre los dos diseños no cambia.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región que salía del cable coaxial hizo, antes de construir, la misma comparación que este capítulo. La red punto a punto ganaba en capacidad por cliente, pero obligaba a tender cables de cientos de fibras por avenidas donde los ductos ya estaban llenos, y a llenar la central de puertos que tardarían años en tener cliente. Eligió una PON para los barrios residenciales y reservó la fibra punto a punto para las empresas y las antenas móviles que la pedían. La decisión que más le sirvió años después fue otra: dejar fibras libres en cada cable troncal. Cuando llegó el momento de crecer, no tuvo que abrir la calle.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que sostiene todo el curso: <b>compartir la fibra con divisores pasivos es lo que hace que la fibra hasta la casa sea rentable</b>; todo lo demás (la luz, los turnos, la medición) es el precio de esa decisión, y el curso enseña a pagarlo bien.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres piezas de una PON y dónde está cada una?</summary><p>La OLT, en la central; la ODN o red de distribución óptica (fibra, splitters, cajas, empalmes y conectores), en la calle; y la ONT, en la casa.</p></details><details><summary>Con un puerto para cada 64 casas, ¿cuántos puertos y cuántas fibras desde la central necesita un barrio de 512 casas? ¿Y con punto a punto?</summary><p>Con la PON, 8 puertos y 8 fibras; con punto a punto, 512 de cada uno.</p></details><details><summary>¿Qué quiere decir que la red sea «pasiva»?</summary><p>Que entre la OLT y la ONT no hay ningún equipo con electricidad: solo vidrio, cajas y conectores.</p></details><details><summary>Nombra dos cosas que se ahorran y dos que se complican por ser pasiva.</summary><p>Se ahorran la energía, las baterías y el mantenimiento de equipos en la calle, y la red sirve para generaciones futuras. Se complica que la capacidad se comparte, que cada división cuesta luz, que la bajada llega a todos, que la subida necesita turnos y que la calle no avisa cuando se rompe.</p></details><details><summary>En la analogía del salón, ¿qué representa que los alumnos del fondo empiecen a hablar antes?</summary><p>El ranging: la OLT mide la distancia de cada ONT y le asigna un retardo para que todas las respuestas lleguen en su turno.</p></details><details><summary>¿Por qué el comando tracert no muestra la OLT ni los splitters?</summary><p>Porque la PON trabaja por debajo de las direcciones IP: los splitters no tienen dirección, y para tus datos la PON es un tramo de cable; el primer equipo del operador que aparece suele ser el BNG o un router.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un gigabit por segundo y por qué las velocidades de red se miden en bits y no en bytes?<small>Pista: busca «diferencia entre Mbps y MB/s».</small></li><li>¿Qué es una red FTTB o FTTC y en qué se diferencia de FTTH?<small>Pista: busca «FTTx fibra hasta el edificio fibra hasta el gabinete».</small></li><li>¿Por qué las antenas de telefonía móvil 5G necesitan tanta fibra, y por qué muchas veces se conectan punto a punto?<small>Pista: busca «fronthaul backhaul 5G fibra».</small></li><li>¿Cuántas fibras puede llevar un cable de planta externa y cómo se distinguen por colores?<small>Pista: busca «código de colores de fibras TIA-598».</small></li><li>¿Qué es el costo por casa pasada y por qué los operadores lo usan para comparar proyectos?<small>Pista: busca «cost per home passed FTTH».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/17-la-fibra-y-la-red-de-distribucion-optica.html" target="_blank" rel="noopener">La fibra y la red de distribución óptica, capítulo 17 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro, capítulo 18 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Red_%C3%B3ptica_pasiva" target="_blank" rel="noopener">Red óptica pasiva (Wikipedia) <small>lectura</small></a><a class="vid" href="https://www.itu.int/en/ITU-T/studygroups/2017-2020/15/Documents/flyers/Flyer_ITU-T_PON_Overview.pdf" target="_blank" rel="noopener">Panorama de las PON de la UIT-T (Comisión de Estudio 15, inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=(x,d)=>x.toLocaleString('es',{maximumFractionDigits:d||0});
+  function calc(){
+    const N=+$('#gp1a-n').value, D=+$('#gp1a-d').value, K=+$('#gp1a-k').value;
+    $('#gp1a-nv').textContent=f(N);$('#gp1a-dv').textContent=D+' km';
+    const P=Math.ceil(N/K);
+    const p2pVel=1000, ponVel=2500/K;
+    let h='';
+    // fila 1: punto a punto
+    h+='<text x="10" y="20" class="gp1a-t">Punto a punto</text>';
+    h+='<rect x="10" y="32" width="84" height="104" rx="8" class="gp1a-cent"/><text x="52" y="80" text-anchor="middle" class="gp1a-t">Central</text><text x="52" y="98" text-anchor="middle" class="gp1a-s">'+f(N)+' puertos</text>';
+    const L1=Math.min(N,16);
+    for(let i=0;i<L1;i++){const y=38+i*(92/(L1-1||1));h+='<path d="M94 '+(84)+' C 170 84, 200 '+y+', 290 '+y+'" class="gp1a-fibra"/><rect x="292" y="'+(y-4)+'" width="9" height="8" rx="2" class="gp1a-casa"/>';}
+    h+='<text x="185" y="150" text-anchor="middle" class="gp1a-s">cada línea ≈ '+f(N/L1)+' fibras · '+D+' km cada una</text>';
+    // fila 2: PON
+    h+='<text x="10" y="186" class="gp1a-t">Compartida (PON)</text>';
+    h+='<rect x="10" y="198" width="84" height="104" rx="8" class="gp1a-cent"/><text x="52" y="246" text-anchor="middle" class="gp1a-t">Central</text><text x="52" y="264" text-anchor="middle" class="gp1a-s">'+f(P)+' puertos</text>';
+    const L2=Math.min(P,8);
+    for(let i=0;i<L2;i++){
+      const y=206+i*(88/(L2-1||1));
+      h+='<path d="M94 250 C 140 250, 150 '+y+', 200 '+y+'" class="gp1a-gruesa"/>';
+      h+='<path d="M200 '+(y-5)+' l14 5 -14 5z" class="gp1a-spl"/>';
+      for(let j=0;j<4;j++){const yy=y-6+j*4;h+='<line x1="214" y1="'+y+'" x2="290" y2="'+yy+'" class="gp1a-fibra" style="stroke-width:1"/>';}
+      h+='<rect x="292" y="'+(y-7)+'" width="9" height="14" rx="2" class="gp1a-casa"/>';
+    }
+    h+='<text x="185" y="318" text-anchor="middle" class="gp1a-s">'+(P>8?'cada línea ≈ '+f(P/8,1)+' fibras · ':'')+'cada fibra se reparte en '+K+' casas</text>';
+    // barras
+    const bx=360,bw=200, mx=Math.max(N*D,1);
+    const barra=(y,lab,v1,v2,unidad,max)=>{
+      const w1=Math.max(2,bw*v1/max), w2=Math.max(2,bw*v2/max);
+      return '<text x="'+bx+'" y="'+y+'" class="gp1a-t">'+lab+'</text>'+
+        '<rect x="'+bx+'" y="'+(y+8)+'" width="'+bw+'" height="14" class="gp1a-fondo"/><rect x="'+bx+'" y="'+(y+8)+'" width="'+w1+'" height="14" class="gp1a-bar"/><text x="'+(bx+bw+8)+'" y="'+(y+20)+'" class="gp1a-n">'+f(v1)+unidad+'</text>'+
+        '<rect x="'+bx+'" y="'+(y+26)+'" width="'+bw+'" height="14" class="gp1a-fondo"/><rect x="'+bx+'" y="'+(y+26)+'" width="'+w2+'" height="14" class="gp1a-bar2"/><text x="'+(bx+bw+8)+'" y="'+(y+38)+'" class="gp1a-n">'+f(v2)+unidad+'</text>';};
+    h+='<rect x="'+bx+'" y="10" width="12" height="12" class="gp1a-bar"/><text x="'+(bx+18)+'" y="21" class="gp1a-s">punto a punto</text><rect x="'+(bx+120)+'" y="10" width="12" height="12" class="gp1a-bar2"/><text x="'+(bx+138)+'" y="21" class="gp1a-s">PON</text>';
+    h+=barra(52,'Fibras que salen de la central',N,P,'',N);
+    h+=barra(124,'Puertos en la central',N,P,'',N);
+    h+=barra(196,'Km de fibra del tramo largo',N*D,P*D,' km',mx);
+    h+=barra(268,'Mbps por casa si todas usan a la vez',p2pVel,ponVel,'',1000);
+    $('#gp1a-svg').innerHTML=h;
+    $('#gp1a-out').innerHTML=
+      '<span class="big">'+f(N)+' casas a '+D+' km: punto a punto necesita '+f(N)+' fibras y '+f(N)+' puertos; la PON, '+f(P)+' y '+f(P)+'.</span>'+
+      '<span>La PON usa '+f(N/P,0)+' veces menos fibra en el tramo largo: '+f(P*D)+' km contra '+f(N*D)+' km.</span>'+
+      '<span>El precio: si las '+K+' casas de un puerto descargaran a la vez, a cada una le tocarían unos '+f(ponVel)+' Mbps, contra 1.000 Mbps de un puerto propio. Como no todas usan su conexión al mismo tiempo, en la práctica un puerto GPON sostiene planes de 200 y 500 Mbps (capítulo 10).</span>'+
+      (K===16?'<span>Con 16 casas por puerto sobra capacidad, pero hacen falta cuatro veces más puertos que con 64.</span>':'');
+  }
+  ['#gp1a-n','#gp1a-d'].forEach(s=>$(s).addEventListener('input',calc));
+  $('#gp1a-k').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

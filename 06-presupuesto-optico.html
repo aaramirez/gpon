@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presupuesto óptico · GPON: la red óptica pasiva · GPON: la red óptica pasiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="presupuesto-optico">
+<header class="topbar"><a class="brand" href="index.html"><b>GPON</b>: la red óptica pasiva</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 13</span><h1>El presupuesto óptico: ¿llega la luz a la casa más lejana?</h1><p class="lede">Antes de tender un metro de fibra, el diseñador hace una resta: la luz que sale de la OLT menos todo lo que se pierde en el camino. Si lo que queda no alcanza para la casa más lejana, con margen para los próximos veinte años, el diseño no sirve. Este capítulo hace esa cuenta para Las Acacias.</p></header>
+<section><div class="prose"><p>En la oficina de ingeniería de Fibra Ejemplo, la diseñadora de la red de Las Acacias tiene el plano terminado: el troncal, el armario con sus splitters de 1:8, las 32 cajas NAP con sus splitters de 1:8 y el recorrido de cada acometida. Antes de mandarlo a construir le falta una firma, y esa firma depende de una sola cuenta: <b>¿le llega suficiente luz a la casa 12-15, la del fondo del barrio, a 4,6 km de la central?</b></p><p>La pregunta tiene dos puntas. De un lado está la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo de la central que emite la luz; del otro, la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), la caja de la casa que la recibe. En el medio, todo lo que el capítulo 5 instaló: fibra, conectores, empalmes, el splitter del armario y el de la <b>caja NAP</b> (<i>Network Access Point</i>, punto de acceso a la red) de la manzana. La luz se mide en <b>dBm</b> (decibeles referidos a un milivatio) y lo que se pierde en el camino, en <b>dB</b> (decibeles), las dos unidades que explicó el capítulo 3.</p><p>Si la respuesta es «sí, con margen», el diseño se construye. Si es «sí, pero justo», hay que decidir qué cambiar antes de gastar un peso. Y si es «no», el plano vuelve a la mesa. Esa cuenta se llama <b>presupuesto óptico</b> (<i>optical power budget</i>, o <i>link budget</i>), y es la única cuenta de la planta que nadie se salta. Este capítulo la arma paso a paso, con las piezas que el capítulo 5 puso en la calle y las pérdidas que midieron los capítulos 3 y 4.</p></div></section>
+<section><h2>La analogía del tanque de agua</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un tanque de agua en lo alto de un cerro que abastece a un barrio. El agua sale del tanque con una presión; en el camino, cada metro de cañería la frena un poco, cada codo un poco más, cada unión pierde algo y, sobre todo, cada vez que la cañería se divide en ramales la presión se reparte. En la llave de la última casa, la del fondo, tiene que quedar una presión mínima, o la ducha no funciona. Pero tampoco puede llegar con demasiada presión, porque revienta la manguera de la lavadora. Y un buen ingeniero no diseña para que llegue justo el mínimo: deja un sobrante, porque sabe que con los años las cañerías se ensucian, que algún día habrá que cortar y unir un tramo roto y que en invierno el agua se comporta distinto.</p></div><div class="prose"><p>La traducción es directa:</p><div class="tbl"><table><thead><tr><th>En el agua</th><th>En la fibra</th></tr></thead><tbody><tr><td>La presión con que sale del tanque</td><td>La <b>potencia de salida</b> del láser de la OLT, en dBm</td></tr><tr><td>Lo que frena cada metro de cañería</td><td>La atenuación de la fibra, en dB por kilómetro</td></tr><tr><td>Los codos y las uniones</td><td>Los conectores y los empalmes</td></tr><tr><td>Los ramales que reparten la presión</td><td>Los splitters</td></tr><tr><td>La presión mínima en la llave</td><td>La <b>sensibilidad</b> (<i>sensitivity</i>) del receptor: la luz mínima con la que todavía entiende</td></tr><tr><td>La presión que revienta la manguera</td><td>La <b>sobrecarga</b> (<i>overload</i>): la luz máxima que el receptor aguanta</td></tr><tr><td>El sobrante para el futuro</td><td>El <b>margen</b> (<i>margin</i>)</td></tr></tbody></table></div><p>Y como el capítulo 3 explicó, en fibra estas cuentas no se hacen multiplicando sino <b>sumando y restando decibeles</b>: la potencia que llega, en dBm, es la potencia que sale, en dBm, menos la suma de todas las pérdidas, en dB.</p><p><b>Potencia que llega = potencia que sale − pérdidas del camino</b></p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="La escalera de la luz para la casa más lejana de Las Acacias. Eje vertical de potencia, de más 5 a menos 35 dBm. La luz sale de la OLT con más 3 dBm, baja a 2,5 en el ODF, a 1,6 tras el troncal, cae a menos 9,6 en el splitter 1:8 del armario, a menos 10,0 tras la distribución, cae a menos 21,0 en el splitter 1:8 de la caja NAP, y llega a menos 21,6 dBm en la roseta. Una franja verde marca lo que oye una ONT clase B+, de menos 8 a menos 27 dBm. Entre la luz que llega y menos 27 quedan 5,4 dB">
+  <defs>
+    <marker id="gp61-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--ink)"/></marker>
+  </defs>
+  
+  <rect x="80" y="157.5" width="860" height="142.5" class="c-enl" style="fill-opacity:.35;stroke:none"/>
+  <text x="934" y="176" text-anchor="end" class="t t-s t-b k-enl">lo que oye una ONT B+</text>
+  <text x="934" y="192" text-anchor="end" class="t t-s k-enl">de −8 a −27 dBm</text>
+  
+  <path d="M80 60V360" class="ln"/>
+  <g class="t t-s t-m" text-anchor="end">
+    <text x="72" y="64">+5</text><text x="72" y="101.5">0</text><text x="72" y="139">−5</text><text x="72" y="176.5">−10</text>
+    <text x="72" y="214">−15</text><text x="72" y="251.5">−20</text><text x="72" y="289">−25</text><text x="72" y="326.5">−30</text><text x="72" y="364">−35</text>
+  </g>
+  <g class="ln" style="opacity:.25">
+    <path d="M80 97.5H940M80 135H940M80 172.5H940M80 210H940M80 247.5H940M80 285H940M80 322.5H940"/>
+  </g>
+  <text x="20" y="40" class="t t-s t-b">dBm</text>
+  <path d="M80 157.5H940" class="ln s-enl" style="stroke-width:1.6"/>
+  <path d="M80 300H940" class="ln s-enl" style="stroke-width:1.6"/>
+  <text x="88" y="296" class="t t-s t-b k-enl">−27: sensibilidad</text>
+  <text x="88" y="153" class="t t-s t-b k-enl">−8: sobrecarga</text>
+
+  
+  <path d="M110 75H200V78.8H300V85.9H400V169.1H500V172.6H600V255.1H700V255.4H800V259.1" class="ln s-fis" style="stroke-width:3.5"/>
+  <g class="t t-s t-mono t-b">
+    <text x="155" y="68" text-anchor="middle">+3</text>
+    <text x="250" y="72" text-anchor="middle">+2,5</text>
+    <text x="350" y="80" text-anchor="middle">+1,6</text>
+    <text x="450" y="163" text-anchor="middle">−9,6</text>
+    <text x="550" y="166" text-anchor="middle">−10,0</text>
+    <text x="650" y="249" text-anchor="middle">−21,0</text>
+    <text x="750" y="249" text-anchor="middle">−21,1</text>
+    <text x="840" y="253" class="k-fis">−21,6</text>
+  </g>
+  
+  <path d="M870 264V296" class="ln" style="stroke:var(--ink);stroke-width:1.6" marker-start="url(#gp61-fl)" marker-end="url(#gp61-fl)"/>
+  <text x="880" y="280" class="t t-s t-b">5,4 dB</text>
+  <text x="880" y="294" class="t t-s">de sobra</text>
+
+  
+  <g class="t t-s" text-anchor="middle">
+    <text x="155" y="384" class="t-b">OLT</text><text x="155" y="400" class="t-m">sale</text>
+    <text x="250" y="384" class="t-b">ODF</text><text x="250" y="400" class="t-m">−0,5</text>
+    <text x="350" y="384" class="t-b">troncal</text><text x="350" y="400" class="t-m">−0,95</text>
+    <text x="450" y="384" class="t-b">armario 1:8</text><text x="450" y="400" class="t-m">−11,1</text>
+    <text x="550" y="384" class="t-b">distribución</text><text x="550" y="400" class="t-m">−0,46</text>
+    <text x="650" y="384" class="t-b">caja NAP 1:8</text><text x="650" y="400" class="t-m">−11,0</text>
+    <text x="750" y="384" class="t-b">acometida</text><text x="750" y="400" class="t-m">−0,04</text>
+    <text x="840" y="384" class="t-b">roseta</text><text x="840" y="400" class="t-m">−0,5</text>
+  </g>
+  <text x="480" y="430" text-anchor="middle" class="t t-s t-m">Bajada a 1490 nm, con la OLT emitiendo +3 dBm. Pérdida total 24,55 dB: los dos splitters se llevan 21,0. Pérdida de cada tramo en dB, debajo.</text>
+</svg></div><figcaption><b>La escalera de la luz.</b> De izquierda a derecha, el camino de la casa más lejana de Las Acacias, y arriba, la potencia de la luz en cada punto, en dBm. La luz sale de la OLT con +3 dBm y baja un escalón en cada elemento: casi nada en el ODF y en los kilómetros de fibra, un escalón grande en el splitter 1:8 del armario y otro igual en el splitter 1:8 de la caja NAP. Llega a la roseta con −21,6 dBm. La franja verde es lo que una ONT clase B+ puede oír, entre −8 y −27 dBm; entre la luz que llega y el borde de abajo sobran 5,4 dB. Ojo: eso es con un láser que emite +3 dBm, un valor típico. El margen de diseño se calcula con el peor caso, como se verá más abajo, y da menos.</figcaption></figure></section>
+<section><h2>Clases ópticas: B+ y C+</h2><div class="prose"><p>El capítulo 2 presentó las <b>clases ópticas</b> (<i>optical classes</i>) de la norma <b>GPON</b> (<i>Gigabit-capable Passive Optical Network</i>, red óptica pasiva con capacidad de gigabits). Están en la <b>G.984.2</b>, la parte que fija la capa física, publicada por la <b>UIT-T</b> (<i>ITU Telecommunication Standardization Sector</i>, sector de normalización de la Unión Internacional de Telecomunicaciones). Ahora hay que usarlas.</p><p>Una clase óptica es un contrato entre los dos extremos de la red. Dice: «si la pérdida total del camino entre la OLT y la ONT está dentro de este rango, garantizo que se entienden en los dos sentidos». Para cumplirlo, la clase fija cuánta luz emite como mínimo y como máximo cada láser, y cuánta necesita y cuánta aguanta cada receptor. Las dos más usadas en GPON son la <b>B+</b>, agregada a la norma en 2006, y la <b>C+</b>, de 2008:</p><div class="tbl"><table><thead><tr><th></th><th>Clase B+</th><th>Clase C+</th></tr></thead><tbody><tr><td><b>Pérdida del camino que admite</b></td><td><b>13 a 28 dB</b></td><td><b>17 a 32 dB</b></td></tr><tr><td>La OLT emite (bajada, 1490 nm)</td><td>+1,5 a +5 dBm</td><td>+3 a +7 dBm</td></tr><tr><td>La ONT oye (bajada)</td><td><b>−27 a −8 dBm</b></td><td>−30 a −8 dBm</td></tr><tr><td>La ONT emite (subida, 1310 nm)</td><td>+0,5 a +5 dBm</td><td>+0,5 a +5 dBm</td></tr><tr><td>La OLT oye (subida)</td><td>−28 a −8 dBm</td><td>−32 a −12 dBm</td></tr></tbody></table></div><p>Tres lecturas de esa tabla.</p><p><b>La ONT de la casa oye entre −27 y −8 dBm.</b> Ese es el rango de una ONT GPON clase B+, y es el número que más se repite en el trabajo de campo. Por debajo de −27 dBm la ONT empieza a equivocarse al leer la luz y el cliente ve cortes y lentitud; muy por debajo, pierde la señal. Por encima de −8 dBm la luz la encandila.</p><p><b>La clase se resume en un solo número: la pérdida máxima.</b> La resta entre lo mínimo que emite un láser y lo mínimo que oye el receptor del otro lado da la pérdida que se puede tolerar. En B+, la OLT emite al menos +1,5 dBm y la ONT oye hasta −27 dBm: son 28,5 dB, de los que la norma reserva medio decibel para pequeños defectos del camino, y quedan los <b>28 dB</b> de la clase. Por eso el diseñador no necesita mirar la tabla entera: le basta con comparar su pérdida total con 28 (B+) o con 32 (C+).</p><p><b>C+ cuesta más y alcanza más.</b> Sus láseres emiten más fuerte y sus receptores oyen más débil. Esos 4 dB extra permiten llevar la luz más lejos, dividirla más o tener más margen. A cambio, los módulos C+ son más caros. En la práctica, muchos operadores ponen el módulo C+ solo en la OLT y siguen usando ONT B+, que son las más baratas y comunes: la subida aprovecha todo el receptor C+ de la OLT, y la bajada queda limitada por la ONT, en unos 29 dB.</p><p>Hay clases todavía más altas, para redes muy divididas o muy largas, y las variantes de 10 gigabits tienen las suyas, como las <b>N1, N2, E1 y E2</b> de XGS-PON que nombró el capítulo 2. La lógica es la misma en todas: un rango de pérdida dentro del cual el enlace funciona.</p></div><figure class="fig fig-comparacion" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Las ventanas de las clases B+ y C+ sobre una regla de potencia de más 8 a menos 34 dBm. Clase B+: en la bajada, la OLT emite de más 1,5 a más 5 dBm y la ONT oye de menos 8 a menos 27 dBm; en la subida, la ONT emite de más 0,5 a más 5 y la OLT oye de menos 8 a menos 28. Pérdida máxima 28 dB. Clase C+: la OLT emite de más 3 a más 7 y la ONT oye de menos 8 a menos 30; la ONT emite de más 0,5 a más 5 y la OLT oye de menos 12 a menos 32. Pérdida máxima 32 dB">
+  <defs><marker id="gp62-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--ink)"/></marker></defs>
+  <path d="M60 50V386" class="ln"/>
+  <text x="54" y="54" text-anchor="end" class="t t-s t-m">+8</text>
+  <path d="M60 50H940" class="ln" style="opacity:.2"/>
+  <text x="54" y="118" text-anchor="end" class="t t-s t-m">0</text>
+  <path d="M60 114H940" class="ln" style="opacity:.2"/>
+  <text x="54" y="182" text-anchor="end" class="t t-s t-m">−8</text>
+  <path d="M60 178H940" class="ln" style="opacity:.2"/>
+  <text x="54" y="246" text-anchor="end" class="t t-s t-m">−16</text>
+  <path d="M60 242H940" class="ln" style="opacity:.2"/>
+  <text x="54" y="310" text-anchor="end" class="t t-s t-m">−24</text>
+  <path d="M60 306H940" class="ln" style="opacity:.2"/>
+  <text x="54" y="374" text-anchor="end" class="t t-s t-m">−32</text>
+  <path d="M60 370H940" class="ln" style="opacity:.2"/>
+  <text x="14" y="34" class="t t-s t-b">dBm</text>
+  <text x="270" y="28" text-anchor="middle" class="t t-b">Clase B+</text>
+  <rect x="100" y="74" width="40" height="28.0" rx="4" class="c-fis"/>
+  <text x="120" y="404" text-anchor="middle" class="t t-s t-b">OLT</text><text x="120" y="420" text-anchor="middle" class="t t-s t-m">emite</text>
+  <text x="146" y="84" class="t t-s t-mono">+5</text>
+  <text x="146" y="104.0" class="t t-s t-mono">+1,5</text>
+  <rect x="210" y="178" width="40" height="152" rx="4" class="c-fis"/>
+  <text x="230" y="404" text-anchor="middle" class="t t-s t-b">ONT</text><text x="230" y="420" text-anchor="middle" class="t t-s t-m">oye</text>
+  <text x="256" y="188" class="t t-s t-mono">−8</text>
+  <text x="256" y="332" class="t t-s t-mono">−27</text>
+  <rect x="310" y="74" width="40" height="36.0" rx="4" class="c-enl"/>
+  <text x="330" y="404" text-anchor="middle" class="t t-s t-b">ONT</text><text x="330" y="420" text-anchor="middle" class="t t-s t-m">emite</text>
+  <text x="356" y="84" class="t t-s t-mono">+5</text>
+  <text x="356" y="112.0" class="t t-s t-mono">+0,5</text>
+  <rect x="400" y="178" width="40" height="160" rx="4" class="c-enl"/>
+  <text x="420" y="404" text-anchor="middle" class="t t-s t-b">OLT</text><text x="420" y="420" text-anchor="middle" class="t t-s t-m">oye</text>
+  <text x="446" y="188" class="t t-s t-mono">−8</text>
+  <text x="446" y="340" class="t t-s t-mono">−28</text>
+  <text x="180" y="440" text-anchor="middle" class="t t-s t-b k-fis">bajada · 1490 nm</text>
+  <text x="375" y="440" text-anchor="middle" class="t t-s t-b k-enl">subida · 1310 nm</text>
+  <path d="M140 102.0H190M178 330H210" class="ln ln-d"/>
+  <path d="M184 105.0V327" class="ln" style="stroke:var(--ink);stroke-width:1.6" marker-start="url(#gp62-fl)" marker-end="url(#gp62-fl)"/>
+  <text x="176" y="216.0" text-anchor="end" class="t t-s t-b">pérdida</text><text x="176" y="232.0" text-anchor="end" class="t t-s t-b">máxima</text><text x="176" y="248.0" text-anchor="end" class="t t-s t-b">≈ 28 dB</text>
+  <text x="730" y="28" text-anchor="middle" class="t t-b">Clase C+</text>
+  <rect x="560" y="58" width="40" height="32" rx="4" class="c-fis"/>
+  <text x="580" y="404" text-anchor="middle" class="t t-s t-b">OLT</text><text x="580" y="420" text-anchor="middle" class="t t-s t-m">emite</text>
+  <text x="606" y="68" class="t t-s t-mono">+7</text>
+  <text x="606" y="92" class="t t-s t-mono">+3</text>
+  <rect x="670" y="178" width="40" height="176" rx="4" class="c-fis"/>
+  <text x="690" y="404" text-anchor="middle" class="t t-s t-b">ONT</text><text x="690" y="420" text-anchor="middle" class="t t-s t-m">oye</text>
+  <text x="716" y="188" class="t t-s t-mono">−8</text>
+  <text x="716" y="356" class="t t-s t-mono">−30</text>
+  <rect x="770" y="74" width="40" height="36.0" rx="4" class="c-enl"/>
+  <text x="790" y="404" text-anchor="middle" class="t t-s t-b">ONT</text><text x="790" y="420" text-anchor="middle" class="t t-s t-m">emite</text>
+  <text x="816" y="84" class="t t-s t-mono">+5</text>
+  <text x="816" y="112.0" class="t t-s t-mono">+0,5</text>
+  <rect x="860" y="210" width="40" height="160" rx="4" class="c-enl"/>
+  <text x="880" y="404" text-anchor="middle" class="t t-s t-b">OLT</text><text x="880" y="420" text-anchor="middle" class="t t-s t-m">oye</text>
+  <text x="906" y="220" class="t t-s t-mono">−12</text>
+  <text x="906" y="372" class="t t-s t-mono">−32</text>
+  <text x="640" y="440" text-anchor="middle" class="t t-s t-b k-fis">bajada · 1490 nm</text>
+  <text x="835" y="440" text-anchor="middle" class="t t-s t-b k-enl">subida · 1310 nm</text>
+  <path d="M600 90H650M638 354H670" class="ln ln-d"/>
+  <path d="M644 93V351" class="ln" style="stroke:var(--ink);stroke-width:1.6" marker-start="url(#gp62-fl)" marker-end="url(#gp62-fl)"/>
+  <text x="636" y="222.0" text-anchor="end" class="t t-s t-b">pérdida</text><text x="636" y="238.0" text-anchor="end" class="t t-s t-b">máxima</text><text x="636" y="254.0" text-anchor="end" class="t t-s t-b">≈ 32 dB</text>
+  <rect x="206" y="174" width="48" height="160" rx="6" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+  <text x="480" y="462" text-anchor="middle" class="t t-s t-m">Recuadro rojo: lo que oye una ONT GPON clase B+, de −8 a −27 dBm. Valores de UIT-T G.984.2; la clase descuenta además una pequeña penalización del camino.</text>
+</svg></div><figcaption><b>Las ventanas de las clases B+ y C+.</b> Una regla de potencia de +8 a −34 dBm, de arriba hacia abajo. Para cada clase, dos pares de barras: en naranja, lo que emite la OLT y lo que oye la ONT en la bajada; en verde, lo que emite la ONT y lo que oye la OLT en la subida. La flecha entre el borde de abajo de lo que se emite y el borde de abajo de lo que se oye es la pérdida máxima que admite la clase: 28 dB en B+ y 32 dB en C+. La franja de lo que oye una ONT B+, de −27 a −8 dBm, está resaltada.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca las clases en la norma</h3></div><p>La UIT-T publica la G.984.2 gratis. Vas a encontrar en ella los números de la tabla de esta sección. Solo se lee un documento público.</p><ol class="steps"><li><span>Abre la página de la <a href="https://www.itu.int/rec/T-REC-G.984.2" target="_blank" rel="noopener">G.984.2</a> y mira la lista de versiones: la original de 2003, la enmienda 1 de 2006 (la que agregó la clase B+), la enmienda 2 de 2008 (la que agregó la C+) y la versión de 2019, que las junta.</span></li><li><span>Descarga el PDF de la versión en vigor (es gratis; elige el idioma que prefieras).</span></li><li><span>Busca las tablas de parámetros de la interfaz óptica (en inglés, <i>optical interface parameters</i>). Encuentra la potencia media emitida (<i>mean launched power</i>) mínima y máxima, la sensibilidad mínima (<i>minimum sensitivity</i>) y la sobrecarga mínima (<i>minimum overload</i>) de la clase B+, en la bajada y en la subida.</span></li></ol><p><b>Qué observar:</b> los números de la tabla de esta sección salen de ahí: +1,5 a +5 dBm de la OLT, −27 dBm de sensibilidad de la ONT, −8 dBm de sobrecarga. Verás también que la norma define las clases A, B y C originales, de 2003, que casi no se usan: la red real pidió más pérdida, y la norma se amplió con enmiendas. Si la página cambió de diseño, busca «G.984.2» en el buscador de la UIT.</p></div></section>
+<section><h2>Sumar pérdidas: fibra, splitters, conectores y empalmes</h2><div class="prose"><p>El presupuesto se hace con la casa que peor la pasa: la <b>más lejana</b>, o mejor dicho, la que tiene más pérdida en su camino, que casi siempre es la misma. Si la luz le alcanza a ella, les alcanza a todas.</p><p>Cada elemento del camino tiene un valor de diseño. No es lo que pierde una pieza buena en un día bueno, sino un valor prudente que cubre la mayoría de las piezas reales:</p><div class="tbl"><table><thead><tr><th>Elemento</th><th>Valor de diseño</th><th>De dónde sale</th></tr></thead><tbody><tr><td>Fibra G.652, bajada (1490 nm)</td><td><b>0,25 dB por km</b></td><td>Capítulo 3</td></tr><tr><td>Fibra G.652, subida (1310 nm)</td><td><b>0,35 dB por km</b></td><td>Capítulo 3. El color de la subida pierde más por kilómetro</td></tr><tr><td>Splitter 1:8</td><td><b>10,5 dB</b></td><td>Capítulo 4</td></tr><tr><td>Conector SC/APC</td><td><b>0,4 dB</b></td><td>Capítulo 5</td></tr><tr><td>Empalme por fusión</td><td><b>0,1 dB</b></td><td>Capítulo 5</td></tr></tbody></table></div><p>Y esta es la cuenta de la casa 12-15, con las piezas que recorrió el capítulo 5. Como cada sentido usa su color de luz, se hace dos veces: la bajada con la fibra a 1490 nm y la subida a 1310 nm.</p><div class="tbl"><table><thead><tr><th>Elemento</th><th>Cuenta</th><th>Bajada (1490 nm)</th><th>Subida (1310 nm)</th></tr></thead><tbody><tr><td>Fibra</td><td>4,6 km × 0,25 o × 0,35 dB/km</td><td>1,15 dB</td><td>1,61 dB</td></tr><tr><td>Splitter del armario</td><td>1:8</td><td>10,5 dB</td><td>10,5 dB</td></tr><tr><td>Splitter de la caja NAP</td><td>1:8</td><td>10,5 dB</td><td>10,5 dB</td></tr><tr><td>Conectores</td><td>4 × 0,4 dB (ODF, salida del armario, puerto de la caja NAP, roseta)</td><td>1,6 dB</td><td>1,6 dB</td></tr><tr><td>Empalmes</td><td>8 × 0,1 dB</td><td>0,8 dB</td><td>0,8 dB</td></tr><tr><td><b>Total</b></td><td></td><td><b>24,55 dB</b></td><td><b>25,0 dB</b></td></tr></tbody></table></div><p>En la bajada, la luz sale de la OLT con +3 dBm y llega a la roseta con +3 − 24,55 = <b>−21,6 dBm</b>, la misma cifra que adelantó el capítulo 3. Para el diseño manda el sentido que más pierde: la subida, con 25,0 dB.</p><p>Mira la proporción. De 25,0 dB, los dos splitters se llevan 21,0: el 84 %. Los 4,6 km de fibra, apenas 1,6. Es la lección que se repite en todo el curso: <b>en una PON, lo que pesa es la división, no la distancia</b>. Una casa 2 km más lejos agrega 0,7 dB; un nivel más de división, más de 3.</p><p>Con ese total, la resta que importa:</p><ul><li><b>Con clase B+</b>: 28 − 25,0 = <b>3,0 dB de margen</b>. La luz llega: aun con la OLT emitiendo su mínimo de +1,5 dBm, a la ONT le llegan unos −23 dBm, dentro del rango. Pero el margen es exactamente el mínimo que se recomienda (próxima sección): el primer imprevisto se lo come.</li><li><b>Con clase C+</b>: 32 − 25,0 = <b>7,0 dB de margen</b>. Holgado.</li></ul><p>La diseñadora de Fibra Ejemplo tiene tres salidas: poner módulos C+ en los ocho puertos del barrio, cambiar el diseño para que la casa del fondo tenga menos pérdida (por ejemplo, con un splitter desbalanceado, como mostró el capítulo 4) o aceptar el margen al borde para las casas del fondo. Elige la primera: el módulo C+ cuesta algo más, pero se paga una sola vez por puerto, mientras que el margen escaso se paga con visitas durante veinte años. Es la misma decisión que se ve del lado del equipo en el curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>, donde la tarjeta de Las Acacias lleva módulos C+.</p><p>Ahora haz tú la cuenta, con cualquier diseño.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora de presupuesto óptico</h3></div><p class="hint">Elige la clase óptica, los kilómetros de fibra, los splitters, los conectores y los empalmes. Mira la escalera de pérdidas, la luz que llega a la ONT (con la OLT emitiendo lo mínimo y lo máximo de su clase) y el semáforo: verde si queda al menos 3 dB de margen, amarillo si la luz llega pero justa, rojo si no llega o si llega demasiada. Prueba con un solo splitter de 1:64 a 20 km, y con una casa a 300 metros de la central con un solo 1:8.</p><style>
+[id="06-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="06-lab-1"] svg .gp6a-t{fill:var(--ink);font-size:12px;font-weight:700}
+[id="06-lab-1"] svg .gp6a-s{fill:var(--muted);font-size:11px}
+[id="06-lab-1"] svg .gp6a-n{fill:var(--ink);font:700 11px var(--f-mono)}
+[id="06-lab-1"] svg .gp6a-eje{stroke:var(--line);stroke-width:1}
+[id="06-lab-1"] svg .gp6a-ok{fill:var(--good-soft);stroke:var(--good);stroke-width:1}
+[id="06-lab-1"] svg .gp6a-fib{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1}
+[id="06-lab-1"] svg .gp6a-spl{fill:var(--c-fis)}
+[id="06-lab-1"] svg .gp6a-con{fill:var(--accent)}
+[id="06-lab-1"] svg .gp6a-emp{fill:var(--muted)}
+[id="06-lab-1"] svg .gp6a-rng{fill:var(--ink)}
+[id="06-lab-1"] svg .gp6a-tot{stroke:var(--ink);stroke-width:2}
+[id="06-lab-1"] svg .gp6a-luz{fill:var(--warm)}
+[id="06-lab-1"] .gp6a-sem{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin-right:.4em}
+</style>
+<div class="btns" role="group" aria-label="Ejemplos">
+  <button type="button" data-p="acacias">Casa más lejana de Las Acacias</button>
+  <button type="button" data-p="largo">1:64 a 20 km</button>
+  <button type="button" data-p="edif">Edificio a 300 m de la central</button>
+</div>
+<div class="opciones">
+  <label>Clase óptica (en las dos puntas)
+    <select id="gp6a-cl">
+      <option value="B">B+ · 13 a 28 dB</option>
+      <option value="C">C+ · 17 a 32 dB</option>
+    </select></label>
+  <label>Splitters del camino
+    <select id="gp6a-sp">
+      <option value="">ninguno</option>
+      <option value="10.5">1:8</option>
+      <option value="13.5">1:16</option>
+      <option value="16.7">1:32</option>
+      <option value="20.4">1:64</option>
+      <option value="7.3,13.5">1:4 + 1:16</option>
+      <option value="10.5,10.5" selected>1:8 + 1:8 (Las Acacias)</option>
+      <option value="3.4,16.7">1:2 + 1:32</option>
+      <option value="10.5,13.5">1:8 + 1:16 (128 casas)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Kilómetros de fibra <output id="gp6a-kmv">4,6 km</output><input type="range" id="gp6a-km" min="0" max="25" step="0.1" value="4.6" aria-label="Kilómetros de fibra"></label>
+  <label class="ctl">Conectores <output id="gp6a-cnv">4</output><input type="range" id="gp6a-cn" min="0" max="12" step="1" value="4" aria-label="Número de conectores"></label>
+  <label class="ctl">Empalmes por fusión <output id="gp6a-emv">8</output><input type="range" id="gp6a-em" min="0" max="30" step="1" value="8" aria-label="Número de empalmes"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp6a-svg" viewBox="0 0 700 312" role="img" aria-label="Arriba, la pérdida del camino apilada por tipo frente al rango que admite la clase. Abajo, la luz que llega a la ONT y a la OLT frente a lo que cada receptor puede oír"></svg></div>
+<div class="readout texto" id="gp6a-out" aria-live="polite"></div>
+<p class="hint">Valores de diseño: fibra 0,25 dB/km en la bajada (1490 nm) y 0,35 en la subida (1310 nm), conector 0,4 dB, empalme 0,1 dB, splitters PLC 1:2 3,4 · 1:4 7,3 · 1:8 10,5 · 1:16 13,5 · 1:32 16,7 · 1:64 20,4 dB. Potencias de la UIT-T G.984.2. La barra de la luz va de lo que llega con el láser más débil de la clase a lo que llega con el más fuerte.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Tu propio presupuesto óptico en Python</h3></div><p>Vas a guardar la cuenta de esta sección en un pequeño programa de Python y a jugar con sus números. Necesitas Python 3 (en Windows se instala gratis desde python.org o desde la Microsoft Store). Copia este programa en un archivo llamado <code>presupuesto.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># presupuesto.py: el presupuesto óptico de la casa más lejana de Las Acacias</span>
+<span class="ln">km = 4.6                   # kilómetros de fibra</span>
+<span class="ln">splitters = [10.5, 10.5]   # 1:8 en el armario y 1:8 en la caja NAP</span>
+<span class="ln">conectores = 4</span>
+<span class="ln">empalmes = 8</span>
+<span class="ln">clases = {"B+": 28, "C+": 32}</span>
+<span class="ln"></span>
+<span class="ln">resto = sum(splitters) + conectores * 0.4 + empalmes * 0.1</span>
+<span class="ln">bajada = km * 0.25 + resto       # 1490 nm</span>
+<span class="ln">perdida = km * 0.35 + resto      # 1310 nm, la subida: la que manda</span>
+<span class="ln">print(f"Pérdida de la bajada: {bajada:.2f} dB; de la subida: {perdida:.2f} dB")</span>
+<span class="ln">for nombre, maximo in clases.items():</span>
+<span class="ln">    margen = maximo - perdida</span>
+<span class="ln">    if margen &gt;= 3:</span>
+<span class="ln">        estado = "bien"</span>
+<span class="ln">    elif margen &gt;= 0:</span>
+<span class="ln">        estado = "justo: sin margen para reparaciones"</span>
+<span class="ln">    else:</span>
+<span class="ln">        estado = "fuera de rango"</span>
+<span class="ln">    print(f"Clase {nombre}: margen de {margen:.1f} dB ({estado})")</span>
+<span class="ln">print(f"Luz en la ONT si la OLT emite +3 dBm: {3 - bajada:.1f} dBm")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo desde la carpeta donde lo guardaste:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python presupuesto.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 presupuesto.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la salida: tiene que coincidir con la tabla de esta sección (Python escribe los decimales con punto).</span></li><li><span>Cambia <code>splitters = [20.4]</code> (un solo 1:64) y <code>km = 20</code>, guarda y vuelve a ejecutarlo.</span></li><li><span>Prueba <code>splitters = [16.7]</code> (un 1:32) con <code>km = 20</code>, y después agrega <code>empalmes = 14</code> para simular tres reparaciones.</span></li></ol><p><b>Qué observar:</b> la primera vez, B+ queda con 3.0 dB, justo en el borde, y la luz en la ONT da −21.6 dBm. Con 1:64 a 20 km la subida pierde casi 30 dB y B+ queda fuera de rango: solo C+ lo salva, y justo. Con 1:32 a 20 km, B+ todavía funciona pero sin el margen recomendado, y las reparaciones lo acercan al borde. Fíjate en que cambiar <code>km</code> mueve el resultado de a poco, y cambiar un splitter lo mueve de a varios decibeles.</p></div></section>
+<section><h2>El margen de seguridad: envejecimiento, reparaciones futuras y temperatura</h2><div class="prose"><p>Un diseño que llega justo el día de la inauguración es un diseño que va a fallar. La red de Las Acacias tiene que funcionar veinte o treinta años, y en ese tiempo la pérdida del camino solo puede subir. Por eso los diseñadores dejan un <b>margen de seguridad</b> (<i>safety margin</i>, o <i>system margin</i>), casi siempre <b>3 dB</b>, a veces más en zonas difíciles. Ese margen se gasta en cuatro cosas:</p><ul><li><b>Reparaciones.</b> Cada vez que una retroexcavadora o un camión corta un cable, la cuadrilla lo repara empalmando: dos empalmes nuevos por cada corte, a veces con un tramo de cable agregado. Son 0,2 dB o más por reparación, y en una red aérea expuesta puede haber varias en la vida del troncal.</li><li><b>Envejecimiento</b> (<i>aging</i>). Los conectores se desgastan con cada enchufada, los empalmes mecánicos se degradan, y el propio láser de la OLT y de la ONT pierde un poco de fuerza con los años.</li><li><b>Suciedad y descuidos.</b> Un conector que se ensució al reconectarlo puede sumar 1 o 2 dB; una acometida mal sujeta puede quedar con una curva que roba luz. Son fallas que hay que corregir (capítulos 11 y 13), pero el margen da tiempo a que el cliente no las note.</li><li><b>Temperatura.</b> Los láseres, los receptores y, en menor medida, la fibra y los splitters cambian un poco con el calor y el frío. Un cable aéreo pasa del sol del mediodía al frío de la madrugada todos los días.</li></ul><p>Con 3,0 dB de margen, la casa 12-15 en clase B+ empezaría el primer día justo en el borde de lo recomendado: la primera reparación ya la dejaría por debajo, y dos conectores sucios bastarían para dejarla al límite del rango. Ese cliente no se queja de «no tengo luz», que es fácil de diagnosticar, sino de «se me corta a la noche» o «a veces anda lento», que es lo más caro de resolver. Pruébalo.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La casa más lejana</h3></div><p class="hint">Empieza con la casa 12-15 de Las Acacias el día de la inauguración y agrega lo que le pasa a su camino con los años: reparaciones del troncal o de la distribución, una acometida reparada con un empalme mecánico, un conector sucio, una curva, el envejecimiento. Mira cómo baja la luz que llega y en qué momento el cliente queda fuera de rango, con clase B+ y con clase C+.</p><style>
+[id="06-lab-2"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="06-lab-2"] svg .gp6b-s{fill:var(--muted);font-size:11px}
+[id="06-lab-2"] svg .gp6b-n{fill:var(--ink);font:700 11px var(--f-mono)}
+[id="06-lab-2"] svg .gp6b-eje{stroke:var(--line);stroke-width:1}
+[id="06-lab-2"] svg .gp6b-rec{stroke:var(--good);stroke-width:1.6;stroke-dasharray:6 4}
+[id="06-lab-2"] svg .gp6b-cero{stroke:var(--warm);stroke-width:2}
+[id="06-lab-2"] svg .gp6b-v{fill:var(--good)}
+[id="06-lab-2"] svg .gp6b-a{fill:var(--c-fis)}
+[id="06-lab-2"] svg .gp6b-r{fill:var(--warm)}
+[id="06-lab-2"] svg .gp6b-tg{fill:var(--good);font-size:11px;font-weight:600}
+[id="06-lab-2"] svg .gp6b-tr{fill:var(--warm);font-size:11px;font-weight:600}
+</style>
+<div class="opciones">
+  <label>Clase óptica del puerto
+    <select id="gp6b-cl">
+      <option value="28">B+ · hasta 28 dB</option>
+      <option value="32">C+ · hasta 32 dB</option>
+    </select></label>
+</div>
+<div class="btns" id="gp6b-ev" role="group" aria-label="Cosas que le pasan al camino con los años"></div>
+<div class="btns">
+  <button type="button" id="gp6b-limp">Limpiar los conectores sucios</button>
+  <button type="button" id="gp6b-desh">Deshacer</button>
+  <button type="button" id="gp6b-reset">Volver al día de la inauguración</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gp6b-svg" viewBox="0 0 700 260" role="img" aria-label="Margen de la casa más lejana después de cada evento, en dB; una línea marca los 3 dB recomendados y otra el cero, donde el cliente queda fuera de rango"></svg></div>
+<div class="readout texto" id="gp6b-out" aria-live="polite"></div>
+<p class="hint">Día de la inauguración: 25,0 dB de pérdida en la subida y 24,55 en la bajada (capítulo 6). Valores de ejemplo para cada evento; en la calle varían. La luz en la ONT se estima con un láser de OLT típico de la clase (+3 dBm en B+, +5 dBm en C+).</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región diseñó sus primeros barrios para que la casa más lejana llegara a −26 dBm, dentro del rango de la ONT, sin margen explícito. Durante el primer año todo funcionó. Al segundo, el área de atención empezó a ver un patrón: clientes del fondo de algunos barrios con cortes intermitentes, sobre todo después de lluvias y en las madrugadas frías, en zonas donde el troncal había tenido reparaciones. Cada visita encontraba la luz entre −27 y −28 dBm: ningún elemento estaba roto, pero la suma de pequeñas pérdidas ya había pasado el borde. La solución fue cara: cambiar módulos de OLT por otros de clase superior en los puertos afectados y rediseñar algunas cajas. Desde entonces, su regla de diseño exige al menos 3 dB de margen para la casa más lejana, y el sistema de diseño no deja aprobar un proyecto que no los tenga.</p></div></section>
+<section><h2>Demasiada luz también es un problema: cuándo hace falta un atenuador</h2><div class="prose"><p>La analogía de la manguera que revienta no es un adorno. Un receptor óptico tiene un techo: la <b>sobrecarga</b> (<i>overload</i>). En una ONT GPON es −8 dBm. Si recibe más luz que eso, el receptor se <b>satura</b> (<i>saturates</i>): ya no distingue bien los unos de los ceros, como un ojo deslumbrado que no distingue formas, y aparecen errores. Con mucha más luz, puede dañarse.</p><p>Por eso cada clase tiene una <b>pérdida mínima</b>: 13 dB en B+ y 17 dB en C+. Si el camino pierde menos, la luz llega demasiado fuerte. En la calle no es común, porque los splitters solos ya pierden más que eso. Pero pasa en tres situaciones:</p><ul><li><b>Una casa o un edificio pegados a la central</b>, con poca división. Un edificio a 300 metros de la central de Fibra Ejemplo, alimentado con un solo splitter de 1:8, pierde unos 13 dB en total en la bajada. Con clase B+ está justo en el mínimo; con un módulo C+, que emite hasta +7 dBm, a la ONT le llegarían unos −6 dBm: demasiada luz.</li><li><b>En el laboratorio o en el taller</b>, cuando un técnico conecta una ONT directo a un puerto de OLT con un cordón para probarla: le entran +3 dBm o más, muy por encima de −8.</li><li><b>Con láseres nuevos y caminos cortos</b>, que suman los dos extremos favorables.</li></ul><p>La solución es un <b>atenuador</b> (<i>attenuator</i>): una pieza pasiva, del tamaño de un conector, que se intercala en el camino y quita una cantidad fija de luz, por ejemplo 5 o 10 dB. Los hay con forma de adaptador, macho de un lado y hembra del otro, que se enchufan en la roseta o en el puerto. En el taller, todo banco de pruebas de ONT debe tener uno en el cordón. Y si en una casa la medición da más de −8 dBm, el técnico no se va contento porque «hay mucha luz»: pone el atenuador.</p></div><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="La ventana del receptor de una ONT GPON clase B+, en una barra vertical de más 5 a menos 35 dBm. Arriba de menos 8 dBm, zona roja de sobrecarga. Entre menos 8 y menos 27, zona verde donde la ONT trabaja bien, con una franja de menos 24 a menos 27 marcada sin margen. Debajo de menos 27, zona roja de poca luz. Casos: la casa más lejana de Las Acacias en menos 21,6 dBm, en la zona verde; un edificio pegado a la central con módulo C+ en menos 6 dBm, en sobrecarga, y en menos 11 con un atenuador de 5 dB; una ONT de taller conectada directo a la OLT, en más 3 dBm">
+  <defs><marker id="gp63-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--ink)"/></marker></defs>
+  <rect x="300" y="40" width="90" height="117" class="c-apl" style="fill-opacity:.55"/>
+  <rect x="300" y="157" width="90" height="144" class="c-enl" style="fill-opacity:.6"/>
+  <rect x="300" y="301" width="90" height="27" class="c-fis" style="fill-opacity:.7"/>
+  <rect x="300" y="328" width="90" height="72" class="c-apl" style="fill-opacity:.55"/>
+  <text x="292" y="44" text-anchor="end" class="t t-s t-mono">+5</text>
+  <text x="292" y="89" text-anchor="end" class="t t-s t-mono">0</text>
+  <text x="292" y="161" text-anchor="end" class="t t-s t-mono">−8</text>
+  <text x="292" y="179" text-anchor="end" class="t t-s t-mono">−10</text>
+  <text x="292" y="269" text-anchor="end" class="t t-s t-mono">−20</text>
+  <text x="292" y="305" text-anchor="end" class="t t-s t-mono">−24</text>
+  <text x="292" y="332" text-anchor="end" class="t t-s t-mono">−27</text>
+  <text x="292" y="359" text-anchor="end" class="t t-s t-mono">−30</text>
+  <text x="292" y="404" text-anchor="end" class="t t-s t-mono">−35</text>
+  <text x="345.0" y="28" text-anchor="middle" class="t t-b">ONT GPON clase B+</text>
+  <text x="30" y="94" class="t t-s t-b">SOBRECARGA</text><text x="30" y="110" class="t t-s t-m">la luz encandila al</text><text x="30" y="126" class="t t-s t-m">receptor: errores</text>
+  <text x="30" y="211" class="t t-s t-b">TRABAJA BIEN</text><text x="30" y="227" class="t t-s t-m">de −8 a −27 dBm</text>
+  <text x="30" y="306.40000000000003" class="t t-s t-b">SIN MARGEN</text><text x="30" y="320.40000000000003" class="t t-s t-m">funciona, al borde</text>
+  <text x="30" y="355" class="t t-s t-b">POCA LUZ</text><text x="30" y="371" class="t t-s t-m">errores, cortes,</text><text x="30" y="387" class="t t-s t-m">sin señal</text>
+  <circle cx="345.0" cy="58" r="6" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+  <path d="M460 58H398" class="ln" style="stroke:var(--ink);stroke-width:1.4" marker-end="url(#gp63-fl)"/>
+  <text x="468" y="62" class="t t-s">ONT de taller conectada directo a la OLT: +3 dBm</text>
+  <circle cx="345.0" cy="139.0" r="6" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+  <path d="M460 139.0H398" class="ln" style="stroke:var(--ink);stroke-width:1.4" marker-end="url(#gp63-fl)"/>
+  <text x="468" y="143.0" class="t t-s">Edificio pegado a la central, módulo C+: −6 dBm</text>
+  <circle cx="345.0" cy="184.0" r="6" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+  <path d="M460 184.0H398" class="ln" style="stroke:var(--ink);stroke-width:1.4" marker-end="url(#gp63-fl)"/>
+  <text x="468" y="188.0" class="t t-s">El mismo edificio con un atenuador de 5 dB: −11 dBm</text>
+  <circle cx="345.0" cy="274.4" r="6" class="caja" style="stroke:var(--ink);stroke-width:2"/>
+  <path d="M460 274.4H398" class="ln" style="stroke:var(--ink);stroke-width:1.4" marker-end="url(#gp63-fl)"/>
+  <text x="468" y="278.4" class="t t-s">Casa más lejana de Las Acacias: −21,6 dBm</text>
+  <path d="M359 143C385 149 385 176 359 180" class="ln ln-d" style="stroke:var(--ink)" marker-end="url(#gp63-fl)"/>
+  <text x="480" y="428" text-anchor="middle" class="t t-s t-m">El atenuador quita una cantidad fija de luz y devuelve al receptor a la zona verde.</text>
+</svg></div><figcaption><b>La ventana del receptor.</b> Una barra vertical de potencia, de +5 a −35 dBm. Arriba de −8 dBm, la zona roja de sobrecarga: la ONT se encandila. Entre −8 y −27 dBm, la zona verde: la ONT trabaja bien; dentro de ella, la franja de −24 a −27 dBm, marcada como «sin margen». Debajo de −27 dBm, la zona roja de poca luz: errores y cortes. Tres casos con una flecha: la casa más lejana de Las Acacias en −21,6 dBm, en la zona verde; el edificio pegado a la central con un módulo C+, en −6 dBm, en sobrecarga, y el mismo con un atenuador de 5 dB, en −11 dBm; y una ONT de taller conectada directo a la OLT, en +3 dBm.</figcaption></figure></section>
+<section><h2>Alcance: por qué 20 km es la cifra que se repite</h2><div class="prose"><p>En todas las hojas de datos de GPON aparece la misma cifra: <b>20 km</b> de alcance. No es una casualidad ni un límite de la fibra, que lleva la luz cientos de kilómetros en otras redes. Sale de tres razones que se juntan.</p><p><b>La primera es el presupuesto.</b> Con la división típica de 1:32 o 1:64, los splitters ya se comen entre 17 y 21 dB de los 28 de una clase B+. Lo que queda, descontados conectores, empalmes y margen, alcanza para unos pocos kilómetros o unas decenas, según la división. Haz la cuenta con la fibra a 1310 nm, 4 conectores, 8 empalmes y 3 dB de margen:</p><div class="tbl"><table><thead><tr><th>División</th><th>B+ (28 dB)</th><th>C+ (32 dB)</th></tr></thead><tbody><tr><td>1:16</td><td>más de 20 km</td><td>más de 20 km</td></tr><tr><td>1:32</td><td>unos 16,9 km</td><td>más de 20 km</td></tr><tr><td>1:64</td><td><b>unos 6,3 km</b></td><td>unos 17,7 km</td></tr></tbody></table></div><p>Con 1:64 y B+, el alcance con margen es de apenas unos 6 km. Por eso Las Acacias, con una división total de 64 a 4,6 km, quedaba al borde en B+.</p><p><b>La segunda es el protocolo.</b> En la subida, la OLT tiene que medir a qué distancia está cada ONT para que sus turnos encajen. Esa medición, el <b>ranging</b> del capítulo 9, está pensada para que entre la ONT más cercana y la más lejana de un mismo puerto haya como mucho <b>20 km de diferencia</b>. La norma permite distancias lógicas de hasta 60 km, pero la ventana de medición y los tiempos de espera se diseñaron alrededor de esos 20 km.</p><p><b>La tercera es la costumbre.</b> Como las dos primeras coinciden, toda la industria diseña con 20 km como techo: los equipos, las calculadoras y los planes de red. Más allá hay soluciones especiales, como los <b>extensores de alcance</b> (<i>reach extenders</i>) de la norma G.984.6, que llevan la PON a 60 km con un equipo activo en el medio, pero dejan de ser una red pasiva.</p></div><figure class="fig fig-comparacion" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Alcance máximo con 3 dB de margen, 4 conectores y 8 empalmes, con la fibra a 1310 nm. División 1:8: más de 20 km en B+ y en C+. 1:16: más de 20 km en las dos. 1:32: unos 16,9 km en B+ y más de 20 en C+. 1:64: unos 6,3 km en B+ y unos 17,7 en C+. Una línea punteada marca los 20 km que fija el protocolo y otra los 4,6 km de la casa más lejana de Las Acacias">
+  <path d="M200 50V350" class="ln"/>
+  <text x="200" y="372" text-anchor="middle" class="t t-s t-m">0 km</text><path d="M200 50V350" class="ln" style="opacity:.2"/>
+  <text x="330" y="372" text-anchor="middle" class="t t-s t-m">5 km</text><path d="M330 50V350" class="ln" style="opacity:.2"/>
+  <text x="460" y="372" text-anchor="middle" class="t t-s t-m">10 km</text><path d="M460 50V350" class="ln" style="opacity:.2"/>
+  <text x="590" y="372" text-anchor="middle" class="t t-s t-m">15 km</text><path d="M590 50V350" class="ln" style="opacity:.2"/>
+  <text x="720" y="372" text-anchor="middle" class="t t-s t-m">20 km</text><path d="M720 50V350" class="ln" style="opacity:.2"/>
+  <text x="850" y="372" text-anchor="middle" class="t t-s t-m">25 km</text><path d="M850 50V350" class="ln" style="opacity:.2"/>
+  <text x="186" y="90" text-anchor="end" class="t t-b">1:8</text><text x="186" y="106" text-anchor="end" class="t t-s t-m">10,5 dB</text>
+  <rect x="200" y="60" width="520.0" height="22" rx="4" class="c-fis"/>
+  <text x="728.0" y="76" class="t t-s t-b">B+: más de 20 km</text>
+  <rect x="200" y="88" width="520.0" height="22" rx="4" class="c-red"/>
+  <text x="728.0" y="104" class="t t-s t-b">C+: más de 20 km</text>
+  <text x="186" y="162" text-anchor="end" class="t t-b">1:16</text><text x="186" y="178" text-anchor="end" class="t t-s t-m">13,5 dB</text>
+  <rect x="200" y="132" width="520.0" height="22" rx="4" class="c-fis"/>
+  <text x="728.0" y="148" class="t t-s t-b">B+: más de 20 km</text>
+  <rect x="200" y="160" width="520.0" height="22" rx="4" class="c-red"/>
+  <text x="728.0" y="176" class="t t-s t-b">C+: más de 20 km</text>
+  <text x="186" y="234" text-anchor="end" class="t t-b">1:32</text><text x="186" y="250" text-anchor="end" class="t t-s t-m">16,7 dB</text>
+  <rect x="200" y="204" width="438.3" height="22" rx="4" class="c-fis"/>
+  <text x="630.3" y="220" text-anchor="end" class="t t-s t-b">B+: unos 16,9 km</text>
+  <rect x="200" y="232" width="520.0" height="22" rx="4" class="c-red"/>
+  <text x="728.0" y="248" class="t t-s t-b">C+: más de 20 km</text>
+  <text x="186" y="306" text-anchor="end" class="t t-b">1:64</text><text x="186" y="322" text-anchor="end" class="t t-s t-m">20,4 dB</text>
+  <rect x="200" y="276" width="163.4" height="22" rx="4" class="c-fis"/>
+  <text x="371.4" y="292" class="t t-s t-b">B+: unos 6,3 km</text>
+  <rect x="200" y="304" width="460.6" height="22" rx="4" class="c-red"/>
+  <text x="652.6" y="320" text-anchor="end" class="t t-s t-b">C+: unos 17,7 km</text>
+  <path d="M720 44V356" class="ln ln-d" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="720" y="36" text-anchor="middle" class="t t-s t-b k-warm">techo del protocolo: 20 km</text>
+  <path d="M319.6 44V356" class="ln ln-d" style="stroke-width:2"/>
+  <text x="319.6" y="36" text-anchor="middle" class="t t-s t-b">Las Acacias: 4,6 km</text>
+  <text x="480" y="404" text-anchor="middle" class="t t-s t-m">Fibra a 0,35 dB/km (1310 nm), 4 conectores de 0,4 dB, 8 empalmes de 0,1 dB y 3 dB de margen. Naranjas: B+ (28 dB); azules: C+ (32 dB).</text>
+</svg></div><figcaption><b>¿Hasta dónde llega cada diseño?</b> Barras horizontales: el alcance máximo con 3 dB de margen, 4 conectores y 8 empalmes, para cuatro divisiones (1:8, 1:16, 1:32 y 1:64) y dos clases (B+ y C+). Las barras se cortan en 20 km, el techo que fija el protocolo, marcado con una línea punteada. En 1:64, B+ llega a unos 6,3 km y C+ a unos 17,7. La marca de 4,6 km es la casa más lejana de Las Acacias.</figcaption></figure></section>
+<section><h2>Calcular en el diseño y verificar en la instalación</h2><div class="prose"><p>El presupuesto óptico tiene dos momentos, y los dos importan.</p><p><b>En el diseño</b> es una predicción. La diseñadora la hace casa por casa, o por lo menos para la más lejana de cada caja, con los valores de diseño y el recorrido del GIS (capítulo 5). Las herramientas de diseño de planta del mercado la hacen solas: se dibuja el recorrido y el sistema suma la fibra, los splitters y los conectores de cada camino, y avisa cuando un cliente queda sin margen. El resultado se guarda: <b>la luz esperada en cada caja NAP y en cada roseta</b>.</p><p><b>En la instalación</b> es una medición. El instalador lleva un medidor de potencia (capítulo 11) y mide la luz real en la caja NAP y en la roseta, antes de conectar la ONT. La compara con la esperada. Si la diferencia es pequeña, de 1 o 2 dB, todo está bien. Si la luz llega mucho más baja de lo calculado, hay algo mal en el camino: un conector sucio, una curva, un empalme malo. Se corrige antes de irse, porque es diez veces más barato que volver.</p><p>Después de la instalación queda un tercer momento: <b>la vigilancia</b>. Cada ONT mide la luz que recibe y se la informa a la OLT, y la OLT mide la que recibe de cada ONT. Esos números permiten ver desde la central si una casa se va degradando con los meses, antes de que el cliente llame. Cómo la OLT recoge esos valores es del curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>; las alarmas que se arman con ellos, del curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS</a>.</p></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Flujo del presupuesto en tres momentos. Participantes: la diseñadora, el GIS, el técnico con su medidor, y la OLT con la ONT. Uno: la diseñadora suma las pérdidas, 24,55 dB. Dos: guarda en el GIS la luz esperada en la roseta de la casa 12-15, menos 21,6 dBm. Tres: el GIS pasa ese valor a la orden de trabajo del técnico. Cuatro: el técnico mide menos 21,2 dBm en la caja NAP. Cinco: mide menos 22,0 en la roseta, 0,4 dB de diferencia con lo esperado. Seis: registra la medición en el GIS. Siete: la ONT informa a la OLT la luz que recibe. Ocho: la OLT guarda ese valor como punto de partida. A la derecha, las fases diseño, instalación y vigilancia">
+  <defs>
+    <marker id="gp65-fl-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="gp65-fl-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+  </defs>
+  <rect x="20" y="14" width="150" height="50" rx="10" class="caja"/><text x="95" y="36" text-anchor="middle" class="t t-b">Diseñadora</text><text x="95" y="54" text-anchor="middle" class="t t-s t-m">ingeniería</text>
+  <rect x="210" y="14" width="150" height="50" rx="10" class="d-sis"/><text x="285" y="36" text-anchor="middle" class="t t-b">GIS</text><text x="285" y="54" text-anchor="middle" class="t t-s">inventario de planta</text>
+  <rect x="400" y="14" width="150" height="50" rx="10" class="caja"/><text x="475" y="36" text-anchor="middle" class="t t-b">Técnico</text><text x="475" y="54" text-anchor="middle" class="t t-s t-m">con su medidor</text>
+  <rect x="590" y="14" width="150" height="50" rx="10" class="c-fis"/><text x="665" y="36" text-anchor="middle" class="t t-b">ONT y OLT</text><text x="665" y="54" text-anchor="middle" class="t t-s">ya en servicio</text>
+  <line x1="95" y1="64" x2="95" y2="520" class="vida"/>
+  <line x1="285" y1="64" x2="285" y2="520" class="vida"/>
+  <line x1="475" y1="64" x2="475" y2="520" class="vida"/>
+  <line x1="665" y1="64" x2="665" y2="520" class="vida"/>
+
+  <path d="M95 92h40v24h-38" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#gp65-fl-sis)"/>
+  <text x="142" y="108" class="t t-s">① suma: 24,55 dB</text>
+  <line x1="95" y1="160" x2="283" y2="160" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#gp65-fl-sis)"/>
+  <text x="102" y="152" class="t t-s">② espera −21,6 dBm</text>
+
+  <line x1="285" y1="210" x2="473" y2="210" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#gp65-fl-sis)"/>
+  <text x="292" y="202" class="t t-s">③ orden con lo esperado</text>
+  <path d="M475 238h40v24h-38" class="ln s-fis" style="stroke-width:2" marker-end="url(#gp65-fl-fis)"/>
+  <text x="522" y="254" class="t t-s">④ caja NAP: −21,2 dBm</text>
+  <path d="M475 280h40v24h-38" class="ln s-fis" style="stroke-width:2" marker-end="url(#gp65-fl-fis)"/>
+  <text x="522" y="296" class="t t-s">⑤ roseta: −22,0 dBm (0,4 dB)</text>
+  <line x1="475" y1="340" x2="287" y2="340" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#gp65-fl-sis)"/>
+  <text x="300" y="332" class="t t-s">⑥ registra −22,0 dBm</text>
+
+  <path d="M665 400h40v24h-38" class="ln s-fis" style="stroke-width:2" marker-end="url(#gp65-fl-fis)"/>
+  <text x="712" y="408" class="t t-s">⑦ la ONT informa</text>
+  <text x="712" y="424" class="t t-s">la luz que recibe</text>
+  <path d="M665 454h40v24h-38" class="ln s-fis" style="stroke-width:2" marker-end="url(#gp65-fl-fis)"/>
+  <text x="712" y="470" class="t t-s">⑧ la OLT la guarda</text>
+  <text x="712" y="486" class="t t-s">como punto de partida</text>
+
+  <g class="t t-xs t-b">
+    <path d="M880 84v96" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="870" y="100" text-anchor="end">DISEÑO</text><text x="870" y="116" text-anchor="end" class="t-m">una predicción</text>
+    <path d="M880 196v160" class="ln s-fis" style="stroke-width:3"/><text x="870" y="212" text-anchor="end">INSTALACIÓN</text><text x="870" y="228" text-anchor="end" class="t-m">descubre conectores</text><text x="870" y="242" text-anchor="end" class="t-m">sucios y curvas</text>
+    <path d="M880 384v120" class="ln s-fis" style="stroke-width:3;opacity:.6"/><text x="870" y="520" text-anchor="end">VIGILANCIA</text><text x="870" y="536" text-anchor="end" class="t-m">descubre degradación</text>
+  </g>
+  <text x="480" y="552" text-anchor="middle" class="t t-s t-m">Valores de ejemplo para la casa 12-15. Una diferencia de 1 a 2 dB con lo esperado es normal; más, hay algo mal en el camino.</text>
+</svg></div><figcaption><b>Del cálculo a la medición: el presupuesto en tres momentos.</b> Cuatro participantes: la diseñadora, el GIS, el técnico con su medidor y la OLT. En el diseño (① y ②), la diseñadora calcula la pérdida de cada camino y guarda en el GIS la luz esperada: −21,6 dBm en la roseta de la casa 12-15. En la instalación (③ a ⑥), el GIS pasa ese valor a la orden de trabajo; el técnico mide −21,2 dBm en la caja NAP y −22,0 en la roseta, compara con lo esperado y, como la diferencia es de 0,4 dB, registra la medición. En la vigilancia (⑦ y ⑧), la ONT ya conectada informa a la OLT la luz que recibe, y la OLT guarda ese valor como punto de partida para comparar mes a mes. A la derecha, qué se descubre en cada fase.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Para ventas y atención, el presupuesto óptico explica dos frases que se oyen en la operación. «No hay factibilidad técnica» a veces no quiere decir que no haya caja cerca, sino que la casa queda tan lejos o tan dividida que la luz no llegaría con margen: venderla sería vender un cliente con cortes. Y «el cliente está en −26» es una alerta temprana: está dentro del rango, pero al borde, y cualquier reparación lo sacará. Conviene revisarlo antes de que llame.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que firma cada diseño de planta: <b>la potencia de salida menos las pérdidas del camino tiene que quedar dentro del rango del receptor, con margen para el futuro</b>. Con eso, la parte 2 del curso termina: la luz llega. La parte 3 abre la fibra y mira qué viaja en esa luz, empezando por la bajada.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la fórmula del presupuesto óptico?</summary><p>Potencia que llega (dBm) = potencia que sale (dBm) − suma de las pérdidas del camino (dB). El resultado tiene que quedar dentro del rango del receptor, con margen.</p></details><details><summary>¿Entre qué valores tiene que llegar la luz a una ONT GPON clase B+?</summary><p>Entre −27 dBm (sensibilidad) y −8 dBm (sobrecarga).</p></details><details><summary>¿Cuánta pérdida admiten las clases B+ y C+?</summary><p>B+, de 13 a 28 dB; C+, de 17 a 32 dB.</p></details><details><summary>En la casa más lejana de Las Acacias, ¿qué pesa más: los 4,6 km de fibra o los splitters?</summary><p>Los splitters: suman 21,0 dB de los 25,0 de la subida (el 84 %), contra 1,6 dB de la fibra.</p></details><details><summary>Un diseño da 26,5 dB de pérdida con clase B+. ¿Funciona? ¿Lo aprobarías?</summary><p>Funciona, porque 26,5 es menos que 28, pero deja 1,5 dB de margen, menos que los 3 dB recomendados: no se aprobaría sin cambiar algo (clase C+, menos división o un recorrido más corto).</p></details><details><summary>¿Por qué se necesita un atenuador en una ONT de taller conectada directo a la OLT?</summary><p>Porque le llegarían +3 dBm o más, muy por encima de la sobrecarga de −8 dBm: el receptor se satura y puede dañarse. El atenuador quita una cantidad fija de luz.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la tasa de error de bits (BER) y qué valor usa la norma GPON para definir la sensibilidad de un receptor?<small>Pista: busca «BER 10^-10 sensibilidad receptor óptico».</small></li><li>¿Qué es la corrección de errores hacia adelante (FEC) y cuántos decibeles de presupuesto agrega en una PON?<small>Pista: busca «FEC coding gain GPON Reed-Solomon».</small></li><li>¿Por qué un fotodiodo APD es más sensible que un PIN, y cuál se usa en las clases más altas?<small>Pista: busca «APD vs PIN photodiode sensibilidad».</small></li><li>¿Cómo cambia la atenuación de la fibra con la temperatura y qué dice la norma sobre las pruebas de ciclo térmico de un cable?<small>Pista: busca «temperature cycling optical cable attenuation IEC 60794».</small></li><li>¿Qué es la dispersión cromática y por qué empieza a importar en las PON de 25 y 50 Gbps?<small>Pista: busca «chromatic dispersion 50G-PON 1342 nm».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.2" target="_blank" rel="noopener">UIT-T G.984.2: la capa física de GPON, con las clases ópticas <small>norma</small></a><a class="vid" href="https://www.thefoa.org/tech/lossbudg.htm" target="_blank" rel="noopener">Presupuesto de pérdidas de un enlace de fibra, Fiber Optic Association (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/telco/17-la-fibra-y-la-red-de-distribucion-optica.html" target="_blank" rel="noopener">La fibra y la red de distribución óptica, capítulo 17 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.thefoa.org/tech/ref/appln/FTTH-PON.html" target="_blank" rel="noopener">FTTH y PON, Fiber Optic Association (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const mn=x=>String(x).replace('-','−');
+  const fs=x=>(x>0?'+':'')+mn(f(x,1));
+  const CL={
+    B:{n:'B+',min:13,max:28,olt:[1.5,5],ontRx:[-27,-8],ont:[0.5,5],oltRx:[-28,-8]},
+    C:{n:'C+',min:17,max:32,olt:[3,7],ontRx:[-30,-8],ont:[0.5,5],oltRx:[-32,-12]}
+  };
+  const PRE={acacias:{cl:'B',sp:'10.5,10.5',km:4.6,cn:4,em:8},largo:{cl:'B',sp:'20.4',km:20,cn:4,em:8},edif:{cl:'C',sp:'10.5',km:0.3,cn:4,em:8}};
+  function calc(){
+    const c=CL[$('#gp6a-cl').value], km=+$('#gp6a-km').value, cn=+$('#gp6a-cn').value, em=+$('#gp6a-em').value;
+    const sp=$('#gp6a-sp').value?$('#gp6a-sp').value.split(',').map(Number):[];
+    $('#gp6a-kmv').textContent=f(km,1)+' km';$('#gp6a-cnv').textContent=cn;$('#gp6a-emv').textContent=em;
+    const Lf=km*0.35, Ls=sp.reduce((a,b)=>a+b,0), Lc=cn*0.4, Le=em*0.1, L=Math.round((Lf+Ls+Lc+Le)*100)/100, Ld=km*0.25+Ls+Lc+Le;
+    // fila 1: pérdida en dB
+    const X=d=>120+Math.min(d,40)*14;
+    let h='<text x="10" y="22" class="gp6a-t">Pérdida del camino en la subida (la que manda)</text>';
+    h+='<rect x="'+X(c.min)+'" y="30" width="'+(X(c.max)-X(c.min))+'" height="48" rx="4" class="gp6a-ok"/>';
+    h+='<text x="'+((X(c.min)+X(c.max))/2)+'" y="92" text-anchor="middle" class="gp6a-s">lo que admite la clase '+c.n+': '+c.min+' a '+c.max+' dB</text>';
+    let x0=X(0);
+    [[Lf,'gp6a-fib','fibra'],[Ls,'gp6a-spl','splitters'],[Lc,'gp6a-con','conectores'],[Le,'gp6a-emp','empalmes']].forEach(s=>{const w=X(s[0])-X(0);if(w>0)h+='<rect x="'+x0+'" y="40" width="'+w+'" height="28" class="'+s[1]+'"><title>'+s[2]+': '+f(s[0],1)+' dB</title></rect>';x0+=w;});
+    h+='<line x1="'+X(L)+'" y1="32" x2="'+X(L)+'" y2="76" class="gp6a-tot"/><text x="'+X(L)+'" y="'+(L>34?26:26)+'" text-anchor="'+(L>34?'end':'middle')+'" class="gp6a-n">'+f(L,1)+' dB</text>';
+    for(let d=0;d<=40;d+=10)h+='<text x="'+X(d)+'" y="106" text-anchor="middle" class="gp6a-s">'+d+'</text>';
+    h+='<text x="10" y="58" class="gp6a-s">dB</text>';
+    // leyenda
+    h+='<rect x="120" y="114" width="10" height="10" class="gp6a-fib"/><text x="134" y="123" class="gp6a-s">fibra</text><rect x="180" y="114" width="10" height="10" class="gp6a-spl"/><text x="194" y="123" class="gp6a-s">splitters</text><rect x="256" y="114" width="10" height="10" class="gp6a-con"/><text x="270" y="123" class="gp6a-s">conectores</text><rect x="342" y="114" width="10" height="10" class="gp6a-emp"/><text x="356" y="123" class="gp6a-s">empalmes</text>';
+    // fila 2: potencias
+    const P=v=>120+(8-Math.max(-36,Math.min(8,v)))*560/44;
+    h+='<line x1="120" y1="290" x2="680" y2="290" class="gp6a-eje"/>';
+    for(let v=5;v>=-35;v-=5)h+='<text x="'+P(v)+'" y="304" text-anchor="middle" class="gp6a-s">'+(v>0?'+':'')+mn(v)+'</text>';
+    h+='<text x="10" y="304" class="gp6a-s">potencia, dBm</text>';
+    function fila(y,tit,rx,tx,L){
+      let s='<text x="10" y="'+(y+14)+'" class="gp6a-t">'+tit[0]+'</text><text x="10" y="'+(y+30)+'" class="gp6a-s">'+tit[1]+'</text>';
+      s+='<rect x="'+P(rx[1])+'" y="'+y+'" width="'+(P(rx[0])-P(rx[1]))+'" height="40" rx="4" class="gp6a-ok"/>';
+      s+='<text x="'+(P(rx[1])+4)+'" y="'+(y+52)+'" class="gp6a-s">oye de '+mn(rx[1])+' a '+mn(rx[0])+'</text>';
+      const a=tx[0]-L,b=tx[1]-L;
+      s+='<rect x="'+P(b)+'" y="'+(y+12)+'" width="'+Math.max(3,P(a)-P(b))+'" height="16" rx="3" class="gp6a-luz"/>';
+      s+='<text x="'+((P(a)+P(b))/2)+'" y="'+(y-4)+'" text-anchor="middle" class="gp6a-n">'+fs(a)+' a '+fs(b)+' dBm</text>';
+      return s;
+    }
+    h+=fila(140,['Bajada · 1490 nm','llega a la ONT'],c.ontRx,c.olt,Ld);
+    h+=fila(220,['Subida · 1310 nm','llega a la OLT'],c.oltRx,c.ont,L);
+    $('#gp6a-svg').innerHTML=h;
+    // veredicto
+    const margen=Math.round((c.max-L)*10)/10;
+    const dMin=c.olt[0]-Ld, dMax=c.olt[1]-Ld, uMin=c.ont[0]-L, uMax=c.ont[1]-L;
+    const sobre=(dMax>c.ontRx[1])||(uMax>c.oltRx[1]);
+    let col,txt;
+    if(sobre){const at=Math.ceil((c.min-Ld)/5)*5||5;col='var(--warm)';txt='Rojo: demasiada luz. El camino pierde menos de los '+c.min+' dB que pide la clase '+c.n+' y el receptor se encandila. Un atenuador de '+at+' dB lo resuelve.';}
+    else if(margen<0){col='var(--warm)';txt='Rojo: la luz no alcanza. La pérdida pasa en '+f(-margen,1)+' dB lo que admite la clase '+c.n+'.';}
+    else if(margen<3){col='var(--c-fis)';txt='Amarillo: la luz llega, pero el margen es de '+f(margen,1)+' dB, menos de los 3 dB recomendados. Una o dos reparaciones bastan para dejar al cliente fuera de rango.';}
+    else{col='var(--good)';txt='Verde: la luz llega con '+f(margen,1)+' dB de margen'+(margen<3.5?', justo en el mínimo recomendado: el primer imprevisto se lo come.':'.');}
+    const peso=L>0?Ls/L*100:0;
+    $('#gp6a-out').innerHTML='<span class="big"><span class="gp6a-sem" style="background:'+col+'"></span>Pérdida: subida '+f(L,1)+' dB (bajada '+f(Ld,1)+') · '+(sobre?'sobra luz':'margen con '+c.n+': '+mn(f(margen,1))+' dB')+'</span>'+
+      '<span>'+txt+'</span>'+
+      '<span>En la subida: fibra '+f(Lf,1)+' dB · splitters '+f(Ls,1)+' dB · conectores '+f(Lc,1)+' dB · empalmes '+f(Le,1)+' dB. Los splitters son el '+f(peso,0)+' % de la pérdida.</span>'+
+      '<span>Bajada: a la ONT llegan de '+fs(dMin)+' a '+fs(dMax)+' dBm (oye de '+mn(c.ontRx[0])+' a '+mn(c.ontRx[1])+'). Subida: a la OLT llegan de '+fs(uMin)+' a '+fs(uMax)+' dBm (oye de '+mn(c.oltRx[0])+' a '+mn(c.oltRx[1])+').</span>';
+  }
+  document.querySelectorAll('[id="06-lab-1"] [data-p]').forEach(b=>b.addEventListener('click',()=>{const p=PRE[b.dataset.p];$('#gp6a-cl').value=p.cl;$('#gp6a-sp').value=p.sp;$('#gp6a-km').value=p.km;$('#gp6a-cn').value=p.cn;$('#gp6a-em').value=p.em;calc();}));
+  ['#gp6a-cl','#gp6a-sp','#gp6a-km','#gp6a-cn','#gp6a-em'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+  const L0=25.0, LD0=24.55, MAX=18;
+  const EV=[
+    {k:'tr',b:'Reparación del troncal',d:0.22,t:'Un camión cortó el troncal: dos empalmes y 60 m de cable nuevo'},
+    {k:'di',b:'Reparación de la distribución',d:0.2,t:'Una obra cortó la distribución: dos empalmes nuevos'},
+    {k:'ac',b:'Acometida con empalme mecánico',d:0.5,t:'Se cortó la acometida y se reparó con un empalme mecánico'},
+    {k:'su',b:'Conector sucio en la caja',d:1.5,t:'Un técnico reconectó en la caja sin limpiar: conector sucio'},
+    {k:'cu',b:'Curva cerrada en la acometida',d:0.8,t:'Una grapa o un mueble dejó una curva cerrada en la acometida'},
+    {k:'en',b:'Cinco años de envejecimiento',d:0.3,t:'Cinco años más: conectores gastados y láseres algo más débiles'}
+  ];
+  let hist=[];
+  $('#gp6b-ev').innerHTML=EV.map((e,i)=>'<button type="button" data-i="'+i+'">+ '+e.b+'</button>').join('');
+  $('#gp6b-ev').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(hist.length<MAX){hist.push(EV[+b.dataset.i]);calc();}}));
+  $('#gp6b-limp').addEventListener('click',()=>{let n=0;hist.forEach(e=>{if(e.k==='su')n++;if(e.k==='li')n=0;});if(n&&hist.length<MAX){hist.push({k:'li',b:'Limpieza',d:-1.5*n,t:'Un técnico inspeccionó y limpió '+(n>1?'los '+n+' conectores sucios':'el conector sucio')});calc();}});
+  $('#gp6b-desh').addEventListener('click',()=>{hist.pop();calc();});
+  $('#gp6b-reset').addEventListener('click',()=>{hist=[];calc();});
+  $('#gp6b-cl').addEventListener('input',calc);
+  function calc(){
+    // limpieza solo descuenta lo sucio que sigue vigente
+    let sucio=0;const pasos=[{b:'Inauguración',L:L0}];let L=L0;
+    hist.forEach(e=>{let d=e.d;if(e.k==='su')sucio++;if(e.k==='li'){d=-1.5*sucio;sucio=0;}L+=d;pasos.push({b:e.b,L:L,t:e.t,d:d});});
+    const C=+$('#gp6b-cl').value, nom=C===28?'B+':'C+', tx=C===28?3:5, sens=C===28?-27:-30;
+    const Y=m=>40+(9-Math.max(-5,Math.min(9,m)))*14;
+    let h='<text x="8" y="18" class="gp6b-s">margen (dB)</text>';
+    for(let m=8;m>=-4;m-=2)h+='<line x1="50" y1="'+Y(m)+'" x2="690" y2="'+Y(m)+'" class="gp6b-eje" style="stroke-dasharray:2 4"/><text x="44" y="'+(Y(m)+4)+'" text-anchor="end" class="gp6b-s">'+m+'</text>';
+    h+='<line x1="50" y1="'+Y(3)+'" x2="690" y2="'+Y(3)+'" class="gp6b-rec"/><text x="686" y="'+(Y(3)-5)+'" text-anchor="end" class="gp6b-tg">3 dB: margen recomendado</text>';
+    h+='<line x1="50" y1="'+Y(0)+'" x2="690" y2="'+Y(0)+'" class="gp6b-cero"/><text x="686" y="'+(Y(0)+15)+'" text-anchor="end" class="gp6b-tr">0 dB: fuera de rango</text>';
+    const w=Math.min(48,620/(MAX+1)-4);
+    pasos.forEach((p,i)=>{const m=C-p.L,x=56+i*(620/(MAX+1)),y0=Y(0),y1=Y(m);
+      const cl=m>=3?'gp6b-v':(m>=0?'gp6b-a':'gp6b-r');
+      h+='<rect x="'+x+'" y="'+Math.min(y0,y1)+'" width="'+w+'" height="'+Math.max(2,Math.abs(y1-y0))+'" rx="3" class="'+cl+'"><title>'+p.b+': margen '+f(m,1)+' dB</title></rect>';
+      h+='<text x="'+(x+w/2)+'" y="236" text-anchor="middle" class="gp6b-s">'+(i===0?'día 1':i)+'</text>';
+      if(i===pasos.length-1)h+='<text x="'+(x+w/2)+'" y="'+(m>=0?y1-6:y1+14)+'" text-anchor="middle" class="gp6b-n">'+f(m,1)+'</text>';
+    });
+    h+='<text x="50" y="254" class="gp6b-s">eventos, en el orden en que ocurren</text>';
+    $('#gp6b-svg').innerHTML=h;
+    const ult=pasos[pasos.length-1], m=C-ult.L;
+    const cae=pasos.findIndex(p=>C-p.L<0), justo=pasos.findIndex(p=>C-p.L<3);
+    let est;
+    if(m>=3)est='<span class="ok">El cliente está bien: '+f(m,1)+' dB de margen.</span>';
+    else if(m>=0)est='<span class="warn">El cliente funciona, pero sin margen ('+f(m,1)+' dB). Es el que llama con «se me corta a la noche».</span>';
+    else est='<span class="warn">Fuera de rango: la pérdida pasa en '+f(-m,1)+' dB lo que admite la clase '+nom+'. Cortes y lentitud; un técnico tendrá que buscar dónde se pierde la luz.</span>';
+    let hito='';
+    if(cae>0)hito='Quedó fuera de rango en el evento '+cae+' ('+pasos[cae].b.toLowerCase()+').';
+    else if(justo===0)hito='Con clase '+nom+' ya empezó sin el margen recomendado el día de la inauguración.';
+    else if(justo>0)hito='Perdió el margen recomendado en el evento '+justo+' ('+pasos[justo].b.toLowerCase()+').';
+    $('#gp6b-out').innerHTML='<span class="big">Clase '+nom+' · pérdida '+f(ult.L,1)+' dB · margen '+f(m,1)+' dB</span>'+est+
+      (ult.t?'<span>Último evento: '+ult.t+' ('+(ult.d>=0?'+':'')+f(ult.d,2)+' dB).</span>':'<span>Agrega lo que le pasa al camino con los años, con los botones de arriba.</span>')+
+      (hito?'<span>'+hito+'</span>':'')+
+      '<span>Luz estimada en la ONT con un láser típico: '+f(tx-(LD0+ult.L-L0),1)+' dBm (la ONT oye hasta '+f(sens,0)+' dBm). El margen se cuenta con el peor caso de la clase, por eso puede ser negativo aunque esta cifra todavía alcance.</span>';
+  }
+  calc();
+})();
+</script>
+</body>
+</html>
