@@ -4,7 +4,7 @@ Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en l
 
 **Ver en línea:** https://aaramirez.github.io/gpon/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 13 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|
