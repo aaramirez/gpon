@@ -1,0 +1,36 @@
+# GPON: la red óptica pasiva
+
+> Cómo una sola fibra llega a decenas de casas sin un solo equipo eléctrico en la calle: los estándares GPON y XGS-PON, la red de distribución óptica, los splitters, el presupuesto óptico, cómo se comparte la fibra por turnos y cómo se mide y se repara la planta.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/gpon/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/gpon/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/gpon/temario.md)
+
+## Parte 1 · Compartir una fibra
+
+- [01. Una fibra, muchas casas](https://aaramirez.github.io/gpon/01-una-fibra-para-muchas-casas.md)
+- [02. Los estándares](https://aaramirez.github.io/gpon/02-los-estandares.md)
+
+## Parte 2 · La planta: la red de distribución óptica
+
+- [03. La luz en la fibra](https://aaramirez.github.io/gpon/03-la-luz-en-la-fibra.md)
+- [04. Splitters](https://aaramirez.github.io/gpon/04-splitters.md)
+- [05. De la central a la casa](https://aaramirez.github.io/gpon/05-de-la-central-a-la-casa.md)
+- [06. Presupuesto óptico](https://aaramirez.github.io/gpon/06-presupuesto-optico.md)
+
+## Parte 3 · El protocolo: cómo se turnan las casas
+
+- [07. La bajada](https://aaramirez.github.io/gpon/07-la-bajada.md)
+- [08. La subida por turnos](https://aaramirez.github.io/gpon/08-la-subida-por-turnos.md)
+- [09. Medir la distancia](https://aaramirez.github.io/gpon/09-ranging.md)
+- [10. Convivencia y capacidad](https://aaramirez.github.io/gpon/10-convivencia-y-capacidad.md)
+
+## Parte 4 · Medir y mantener la planta
+
+- [11. Medir la potencia](https://aaramirez.github.io/gpon/11-medir-la-potencia.md)
+- [12. El OTDR](https://aaramirez.github.io/gpon/12-otdr.md)
+- [13. Fallas de planta](https://aaramirez.github.io/gpon/13-fallas-de-planta.md)
